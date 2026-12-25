@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Bright burning flame -->
+  <circle cx="64" cy="70" r="42" fill="#F28C28" opacity="0.2"/>
+  <!-- Outer flame -->
+  <path d="M64 14c10 18 32 30 32 58 0 22-14 38-32 38S32 94 32 72c0-18 9-29 18-36-1 10 3 17 8 19-4-16-1-29 6-41z" fill="#E04F26" stroke="#10231C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Middle orange flame -->
+  <path d="M64 38c9 14 20 22 20 38 0 14-9 26-20 26s-20-12-20-26c0-12 6-20 12-26 0 7 3 11 6 12-2-9-1-17 2-24z" fill="#F59E0B" stroke="#10231C" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Inner bright yellow core -->
+  <path d="M64 62c6 8 10 14 10 22 0 7-4.5 13-10 13s-10-6-10-13c0-8 4-14 10-22z" fill="#FCE08A"/>
+  <!-- Sparks -->
+  <circle cx="34" cy="34" r="3.5" fill="#FCE08A"/>
+  <circle cx="96" cy="40" r="3" fill="#F59E0B"/>
+</svg>

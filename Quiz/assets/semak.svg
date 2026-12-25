@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Green leafy bush / branch ("semak") -->
+  <!-- Ground base -->
+  <ellipse cx="64" cy="106" rx="40" ry="6" fill="#10231C" opacity="0.4"/>
+  <!-- Main woody stem & twigs -->
+  <path d="M64 104V46M64 82L38 62M64 74l26-20M64 90L42 82M64 86l24-6" stroke="#6E4121" stroke-width="5" stroke-linecap="round"/>
+  <!-- Leaves arranged clearly along branches -->
+  <ellipse cx="64" cy="34" rx="11" ry="18" fill="#5CB874" stroke="#10231C" stroke-width="2.6"/>
+  <ellipse cx="38" cy="54" rx="10" ry="16" transform="rotate(-48 38 54)" fill="#4A9A5E" stroke="#10231C" stroke-width="2.6"/>
+  <ellipse cx="90" cy="50" rx="10" ry="16" transform="rotate(46 90 50)" fill="#4A9A5E" stroke="#10231C" stroke-width="2.6"/>
+  <ellipse cx="34" cy="78" rx="9" ry="15" transform="rotate(-68 34 78)" fill="#6EBE7F" stroke="#10231C" stroke-width="2.6"/>
+  <ellipse cx="94" cy="74" rx="9" ry="15" transform="rotate(66 94 74)" fill="#6EBE7F" stroke="#10231C" stroke-width="2.6"/>
+  <ellipse cx="48" cy="92" rx="8" ry="12" transform="rotate(-60 48 92)" fill="#377B4A" stroke="#10231C" stroke-width="2.4"/>
+  <ellipse cx="80" cy="92" rx="8" ry="12" transform="rotate(60 80 92)" fill="#377B4A" stroke="#10231C" stroke-width="2.4"/>
+  <!-- Leaf veins -->
+  <path d="M64 24v20" stroke="#A3E4B2" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Bright Bethlehem star -->
+  <!-- Subtle diagonal rays -->
+  <path d="M64 64L30 30M64 64L98 30M64 64L30 98M64 64L98 98" stroke="#E5B54F" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <!-- Soft outer glow disc -->
+  <circle cx="64" cy="58" r="24" fill="#E5B54F" opacity="0.22"/>
+  <!-- Main 4-point elongated Bethlehem star -->
+  <path d="M64 10L74 48L112 58L74 68L64 118L54 68L16 58L54 48L64 10z" fill="#FCE08A" stroke="#10231C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Inner bright core -->
+  <path d="M64 26L70 52L94 58L70 64L64 96L58 64L34 58L58 52L64 26z" fill="#FBF4E4"/>
+  <circle cx="64" cy="58" r="7" fill="#E5B54F"/>
+</svg>

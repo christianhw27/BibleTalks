@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Royal golden crown -->
+  <!-- Base shadow -->
+  <ellipse cx="64" cy="104" rx="44" ry="6" fill="#10231C" opacity="0.4"/>
+  <!-- Main crown body -->
+  <path d="M16 42l22 24 26-38 26 38 22-24-10 54H26L16 42z" fill="#E5B54F" stroke="#10231C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Highlight ridges -->
+  <path d="M64 28l18 44H46l18-44z" fill="#FCE08A"/>
+  <!-- Lower band -->
+  <rect x="24" y="84" width="80" height="14" rx="4" fill="#C8922E" stroke="#10231C" stroke-width="3"/>
+  <!-- Jewels on band -->
+  <circle cx="44" cy="91" r="4" fill="#C94A38" stroke="#10231C" stroke-width="2"/>
+  <circle cx="64" cy="91" r="4.5" fill="#4B9AC0" stroke="#10231C" stroke-width="2"/>
+  <circle cx="84" cy="91" r="4" fill="#C94A38" stroke="#10231C" stroke-width="2"/>
+  <!-- Tip pearls -->
+  <circle cx="16" cy="40" r="6" fill="#FCE08A" stroke="#10231C" stroke-width="2.5"/>
+  <circle cx="64" cy="24" r="7" fill="#FCE08A" stroke="#10231C" stroke-width="2.5"/>
+  <circle cx="112" cy="40" r="6" fill="#FCE08A" stroke="#10231C" stroke-width="2.5"/>
+</svg>

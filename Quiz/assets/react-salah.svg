@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" width="180" height="160" fill="none">
+  <style>
+    .badge {
+      transform-origin: 90px 80px;
+      animation: wrongBump 0.52s ease-in-out both;
+    }
+    .x-stroke-1 {
+      stroke-dasharray: 64;
+      stroke-dashoffset: 64;
+      animation: drawX 0.22s ease-out 0.08s forwards;
+    }
+    .x-stroke-2 {
+      stroke-dasharray: 64;
+      stroke-dashoffset: 64;
+      animation: drawX 0.22s ease-out 0.22s forwards;
+    }
+    .shock-ring-1 {
+      transform-origin: 90px 80px;
+      animation: shock 0.85s ease-out infinite;
+    }
+    .shock-ring-2 {
+      transform-origin: 90px 80px;
+      animation: shock 0.85s ease-out 0.42s infinite;
+    }
+    @keyframes wrongBump {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-14px); }
+      35% { transform: translateX(12px); }
+      55% { transform: translateX(-8px); }
+      75% { transform: translateX(6px); }
+    }
+    @keyframes drawX {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes shock {
+      0% { transform: scale(0.85); opacity: 0.95; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+  </style>
+
+  <!-- Pulsing crimson alert shock rings -->
+  <circle class="shock-ring-1" cx="90" cy="80" r="52" stroke="#EF4444" stroke-width="5"/>
+  <circle class="shock-ring-2" cx="90" cy="80" r="52" stroke="#FCA5A5" stroke-width="3.5"/>
+
+  <!-- Crimson buzzer badge -->
+  <g class="badge">
+    <circle cx="90" cy="80" r="50" fill="#DC2626" stroke="#FBF4E4" stroke-width="5"/>
+    <circle cx="90" cy="80" r="41" fill="#991B1B" stroke="#FCA5A5" stroke-width="2.5"/>
+    <line class="x-stroke-1" x1="69" y1="59" x2="111" y2="101" stroke="#FBF4E4" stroke-width="11" stroke-linecap="round"/>
+    <line class="x-stroke-2" x1="111" y1="59" x2="69" y2="101" stroke="#FBF4E4" stroke-width="11" stroke-linecap="round"/>
+  </g>
+</svg>

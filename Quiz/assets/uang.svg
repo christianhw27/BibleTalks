@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Money bag with golden coins -->
+  <!-- Ground shadow -->
+  <ellipse cx="64" cy="108" rx="40" ry="6" fill="#10231C" opacity="0.4"/>
+  <!-- Top gathered sack neck -->
+  <path d="M46 20c5 4 11 4 18 0 7 4 13 4 18 0l-6 18H52l-6-18z" fill="#C48A55" stroke="#10231C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Sack body -->
+  <path d="M52 38c-22 10-32 30-32 48 0 16 14 22 44 22s44-6 44-22c0-18-10-38-32-48H52z" fill="#D8A85C" stroke="#10231C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Warm highlight -->
+  <path d="M44 50c-10 10-14 22-14 34 0 8 4 13 12 16-4-12-2-28 8-42l-6-8z" fill="#EBD09B" opacity="0.65"/>
+  <!-- Rope tie -->
+  <rect x="46" y="34" width="36" height="8" rx="4" fill="#6E4121" stroke="#10231C" stroke-width="2.5"/>
+  <!-- Dollar / coin emblem -->
+  <circle cx="64" cy="74" r="18" fill="#FCE08A" stroke="#10231C" stroke-width="2.5"/>
+  <path d="M64 61v26M70 67c0-3-2.8-5-6-5s-6 2-6 5 2.8 4.2 6 5 6 2 6 5-2.8 5-6 5-6-2-6-5" stroke="#6E4121" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Stacked gold coins beside bag -->
+  <ellipse cx="98" cy="100" rx="13" ry="5" fill="#E5B54F" stroke="#10231C" stroke-width="2.5"/>
+  <ellipse cx="98" cy="93" rx="13" ry="5" fill="#FCE08A" stroke="#10231C" stroke-width="2.5"/>
+</svg>

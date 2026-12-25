@@ -1,0 +1,3146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Games: Rebutan Hadiah</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2310231C'/%3E%3Cpath d='M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z' fill='%23E5B54F'/%3E%3C/svg%3E">
+  <style>
+    /* Base design tokens: deep forest pine & candlelit cream for low-glare projector clarity */
+    :root {
+      --bg-pine: #10231C;
+      --bg-velvet: #18342A;
+      --bg-elevated: #1E3F33;
+      --border-brass: #4D7C6B;
+      --border-subtle: #2D5346;
+
+      --text-cream: #FBF4E4;
+      --text-muted: #C7D3CB;
+      --accent-gold: #E5B54F;
+      --accent-gold-ink: #10231C;
+      --accent-gold-bright: #F5C451;
+
+      --state-ok-bg: #14532D;
+      --state-ok-btn: #4ADE80;
+      --state-ok-btn-ink: #052E16;
+      --state-ok-border: #86EFAC;
+
+      --state-err-bg: #7F1D1D;
+      --state-err-btn: #B91C1C;
+      --state-err-btn-ink: #FFFFFF;
+      --state-err-border: #FCA5A5;
+
+      --state-drum-bg: #2A1F06;
+      --state-drum-btn: #F5C451;
+      --state-drum-btn-ink: #1C1404;
+
+      --font-display: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --font-emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+
+      --radius-stage: 16px;
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --radius-tile: 10px;
+      --shadow-stage: 0 20px 60px rgba(0, 0, 0, 0.42);
+      --focus-ring: 0 0 0 3px var(--bg-pine), 0 0 0 6px var(--accent-gold);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: var(--bg-pine);
+      color: var(--text-cream);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* Pointer affordance set once in the base layer (R-39) */
+    a[href],
+    button,
+    summary,
+    select,
+    label[for],
+    input[type="checkbox"],
+    input[type="radio"] {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    [aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.48;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Top header strip */
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem clamp(1rem, 3vw, 2.5rem);
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-pine);
+      min-height: 56px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      color: var(--text-cream);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark svg {
+      flex-shrink: 0;
+      color: var(--accent-gold);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .slide-counter {
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .hold-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: var(--state-err-bg);
+      color: var(--text-cream);
+      border-bottom: 2px solid var(--accent-gold);
+      padding: 0.55rem 1rem;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      text-align: center;
+    }
+
+    body.is-held .hold-banner {
+      display: flex;
+    }
+
+    /* Main projector stage canvas */
+    .stage-viewport {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: safe center;
+      justify-content: center;
+      padding: clamp(0.65rem, 1.5vw, 1.25rem) clamp(0.75rem, 3vw, 2.25rem);
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .stage-viewport:focus {
+      outline: none;
+    }
+
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1360px;
+      min-height: clamp(380px, 64vh, 700px);
+      margin-block: auto;
+      background: var(--bg-velvet);
+      border: 2px solid var(--border-brass);
+      border-radius: var(--radius-stage);
+      box-shadow: var(--shadow-stage);
+      padding: clamp(1.25rem, 2.8vw, 2.5rem) clamp(1.5rem, 3.6vw, 3.2rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Brass corner frame ticks: vintage Christmas stage marquee motif */
+    .stage-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      color: var(--accent-gold);
+    }
+    .stage-corner.tl { top: 10px; left: 10px; }
+    .stage-corner.tr { top: 10px; right: 10px; transform: rotate(90deg); }
+    .stage-corner.br { bottom: 10px; right: 10px; transform: rotate(180deg); }
+    .stage-corner.bl { bottom: 10px; left: 10px; transform: rotate(270deg); }
+
+    .slide-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.85rem, 1.8vw, 1.4rem);
+    }
+
+    /* Progress bar along top edge of stage frame */
+    .stage-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: var(--radius-stage) var(--radius-stage) 0 0;
+      overflow: hidden;
+      background: var(--border-subtle);
+    }
+
+    .stage-progress-fill {
+      height: 100%;
+      background: var(--accent-gold);
+      width: 0%;
+      transition: width 260ms ease;
+    }
+
+    /* Question context header inside stage */
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+    }
+
+    .question-kicker {
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .question-stage-hint {
+      font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Opening / Briefing asymmetric two-column layout */
+    .opening-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+
+    .opening-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      align-items: flex-start;
+    }
+
+    .star-emblem {
+      color: var(--accent-gold);
+      width: clamp(56px, 7vw, 84px);
+      height: clamp(56px, 7vw, 84px);
+    }
+
+    .display-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5vw, 4.1rem);
+      line-height: 1.08;
+      color: var(--text-cream);
+      font-weight: 700;
+    }
+
+    .display-subtitle {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+      color: var(--text-muted);
+      max-width: 44ch;
+    }
+
+    .rules-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-card);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+    }
+
+    .rules-panel h2 {
+      margin: 0 0 1rem 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      color: var(--accent-gold);
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      font-size: clamp(1rem, 1.55vw, 1.25rem);
+      color: var(--text-cream);
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.75rem 1.6rem;
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      border: 2px solid var(--accent-gold);
+      border-radius: var(--radius-btn);
+      font-weight: 800;
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      transition: background-color 140ms ease, transform 120ms ease;
+    }
+
+    .primary-cta:hover:not(:disabled) {
+      background: var(--accent-gold-bright);
+    }
+
+    .primary-cta:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .secondary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.7rem 1.35rem;
+      background: transparent;
+      color: var(--text-cream);
+      border: 2px solid var(--border-brass);
+      border-radius: var(--radius-btn);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .secondary-cta:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      background: rgba(229, 181, 79, 0.12);
+    }
+
+    /* Section intro / chapter slide */
+    .chapter-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.9rem, 2vw, 1.5rem);
+      padding: clamp(1rem, 3vw, 2.5rem) 0;
+    }
+
+    .chapter-rule {
+      width: 96px;
+      height: 3px;
+      background: var(--accent-gold);
+      border: 0;
+      margin: 0.25rem auto;
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5.2vw, 4.3rem);
+      line-height: 1.1;
+      color: var(--text-cream);
+    }
+
+    .chapter-desc {
+      margin: 0;
+      max-width: 52ch;
+      font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+      color: var(--text-muted);
+    }
+
+    .chapter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Question heading */
+    .question-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.6vw, 3rem);
+      line-height: 1.15;
+      color: var(--text-cream);
+      text-align: center;
+    }
+
+    /* Type 1: Progressive SVG Image Pedestal Grid */
+    .emoji-rack {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.75rem, 2vw, 1.5rem);
+      margin-block: clamp(0.35rem, 1.2vw, 1rem);
+    }
+
+    .emoji-slot {
+      aspect-ratio: 1 / 0.94;
+      background: var(--bg-pine);
+      border: 2px dashed var(--border-brass);
+      border-radius: var(--radius-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: clamp(0.55rem, 1.2vw, 0.9rem);
+      transition: border-color 220ms ease, background-color 220ms ease;
+    }
+
+    .emoji-slot.is-revealed {
+      background: var(--bg-elevated);
+      border: 2px solid var(--accent-gold);
+    }
+
+    .clue-svg {
+      width: clamp(82px, 11.5vw, 168px);
+      height: clamp(82px, 11.5vw, 168px);
+      object-fit: contain;
+      display: block;
+      user-select: none;
+    }
+
+    .emoji-placeholder {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--border-brass);
+    }
+
+    .emoji-label {
+      font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .emoji-slot.is-revealed .emoji-label {
+      color: var(--accent-gold);
+    }
+
+    /* Type 2: Bible Verse Fill-in-the-blank */
+    .verse-stage {
+      text-align: center;
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .verse-ref {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .verse-quote {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3.3vw, 2.8rem);
+      line-height: 1.42;
+      color: var(--text-cream);
+    }
+
+    .verse-blank {
+      display: inline-block;
+      min-width: 6ch;
+      padding: 0 0.45em 0.08em;
+      margin-inline: 0.1em;
+      border-bottom: 4px solid var(--accent-gold);
+      color: var(--accent-gold);
+      font-weight: 700;
+      text-align: center;
+      vertical-align: baseline;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    .verse-blank.is-revealed {
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      border-radius: 6px;
+      border-bottom-color: var(--accent-gold);
+      padding: 0.04em 0.45em 0.08em;
+    }
+
+    .verse-note {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Type 3: Letter Tile Rack + Clue Stack */
+    .tile-rack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(0.45rem, 1.3vw, 0.95rem);
+      margin-block: 0.5rem;
+    }
+
+    .letter-tile {
+      width: clamp(48px, 7.2vw, 94px);
+      height: clamp(56px, 8vw, 104px);
+      border-radius: var(--radius-tile);
+      border: 2px solid var(--border-brass);
+      background: var(--bg-pine);
+      color: var(--text-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: clamp(1.8rem, 4.2vw, 3.6rem);
+      font-weight: 800;
+      transition: transform 260ms ease, background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .letter-tile.is-given {
+      background: var(--bg-elevated);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .letter-tile.is-answer {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold-bright);
+      color: var(--accent-gold-ink);
+    }
+
+    .letter-count-note {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      color: var(--text-muted);
+    }
+
+    .clue-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .clue-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1rem;
+      align-items: baseline;
+      padding: clamp(0.55rem, 1.1vw, 0.78rem) clamp(0.9rem, 1.8vw, 1.3rem);
+      border-radius: var(--radius-card);
+      border: 1px dashed var(--border-brass);
+      background: var(--bg-pine);
+      font-size: clamp(0.98rem, 1.55vw, 1.25rem);
+      color: var(--text-muted);
+    }
+
+    .clue-row.is-revealed {
+      border-style: solid;
+      border-color: var(--accent-gold);
+      background: var(--bg-elevated);
+      color: var(--text-cream);
+    }
+
+    .clue-num {
+      font-weight: 800;
+      color: var(--accent-gold);
+      white-space: nowrap;
+      font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+    }
+
+    /* Revealed Answer Banner (never shown until explicitly toggled!) */
+    .answer-panel {
+      margin: 0.25rem auto 0;
+      max-width: 820px;
+      width: 100%;
+      background: var(--state-ok-bg);
+      border: 2px solid var(--state-ok-border);
+      border-radius: var(--radius-card);
+      padding: clamp(0.65rem, 1.3vw, 1rem) clamp(1.1rem, 2.2vw, 1.8rem);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .answer-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--state-ok-border);
+    }
+
+    .answer-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-cream);
+      line-height: 1.15;
+    }
+
+    .answer-extra {
+      font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+      color: var(--text-cream);
+      opacity: 0.92;
+    }
+
+    /* Bottom Operator Control Bar */
+    .operator-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 2rem);
+      background: var(--bg-pine);
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    body.bar-hidden .operator-bar {
+      display: none;
+    }
+
+    .restore-bar-btn {
+      display: none;
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 30;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      background: var(--bg-elevated);
+      color: var(--text-cream);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-btn);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    body.bar-hidden .restore-bar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.45rem 0.8rem;
+      background: var(--bg-elevated);
+      color: var(--text-cream);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-btn);
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 120ms ease, border-color 120ms ease, transform 100ms ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      background: #254D3E;
+    }
+
+    .ctrl-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .ctrl-btn[aria-pressed="true"] {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+    }
+
+    .ctrl-btn.btn-benar {
+      background: var(--state-ok-btn);
+      color: var(--state-ok-btn-ink);
+      border-color: var(--state-ok-btn);
+      font-weight: 800;
+    }
+    .ctrl-btn.btn-benar:hover:not(:disabled) {
+      background: #6EE7B7;
+      border-color: #6EE7B7;
+    }
+
+    .ctrl-btn.btn-salah {
+      background: var(--state-err-btn);
+      color: var(--state-err-btn-ink);
+      border-color: #EF4444;
+      font-weight: 800;
+    }
+    .ctrl-btn.btn-salah:hover:not(:disabled) {
+      background: #DC2626;
+      border-color: #FCA5A5;
+    }
+
+    .ctrl-btn.btn-drum {
+      background: var(--state-drum-btn);
+      color: var(--state-drum-btn-ink);
+      border-color: var(--accent-gold-bright);
+      font-weight: 800;
+    }
+    .ctrl-btn.btn-drum:hover:not(:disabled) {
+      background: #FDE047;
+      border-color: #FDE047;
+    }
+
+    .ctrl-btn.btn-answer {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .ctrl-btn.btn-answer:hover:not(:disabled) {
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0.18rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+      opacity: 0.85;
+    }
+
+    /* Full-stage Reaction Overlay (BENAR / SALAH / DRUMROLL) */
+    .reaction-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: rgba(8, 19, 15, 0.82);
+    }
+
+    .reaction-overlay.is-salah-flash {
+      animation: redEdgeFlash 0.65s ease-out 2;
+      background: rgba(65, 8, 8, 0.82);
+    }
+
+    .reaction-overlay.is-benar-flash {
+      animation: greenEdgeFlash 0.8s ease-out 1;
+      background: rgba(8, 42, 22, 0.78);
+    }
+
+    .reaction-overlay.is-drum-spot {
+      background: radial-gradient(circle at center, rgba(66, 46, 8, 0.78) 0%, rgba(8, 19, 15, 0.9) 70%);
+    }
+
+    .reaction-overlay[hidden] {
+      display: none;
+    }
+
+    .reaction-card {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      border-radius: 20px;
+      padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 3rem);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      border: 3px solid var(--text-cream);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .reaction-card.type-benar {
+      background: var(--state-ok-bg);
+      border-color: var(--state-ok-border);
+      color: var(--text-cream);
+      animation: popIn 280ms ease-out both;
+    }
+
+    .reaction-card.type-salah {
+      background: var(--state-err-bg);
+      border-color: var(--state-err-border);
+      color: var(--text-cream);
+      animation: wrongShake 480ms ease-in-out both;
+    }
+
+    .reaction-card.type-drum {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      max-width: 560px;
+      padding: 1rem;
+      gap: 1.1rem;
+      overflow: visible;
+    }
+
+    .reaction-icon {
+      width: clamp(144px, 22vw, 210px);
+      aspect-ratio: 180 / 160;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reaction-card.type-drum .reaction-icon {
+      width: clamp(240px, 38vw, 390px);
+      aspect-ratio: 220 / 180;
+    }
+
+    .reaction-card.type-drum .drum-bar {
+      animation: barWave 420ms ease-in-out infinite;
+    }
+    .reaction-card.type-drum .drum-bar:nth-child(2) { animation-delay: 80ms; }
+    .reaction-card.type-drum .drum-bar:nth-child(3) { animation-delay: 160ms; }
+    .reaction-card.type-drum .drum-bar:nth-child(4) { animation-delay: 40ms; }
+    .reaction-card.type-drum .drum-bar:nth-child(5) { animation-delay: 200ms; }
+    .reaction-card.type-drum .drum-bar:nth-child(6) { animation-delay: 120ms; }
+    .reaction-card.type-drum .drum-bar:nth-child(7) { animation-delay: 60ms; }
+
+    .reaction-timer.is-running {
+      animation: shrinkTimer var(--timer-ms, 2600ms) linear forwards;
+    }
+
+    @keyframes redEdgeFlash {
+      0% { box-shadow: inset 0 0 0 rgba(239, 68, 68, 0); }
+      25% { box-shadow: inset 0 0 180px rgba(239, 68, 68, 0.92); }
+      100% { box-shadow: inset 0 0 70px rgba(220, 38, 38, 0.45); }
+    }
+
+    @keyframes greenEdgeFlash {
+      0% { box-shadow: inset 0 0 0 rgba(74, 222, 128, 0); }
+      30% { box-shadow: inset 0 0 150px rgba(74, 222, 128, 0.55); }
+      100% { box-shadow: inset 0 0 40px rgba(34, 197, 94, 0.15); }
+    }
+
+    .reaction-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .reaction-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .reaction-sub {
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      color: var(--text-cream);
+      max-width: 36ch;
+    }
+
+    .drum-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 52px;
+      margin-block: 0.25rem;
+    }
+
+    .drum-bar {
+      width: 10px;
+      height: 16px;
+      background: var(--accent-gold);
+      border-radius: 3px;
+    }
+
+    .reaction-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    .reaction-timer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 6px;
+      width: 100%;
+      background: rgba(251, 244, 228, 0.45);
+      border-radius: 0 0 17px 17px;
+      transform-origin: left center;
+    }
+
+    /* Confetti canvas sits above reaction backdrop, non-interactive */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    /* Daftar Soal & Panduan MC Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(8, 19, 15, 0.72);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop[hidden] {
+      display: none;
+    }
+
+    .drawer-panel {
+      width: min(460px, 100vw);
+      height: 100%;
+      background: var(--bg-pine);
+      border-left: 2px solid var(--border-brass);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--accent-gold);
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-tab {
+      min-height: 46px;
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .drawer-tab[aria-selected="true"] {
+      color: var(--accent-gold);
+      border-bottom-color: var(--accent-gold);
+      background: var(--bg-velvet);
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .drawer-search-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .drawer-search {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-brass);
+      background: var(--bg-velvet);
+      color: var(--text-cream);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .slide-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .slide-jump-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-velvet);
+      color: var(--text-cream);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .slide-jump-btn:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .slide-jump-btn[aria-current="true"] {
+      border-color: var(--accent-gold);
+      background: var(--bg-elevated);
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .slide-jump-type {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border: 1px dashed var(--border-brass);
+      border-radius: var(--radius-card);
+      color: var(--text-muted);
+    }
+
+    .mc-note-card {
+      background: var(--bg-velvet);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .mc-note-card h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+    }
+
+    .mc-note-card p,
+    .mc-note-card li {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-cream);
+    }
+
+    .mc-note-card ol,
+    .mc-note-card ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .audio-status {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Gameshow keyframes: kept active for live projector reaction overlays even if OS animations vary */
+    @keyframes popIn {
+      0% { transform: scale(0.84); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes flipIn {
+      0% { transform: rotateY(90deg); opacity: 0.4; }
+      100% { transform: rotateY(0deg); opacity: 1; }
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-18px); }
+      30% { transform: translateX(15px); }
+      45% { transform: translateX(-11px); }
+      60% { transform: translateX(9px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    @keyframes barWave {
+      0%, 100% { height: 12px; }
+      50% { height: 48px; }
+    }
+
+    @keyframes shrinkTimer {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    .emoji-slot.just-revealed .clue-svg {
+      animation: popIn 300ms ease-out both;
+    }
+
+    .letter-tile.just-revealed {
+      animation: flipIn 360ms ease-out both;
+    }
+
+    /* Optional in-app toggle to pause effects if needed */
+    body.effects-off *,
+    body.effects-off *::before,
+    body.effects-off *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Responsive adjustments for smaller laptops, tablets, and phones (R-03) */
+    @media (max-width: 860px) {
+      .opening-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .emoji-rack {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stage-frame {
+        min-height: auto;
+        padding: 2.25rem 1.75rem;
+      }
+
+      .operator-bar {
+        justify-content: center;
+      }
+
+      .ctrl-group {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header-meta {
+        gap: 0.6rem;
+        font-size: 0.82rem;
+      }
+
+      .audio-status {
+        display: none;
+      }
+
+      .ctrl-btn {
+        padding: 0.45rem 0.62rem;
+        font-size: 0.8rem;
+      }
+
+      .operator-bar kbd,
+      .restore-bar-btn kbd {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="stage-header">
+    <div class="brand-mark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1L14.4 8.6L22 11L14.4 13.4L12 21L9.6 13.4L2 11L9.6 8.6L12 1Z"/>
+      </svg>
+      <span>Christmas Games: Rebutan Hadiah</span>
+    </div>
+    <div class="header-meta">
+      <span id="audio-status" class="audio-status" aria-live="polite">Suara aktif saat interaksi pertama</span>
+      <span id="slide-counter" class="slide-counter" aria-live="polite">Pembukaan</span>
+    </div>
+  </header>
+
+  <div id="hold-banner" class="hold-banner" role="status" aria-live="assertive">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M9 9v6M15 9v6"></path>
+    </svg>
+    <span>TAHAN DULU: Ada peserta menjawab. Lanjut soal dikunci sampai tombol Tahan dilepas (T).</span>
+  </div>
+
+  <main class="stage-viewport" id="stage-main" tabindex="-1">
+    <section class="stage-frame" aria-live="polite" aria-label="Layar kuis proyektor">
+      <div class="stage-progress" aria-hidden="true">
+        <div id="stage-progress-fill" class="stage-progress-fill"></div>
+      </div>
+
+      <svg class="stage-corner tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M2 18V2h16"/>
+        <path d="M6 12V6h6"/>
+      </svg>
+      <svg class="stage-corner tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M2 18V2h16"/>
+        <path d="M6 12V6h6"/>
+      </svg>
+      <svg class="stage-corner br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M2 18V2h16"/>
+        <path d="M6 12V6h6"/>
+      </svg>
+      <svg class="stage-corner bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M2 18V2h16"/>
+        <path d="M6 12V6h6"/>
+      </svg>
+
+      <div id="slide-content" class="slide-content"></div>
+    </section>
+  </main>
+
+  <footer class="operator-bar" aria-label="Kontrol operator">
+    <div class="ctrl-group">
+      <button type="button" id="btn-prev" class="ctrl-btn" aria-label="Langkah sebelumnya">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+        <kbd>&larr;</kbd>
+      </button>
+      <button type="button" id="btn-next" class="ctrl-btn">
+        <span id="btn-next-label">Mulai</span>
+        <kbd>Space</kbd>
+      </button>
+      <button type="button" id="btn-answer" class="ctrl-btn btn-answer">
+        <span id="btn-answer-label">Buka Jawaban</span>
+        <kbd>J</kbd>
+      </button>
+    </div>
+
+    <div class="ctrl-group">
+      <button type="button" id="btn-benar" class="ctrl-btn btn-benar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <path d="M5 13l4 4L19 7"/>
+        </svg>
+        <span>Benar</span>
+        <kbd>B</kbd>
+      </button>
+      <button type="button" id="btn-salah" class="ctrl-btn btn-salah">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+        <span>Salah</span>
+        <kbd>S</kbd>
+      </button>
+      <button type="button" id="btn-drum" class="ctrl-btn btn-drum" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+          <ellipse cx="12" cy="9" rx="8" ry="3.5"/>
+          <path d="M4 9v7c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5V9"/>
+          <path d="M4 12.5l4 4M12 12.5l4 3.5M16 12.5l4-2"/>
+        </svg>
+        <span id="btn-drum-label">Drum</span>
+        <kbd>D</kbd>
+      </button>
+    </div>
+
+    <div class="ctrl-group">
+      <button type="button" id="btn-hold" class="ctrl-btn" aria-pressed="false">
+        <span>Tahan</span>
+        <kbd>T</kbd>
+      </button>
+      <button type="button" id="btn-drawer" class="ctrl-btn" aria-expanded="false" aria-controls="operator-drawer">
+        <span>Daftar</span>
+        <kbd>G</kbd>
+      </button>
+      <button type="button" id="btn-mute" class="ctrl-btn" aria-pressed="false" aria-label="Matikan atau nyalakan suara">
+        <span id="btn-mute-label">Suara</span>
+        <kbd>V</kbd>
+      </button>
+      <button type="button" id="btn-effects" class="ctrl-btn" aria-pressed="true" aria-label="Nyalakan atau matikan efek partikel dan animasi">
+        <span id="btn-effects-label">Efek</span>
+        <kbd>E</kbd>
+      </button>
+      <button type="button" id="btn-fullscreen" class="ctrl-btn" aria-label="Layar penuh">
+        <span>Layar</span>
+        <kbd>F</kbd>
+      </button>
+      <button type="button" id="btn-hide-bar" class="ctrl-btn" aria-label="Sembunyikan bilah kontrol">
+        <span>Sembunyi</span>
+        <kbd>H</kbd>
+      </button>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-restore-bar" class="restore-bar-btn" aria-label="Tampilkan bilah kontrol operator">
+    <span>Kontrol</span>
+    <kbd>H</kbd>
+  </button>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Reaction Overlay -->
+  <div id="reaction-overlay" class="reaction-overlay" role="dialog" aria-modal="true" aria-labelledby="reaction-heading" hidden>
+    <div id="reaction-card" class="reaction-card">
+      <div id="reaction-icon" class="reaction-icon" aria-hidden="true"></div>
+      <h2 id="reaction-heading" class="reaction-heading"></h2>
+      <p id="reaction-sub" class="reaction-sub"></p>
+      <div id="drum-bars" class="drum-bars" hidden aria-hidden="true">
+        <span class="drum-bar"></span>
+        <span class="drum-bar"></span>
+        <span class="drum-bar"></span>
+        <span class="drum-bar"></span>
+        <span class="drum-bar"></span>
+        <span class="drum-bar"></span>
+        <span class="drum-bar"></span>
+      </div>
+      <div id="reaction-actions" class="reaction-actions"></div>
+      <div id="reaction-timer" class="reaction-timer" hidden aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Operator Drawer: Daftar Soal & Skrip MC -->
+  <div id="operator-drawer" class="drawer-backdrop" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Panel Operator &amp; MC</h2>
+        <button type="button" id="btn-close-drawer" class="ctrl-btn" aria-label="Tutup panel operator">
+          <span>Tutup</span>
+          <kbd>Esc</kbd>
+        </button>
+      </div>
+      <div class="drawer-tabs" role="tablist" aria-label="Menu panel operator">
+        <button type="button" role="tab" id="tab-list" class="drawer-tab" aria-selected="true" aria-controls="panel-list">Daftar Soal</button>
+        <button type="button" role="tab" id="tab-mc" class="drawer-tab" aria-selected="false" aria-controls="panel-mc">Skrip &amp; Kunci</button>
+      </div>
+      <div id="panel-list" class="drawer-body" role="tabpanel" aria-labelledby="tab-list">
+        <div>
+          <label for="slide-search" class="drawer-search-label">Cari soal atau tipe</label>
+          <input type="search" id="slide-search" class="drawer-search" placeholder="Misal: Yohanes, Musa, Cadangan">
+        </div>
+        <ul id="slide-list" class="slide-list"></ul>
+        <div id="slide-empty" class="empty-state" hidden></div>
+      </div>
+      <div id="panel-mc" class="drawer-body" role="tabpanel" aria-labelledby="tab-mc" hidden></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Data from "Christmas Games - Rebutan Hadiah (Skenario Operator & MC).pdf" */
+      const SLIDES = [
+        {
+          id: "opening",
+          kind: "opening",
+          label: "Pembukaan",
+          shortTitle: "Briefing Aturan",
+          typeTag: "Pembukaan",
+          title: "Christmas Games: Rebutan Hadiah",
+          subtitle: "10 soal utama (Tebak Gambar, Tebak Ayat, Tebak Tokoh Pola Huruf) serta 3 soal cadangan.",
+          rules: [
+            "Kapan pun tahu jawabannya, langsung angkat tangan.",
+            "Kalau benar, langsung bawa pulang hadiah.",
+            "Kalau salah, gugur khusus untuk soal itu saja dan boleh ikut lagi di soal berikutnya."
+          ],
+          mcScript: "Halo semuanya! Sekarang kita masuk ke sesi paling seru, yaitu Rebutan Hadiah! Ada 10 soal utama dengan 3 tipe: Tebak Gambar, Tebak Ayat, dan Tebak Tokoh pakai pola huruf. Aturannya gampang banget: kapan pun kalian tahu jawabannya, langsung angkat tangan! Kalau jawabannya benar, langsung bawa pulang hadiah. Tapi kalau salah, kalian gugur khusus untuk soal itu saja, dan boleh ikut lagi di soal berikutnya. Sudah siap? Kita mulai dari Tipe 1: Tebak Gambar!",
+          answerKey: "Tidak ada kunci jawaban (slide pembukaan)."
+        },
+        {
+          id: "intro-1",
+          kind: "chapter",
+          label: "Tipe 1",
+          shortTitle: "Tipe 1: Tebak Gambar",
+          typeTag: "Pengantar",
+          title: "Tipe 1: Tebak Gambar",
+          desc: "4 soal. Gambar dibuka satu per satu setiap tahap dengan jeda 3 sampai 5 detik. Siapa cepat dia dapat.",
+          nextLabel: "Mulai Soal 1",
+          mcScript: "Kita mulai dari Tipe 1: Tebak Gambar! Gambar petunjuk akan muncul satu per satu per tahap dengan jeda 3 sampai 5 detik.",
+          answerKey: "Pengantar Tipe 1 (Soal 1 sampai 4)."
+        },
+        {
+          id: "q1",
+          kind: "emoji",
+          label: "Soal 1 / 10",
+          shortTitle: "Soal 1: Siapa aku?",
+          typeTag: "Tebak Gambar",
+          kicker: "Tipe 1: Tebak Gambar  |  Soal 1 dari 10",
+          prompt: "Siapa aku?",
+          cluesMedia: [
+            { src: "assets/pria.svg", alt: "Petunjuk 1: seorang pria" },
+            { src: "assets/kapal.svg", alt: "Petunjuk 2: kapal layar" },
+            { src: "assets/ombak.svg", alt: "Petunjuk 3: ombak besar" },
+            { src: "assets/ikan-besar.svg", alt: "Petunjuk 4: ikan besar" }
+          ],
+          answer: "NABI YUNUS",
+          answerNote: "Pria, kapal, ombak besar, dan ikan besar.",
+          mcSteps: [
+            "Tahap 1: Soal 1, siapa aku? Ini petunjuk pertama: seorang pria. (jeda 3-5 detik)",
+            "Tahap 2: Lanjut petunjuk kedua: pria dan kapal. (jeda 3-5 detik)",
+            "Tahap 3: Masih belum ada? Petunjuk ketiga: ombak besar! (jeda 3-5 detik)",
+            "Tahap 4: Petunjuk terakhir: ikan besar! Siapa hayo?"
+          ],
+          mcAnswer: "Betul! Nabi Yunus!"
+        },
+        {
+          id: "q2",
+          kind: "emoji",
+          label: "Soal 2 / 10",
+          shortTitle: "Soal 2: Peristiwa apa ini?",
+          typeTag: "Tebak Gambar",
+          kicker: "Tipe 1: Tebak Gambar  |  Soal 2 dari 10",
+          prompt: "Peristiwa apa ini?",
+          cluesMedia: [
+            { src: "assets/bayi.svg", alt: "Petunjuk 1: seorang bayi" },
+            { src: "assets/bintang.svg", alt: "Petunjuk 2: bintang terang" },
+            { src: "assets/domba.svg", alt: "Petunjuk 3: seekor domba" },
+            { src: "assets/kandang.svg", alt: "Petunjuk 4: kandang atau palungan" }
+          ],
+          answer: "KELAHIRAN YESUS",
+          answerNote: "Bayi, bintang, domba, dan kandang atau palungan.",
+          mcSteps: [
+            "Tahap 1: Soal 2, peristiwa apa ini? Petunjuk pertama: seorang bayi. (jeda 3-5 detik)",
+            "Tahap 2: Petunjuk kedua: ada bintang. (jeda 3-5 detik)",
+            "Tahap 3: Petunjuk ketiga: ada domba. (jeda 3-5 detik)",
+            "Tahap 4: Petunjuk terakhir: sebuah rumah atau kandang. Peristiwa apa ini?"
+          ],
+          mcAnswer: "Tepat sekali! Kelahiran Yesus!"
+        },
+        {
+          id: "q3",
+          kind: "emoji",
+          label: "Soal 3 / 10",
+          shortTitle: "Soal 3: Siapa aku?",
+          typeTag: "Tebak Gambar",
+          kicker: "Tipe 1: Tebak Gambar  |  Soal 3 dari 10",
+          prompt: "Siapa aku?",
+          cluesMedia: [
+            { src: "assets/pria.svg", alt: "Petunjuk 1: seorang pria" },
+            { src: "assets/domba.svg", alt: "Petunjuk 2: seekor domba" },
+            { src: "assets/batu.svg", alt: "Petunjuk 3: batu sungai" },
+            { src: "assets/mahkota.svg", alt: "Petunjuk 4: mahkota emas" }
+          ],
+          answer: "RAJA DAUD",
+          answerNote: "Pria, domba, batu, dan mahkota.",
+          mcSteps: [
+            "Tahap 1: Soal 3, siapa aku? Mulai dari seorang pria. (jeda 3-5 detik)",
+            "Tahap 2: Petunjuk kedua: dekat dengan domba. (jeda 3-5 detik)",
+            "Tahap 3: Petunjuk ketiga: ada batu! (jeda 3-5 detik)",
+            "Tahap 4: Petunjuk terakhir: mahkota! Siapa tokoh ini?"
+          ],
+          mcAnswer: "Keren! Raja Daud!"
+        },
+        {
+          id: "q4",
+          kind: "emoji",
+          label: "Soal 4 / 10",
+          shortTitle: "Soal 4: Siapa aku?",
+          typeTag: "Tebak Gambar",
+          kicker: "Tipe 1: Tebak Gambar  |  Soal 4 dari 10",
+          prompt: "Siapa aku?",
+          cluesMedia: [
+            { src: "assets/pria.svg", alt: "Petunjuk 1: seorang pria" },
+            { src: "assets/uang.svg", alt: "Petunjuk 2: kantong uang" },
+            { src: "assets/pohon.svg", alt: "Petunjuk 3: pohon rindang" },
+            { src: "assets/makan-bersama.svg", alt: "Petunjuk 4: makan bersama" }
+          ],
+          answer: "ZAKHEUS",
+          answerNote: "Memanjat pohon ara lalu mengundang Yesus makan di rumahnya.",
+          mcSteps: [
+            "Tahap 1: Soal 4, terakhir di Tebak Gambar. Siapa aku? Seorang pria. (jeda 3-5 detik)",
+            "Tahap 2: Petunjuk kedua: identik dengan uang. (jeda 3-5 detik)",
+            "Tahap 3: Petunjuk ketiga: ada pohon! (jeda 3-5 detik)",
+            "Tahap 4: Petunjuk terakhir: makan bersama! Siapa aku?"
+          ],
+          mcAnswer: "Mantap! Zakheus, yang memanjat pohon ara lalu mengundang Yesus makan di rumahnya!"
+        },
+        {
+          id: "intro-2",
+          kind: "chapter",
+          label: "Tipe 2",
+          shortTitle: "Tipe 2: Tebak Ayat",
+          typeTag: "Pengantar",
+          title: "Tipe 2: Tebak Ayat",
+          desc: "3 soal. Di layar muncul potongan ayat Alkitab terjemahan Baru (TB) dengan bagian kosong. Langsung angkat tangan kalau tahu kata yang hilang.",
+          nextLabel: "Mulai Soal 5",
+          mcScript: "Masuk ke Tipe 2: Tebak Ayat. Di layar akan muncul potongan ayat Alkitab terjemahan TB dengan bagian yang kosong. Langsung angkat tangan kalau tahu kata yang hilang!",
+          answerKey: "Pengantar Tipe 2 (Soal 5 sampai 7)."
+        },
+        {
+          id: "q5",
+          kind: "verse",
+          label: "Soal 5 / 10",
+          shortTitle: "Soal 5: Yohanes 3:16",
+          typeTag: "Tebak Ayat",
+          kicker: "Tipe 2: Tebak Ayat  |  Soal 5 dari 10",
+          reference: "Yohanes 3:16 (TB)",
+          segments: [
+            { text: "\"Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang " },
+            { blank: "tunggal" },
+            { text: "...\"" }
+          ],
+          answer: "tunggal",
+          answerNote: "Yohanes 3:16 (TB)",
+          mcScript: "Soal 5, Yohanes 3:16. Kata apa yang mengisi bagian kosong setelah 'Anak-Nya yang'?",
+          mcAnswer: "Benar: tunggal."
+        },
+        {
+          id: "q6",
+          kind: "verse",
+          label: "Soal 6 / 10",
+          shortTitle: "Soal 6: Mazmur 23:1",
+          typeTag: "Tebak Ayat",
+          kicker: "Tipe 2: Tebak Ayat  |  Soal 6 dari 10",
+          reference: "Mazmur 23:1 (TB)",
+          segments: [
+            { text: "\"" },
+            { blank: "TUHAN" },
+            { text: " adalah gembalaku, takkan kekurangan aku.\"" }
+          ],
+          answer: "TUHAN",
+          answerNote: "Mazmur 23:1 (TB)",
+          mcScript: "Soal 6, Mazmur 23:1. Satu kata di awal ayat, siapa yang jadi gembala?",
+          mcAnswer: "Benar: TUHAN."
+        },
+        {
+          id: "q7",
+          kind: "verse",
+          label: "Soal 7 / 10",
+          shortTitle: "Soal 7: Lukas 2:10",
+          typeTag: "Tebak Ayat",
+          kicker: "Tipe 2: Tebak Ayat  |  Soal 7 dari 10",
+          reference: "Lukas 2:10 (TB)",
+          segments: [
+            { text: "\"Jangan takut, sebab sesungguhnya aku memberitakan kepadamu " },
+            { blank: "kesukaan" },
+            { text: " " },
+            { blank: "besar" },
+            { text: " untuk seluruh bangsa.\"" }
+          ],
+          answer: "kesukaan besar",
+          answerNote: "Lukas 2:10 (TB)",
+          mcScript: "Soal 7, Lukas 2:10. Dua kata! Apa yang diberitakan malaikat kepada para gembala?",
+          mcAnswer: "Benar: kesukaan besar."
+        },
+        {
+          id: "intro-3",
+          kind: "chapter",
+          label: "Tipe 3",
+          shortTitle: "Tipe 3: Pola Huruf + 3 Klu",
+          typeTag: "Pengantar",
+          title: "Tipe 3: Tebak Tokoh",
+          desc: "3 soal. Awalnya hanya tampil garis dan beberapa huruf. Kalau langsung tahu, angkat tangan. Jika belum, buka klu 1 sampai klu 3.",
+          nextLabel: "Mulai Soal 8",
+          mcScript: "Sekarang tipe terakhir dan paling menantang: Tebak Tokoh pakai pola huruf! Awalnya cuma tampil garis dan beberapa huruf. Kalau langsung bisa nebak, langsung angkat tangan. Kalau belum ada yang tahu, kita buka klu 1 sampai klu 3!",
+          answerKey: "Pengantar Tipe 3 (Soal 8 sampai 10)."
+        },
+        {
+          id: "q8",
+          kind: "pattern",
+          label: "Soal 8 / 10",
+          shortTitle: "Soal 8: Pola _ _ S _",
+          typeTag: "Pola Huruf",
+          kicker: "Tipe 3: Tebak Tokoh  |  Soal 8 dari 10",
+          pattern: ["", "", "S", ""],
+          solution: ["M", "U", "S", "A"],
+          clues: [
+            "Dibesarkan di istana, berasal dari bangsa tertindas.",
+            "Semak belukar menyala tapi tidak hangus.",
+            "Memimpin Israel keluar dari Mesir."
+          ],
+          answer: "MUSA",
+          answerNote: "4 huruf (pola: _ _ S _)",
+          mcSteps: [
+            "Awal: Soal 8! Tokoh 4 huruf, ada huruf S di posisi ketiga. Ada yang berani langsung nebak? (jeda 5 detik)",
+            "Klu 1: Aku dibesarkan di lingkungan istana, tapi berasal dari bangsa yang tertindas. (jeda 5 detik)",
+            "Klu 2: Aku pernah berbicara kepada Tuhan di dekat semak belukar yang menyala tapi tidak hangus. (jeda 5 detik)",
+            "Klu 3: Aku memimpin bangsa Israel keluar dari tanah Mesir dan membelah Laut Teberau!"
+          ],
+          mcAnswer: "Benar! Jawabannya Musa!"
+        },
+        {
+          id: "q9",
+          kind: "pattern",
+          label: "Soal 9 / 10",
+          shortTitle: "Soal 9: Pola _ A _ D",
+          typeTag: "Pola Huruf",
+          kicker: "Tipe 3: Tebak Tokoh  |  Soal 9 dari 10",
+          pattern: ["", "A", "", "D"],
+          solution: ["D", "A", "U", "D"],
+          displaySlots: 4,
+          clues: [
+            "Anak bungsu keluarga Isai.",
+            "Pandai bermain kecapi.",
+            "Mengalahkan Goliat."
+          ],
+          answer: "DAUD",
+          answerNote: "4 huruf (pola: _ A _ D)",
+          mcSteps: [
+            "Awal: Soal 9! Tokoh 4 huruf, huruf kedua A dan berakhir D. Siapa nih? (jeda 5 detik)",
+            "Klu 1: Aku anak bungsu dari keluarga Isai yang pekerjaannya sehari-hari di padang rumput. (jeda 5 detik)",
+            "Klu 2: Aku pandai bermain kecapi dan menulis banyak nyanyian Mazmur. (jeda 5 detik)",
+            "Klu 3: Aku mengalahkan raksasa Goliat hanya dengan batu dan umban!"
+          ],
+          mcAnswer: "Tepat! Daud!"
+        },
+        {
+          id: "q10",
+          kind: "pattern",
+          label: "Soal 10 / 10",
+          shortTitle: "Soal 10: Pola _ A _ _ E _",
+          typeTag: "Pola Huruf",
+          kicker: "Tipe 3: Tebak Tokoh  |  Soal 10 dari 10",
+          pattern: ["", "A", "", "", "E", ""],
+          solution: ["D", "A", "N", "I", "E", "L"],
+          clues: [
+            "Dibawa ke negeri Babel.",
+            "Tetap berdoa 3x sehari meski dilarang raja.",
+            "Dilempar ke gua singa tetapi selamat."
+          ],
+          answer: "DANIEL",
+          answerNote: "6 huruf (pola: _ A _ _ E _)",
+          mcSteps: [
+            "Awal: Soal 10, soal utama terakhir! 6 huruf, huruf kedua A, huruf kelima E. Ada yang bisa? (jeda 5 detik)",
+            "Klu 1: Aku dibawa ke negeri Babel bersama tiga orang temanku sejak muda. (jeda 5 detik)",
+            "Klu 2: Aku tetap berdoa menghadap Yerusalem tiga kali sehari meskipun dilarang oleh perintah raja. (jeda 5 detik)",
+            "Klu 3: Karena imanku, aku pernah dilempar ke dalam gua singa tetapi tetap selamat!"
+          ],
+          mcAnswer: "Luar biasa! Jawabannya Daniel!"
+        },
+        {
+          id: "finish",
+          kind: "finish",
+          label: "Selesai",
+          shortTitle: "Penutup & Soal Cadangan",
+          typeTag: "Penutup",
+          title: "10 Soal Utama Selesai",
+          desc: "Terima kasih sudah ikut Rebutan Hadiah. Masih ada waktu atau terjadi seri? Buka 3 soal cadangan di bawah.",
+          mcScript: "10 soal utama sudah selesai! Jika waktu masih ada atau ada seri, lanjut ke 3 soal cadangan.",
+          answerKey: "Pembatas sebelum Cadangan 1 sampai 3."
+        },
+        {
+          id: "c1",
+          kind: "emoji",
+          label: "Cadangan 1 / 3",
+          shortTitle: "Cadangan 1: Tebak Gambar",
+          typeTag: "Cadangan",
+          kicker: "Soal Cadangan 1 (Tebak Gambar)",
+          prompt: "Siapa aku?",
+          cluesMedia: [
+            { src: "assets/pria.svg", alt: "Petunjuk 1: seorang pria" },
+            { src: "assets/api.svg", alt: "Petunjuk 2: kobaran api" },
+            { src: "assets/semak.svg", alt: "Petunjuk 3: semak hijau" },
+            { src: "assets/padang-gurun.svg", alt: "Petunjuk 4: padang gurun" }
+          ],
+          answer: "MUSA",
+          answerNote: "Semak berapi di padang gurun.",
+          mcSteps: [
+            "Tahap 1: seorang pria.",
+            "Tahap 2: api.",
+            "Tahap 3: semak atau ranting.",
+            "Tahap 4: padang gurun."
+          ],
+          mcAnswer: "MUSA (semak berapi di padang gurun)."
+        },
+        {
+          id: "c2",
+          kind: "verse",
+          label: "Cadangan 2 / 3",
+          shortTitle: "Cadangan 2: Filipi 4:13",
+          typeTag: "Cadangan",
+          kicker: "Soal Cadangan 2 (Tebak Ayat)",
+          reference: "Filipi 4:13 (TB)",
+          segments: [
+            { text: "\"Segala perkara dapat kutanggung di dalam Dia yang memberi " },
+            { blank: "kekuatan" },
+            { text: " kepadaku.\"" }
+          ],
+          answer: "kekuatan",
+          answerNote: "Filipi 4:13 (TB)",
+          mcScript: "Soal cadangan, Filipi 4:13! Satu kata untuk mengisi bagian kosong.",
+          mcAnswer: "kekuatan."
+        },
+        {
+          id: "c3",
+          kind: "pattern",
+          label: "Cadangan 3 / 3",
+          shortTitle: "Cadangan 3: Pola _ E _ _ _ S",
+          typeTag: "Cadangan",
+          kicker: "Soal Cadangan 3 (Pola Huruf)",
+          pattern: ["", "E", "", "", "", "S"],
+          solution: ["P", "E", "T", "R", "U", "S"],
+          displaySlots: 6,
+          clues: [
+            "Salah satu dari 12 murid yang paling vokal.",
+            "Dulunya nelayan di Danau Galilea.",
+            "Pernah berjalan di atas air dan menyangkal Yesus 3 kali."
+          ],
+          answer: "PETRUS",
+          answerNote: "6 huruf (pola: _ E _ _ _ S)",
+          mcSteps: [
+            "Awal: Soal cadangan, 6 huruf, huruf kedua E dan huruf terakhir S.",
+            "Klu 1: Salah satu dari 12 murid yang paling vokal.",
+            "Klu 2: Dulunya nelayan di Danau Galilea.",
+            "Klu 3: Pernah berjalan di atas air dan menyangkal Yesus 3 kali."
+          ],
+          mcAnswer: "PETRUS."
+        }
+      ];
+
+      /* State */
+      const state = {
+        index: 0,
+        revealedSteps: 1, // for emoji (1..4) and pattern (0..3 clues)
+        answerShown: false,
+        held: false,
+        muted: false,
+        effectsOn: true,
+        drumActive: false,
+        barHidden: false,
+        reaction: null, // null | 'benar' | 'salah' | 'drum'
+        reactionTimerId: null,
+        justRevealedStep: false,
+        justRevealedAnswer: false
+      };
+
+      /* DOM references */
+      const elStageMain = document.getElementById("stage-main");
+      const elContent = document.getElementById("slide-content");
+      const elCounter = document.getElementById("slide-counter");
+      const elProgress = document.getElementById("stage-progress-fill");
+      const elAudioStatus = document.getElementById("audio-status");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnNextLabel = document.getElementById("btn-next-label");
+      const btnAnswer = document.getElementById("btn-answer");
+      const btnAnswerLabel = document.getElementById("btn-answer-label");
+      const btnBenar = document.getElementById("btn-benar");
+      const btnSalah = document.getElementById("btn-salah");
+      const btnDrum = document.getElementById("btn-drum");
+      const btnDrumLabel = document.getElementById("btn-drum-label");
+      const btnHold = document.getElementById("btn-hold");
+      const btnDrawer = document.getElementById("btn-drawer");
+      const btnCloseDrawer = document.getElementById("btn-close-drawer");
+      const btnMute = document.getElementById("btn-mute");
+      const btnMuteLabel = document.getElementById("btn-mute-label");
+      const btnEffects = document.getElementById("btn-effects");
+      const btnEffectsLabel = document.getElementById("btn-effects-label");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const btnHideBar = document.getElementById("btn-hide-bar");
+      const btnRestoreBar = document.getElementById("btn-restore-bar");
+
+      const elReactionOverlay = document.getElementById("reaction-overlay");
+      const elReactionCard = document.getElementById("reaction-card");
+      const elReactionIcon = document.getElementById("reaction-icon");
+      const elReactionHeading = document.getElementById("reaction-heading");
+      const elReactionSub = document.getElementById("reaction-sub");
+      const elDrumBars = document.getElementById("drum-bars");
+      const elReactionActions = document.getElementById("reaction-actions");
+      const elReactionTimer = document.getElementById("reaction-timer");
+
+      const elDrawer = document.getElementById("operator-drawer");
+      const tabList = document.getElementById("tab-list");
+      const tabMc = document.getElementById("tab-mc");
+      const panelList = document.getElementById("panel-list");
+      const panelMc = document.getElementById("panel-mc");
+      const elSearch = document.getElementById("slide-search");
+      const elSlideList = document.getElementById("slide-list");
+      const elSlideEmpty = document.getElementById("slide-empty");
+
+      const confettiCanvas = document.getElementById("confetti-canvas");
+      const confettiCtx = confettiCanvas.getContext("2d");
+
+      const prefersEffects = () => state.effectsOn;
+
+      /* Web Audio API Sound Engine (100% offline, zero external MP3 dependencies) */
+      const Sound = {
+        ctx: null,
+        noiseBuffer: null,
+        drumInterval: null,
+        drumStartTime: 0,
+        lastFocusBeforeOverlay: null,
+
+        ensure() {
+          if (state.muted) return null;
+          if (!window.AudioContext && !window.webkitAudioContext) {
+            elAudioStatus.textContent = "Browser tidak mendukung Web Audio";
+            return null;
+          }
+          try {
+            if (!this.ctx) {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              this.ctx = new Ctx();
+              this.createNoiseBuffer();
+            }
+            if (this.ctx.state === "suspended") {
+              this.ctx.resume().catch(() => {});
+            }
+            elAudioStatus.textContent = state.muted ? "Suara nonaktif" : "Suara siap";
+            return this.ctx;
+          } catch (err) {
+            elAudioStatus.textContent = "Suara gagal diinisialisasi";
+            return null;
+          }
+        },
+
+        createNoiseBuffer() {
+          const sampleRate = this.ctx.sampleRate;
+          const length = sampleRate * 1.5;
+          const buffer = this.ctx.createBuffer(1, length, sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < length; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          this.noiseBuffer = buffer;
+        },
+
+        playClueTick() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const t = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, t);
+          osc.frequency.exponentialRampToValueAtTime(659.25, t + 0.06);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.16, t + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.17);
+        },
+
+        playAnswerChime() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const t = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, t + i * 0.07);
+            gain.gain.setValueAtTime(0.001, t + i * 0.07);
+            gain.gain.linearRampToValueAtTime(0.18, t + i * 0.07 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.07 + 0.65);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t + i * 0.07);
+            osc.stop(t + i * 0.07 + 0.68);
+          });
+        },
+
+        playConfettiPop(delaySec, gainScale) {
+          const ctx = this.ensure();
+          if (!ctx || !this.noiseBuffer) return;
+          const t = ctx.currentTime + (delaySec || 0);
+          const scale = gainScale || 1;
+
+          // Punchy low-end cannon "DOR!" thump
+          const thump = ctx.createOscillator();
+          const tGain = ctx.createGain();
+          thump.type = "sine";
+          thump.frequency.setValueAtTime(195, t);
+          thump.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+          tGain.gain.setValueAtTime(0.001, t);
+          tGain.gain.linearRampToValueAtTime(0.46 * scale, t + 0.004);
+          tGain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          thump.connect(tGain);
+          tGain.connect(ctx.destination);
+          thump.start(t);
+          thump.stop(t + 0.2);
+
+          // Sharp air-burst crack
+          const crack = ctx.createBufferSource();
+          crack.buffer = this.noiseBuffer;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(1150, t);
+          bp.frequency.exponentialRampToValueAtTime(520, t + 0.18);
+          bp.Q.setValueAtTime(0.75, t);
+          const cGain = ctx.createGain();
+          cGain.gain.setValueAtTime(0.001, t);
+          cGain.gain.linearRampToValueAtTime(0.42 * scale, t + 0.003);
+          cGain.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
+          crack.connect(bp);
+          bp.connect(cGain);
+          cGain.connect(ctx.destination);
+          crack.start(t, Math.random() * 0.35, 0.24);
+
+          // Soft paper confetti flutter tail
+          const flutter = ctx.createBufferSource();
+          flutter.buffer = this.noiseBuffer;
+          const hp = ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(3400, t + 0.04);
+          const fGain = ctx.createGain();
+          fGain.gain.setValueAtTime(0.001, t + 0.04);
+          fGain.gain.linearRampToValueAtTime(0.11 * scale, t + 0.08);
+          fGain.gain.exponentialRampToValueAtTime(0.001, t + 0.56);
+          flutter.connect(hp);
+          hp.connect(fGain);
+          fGain.connect(ctx.destination);
+          flutter.start(t + 0.04, Math.random() * 0.4, 0.55);
+        },
+
+        playCorrect() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          // Dual confetti cannon "DOR!" right before celebratory fanfare
+          this.playConfettiPop(0.0, 1.0);
+          this.playConfettiPop(0.11, 0.72);
+          const t = ctx.currentTime;
+          // Bright festive major arpeggio fanfare
+          const chord = [
+            { freq: 523.25, start: 0.05, dur: 0.22 },
+            { freq: 659.25, start: 0.14, dur: 0.22 },
+            { freq: 783.99, start: 0.23, dur: 0.26 },
+            { freq: 1046.50, start: 0.33, dur: 0.78 },
+            { freq: 783.99, start: 0.33, dur: 0.70 },
+            { freq: 659.25, start: 0.33, dur: 0.65 }
+          ];
+          chord.forEach((n) => {
+            const osc = ctx.createOscillator();
+            const overtone = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            overtone.type = "sine";
+            osc.frequency.setValueAtTime(n.freq, t + n.start);
+            overtone.frequency.setValueAtTime(n.freq * 2, t + n.start);
+            const overGain = ctx.createGain();
+            overGain.gain.setValueAtTime(0.25, t + n.start);
+
+            gain.gain.setValueAtTime(0.001, t + n.start);
+            gain.gain.linearRampToValueAtTime(0.18, t + n.start + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + n.start + n.dur);
+
+            osc.connect(gain);
+            overtone.connect(overGain);
+            overGain.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(t + n.start);
+            overtone.start(t + n.start);
+            osc.stop(t + n.start + n.dur + 0.03);
+            overtone.stop(t + n.start + n.dur + 0.03);
+          });
+        },
+
+        playWrong() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const t = ctx.currentTime;
+          // Classic descending game-show buzzer
+          const filter = ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(620, t);
+          filter.connect(ctx.destination);
+
+          [
+            { f1: 196, f2: 185, start: 0.0, dur: 0.24 },
+            { f1: 155, f2: 118, start: 0.26, dur: 0.42 }
+          ].forEach((b) => {
+            const osc1 = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc1.type = "sawtooth";
+            osc2.type = "square";
+            osc1.frequency.setValueAtTime(b.f1, t + b.start);
+            osc1.frequency.linearRampToValueAtTime(b.f2, t + b.start + b.dur);
+            osc2.frequency.setValueAtTime(b.f1 * 1.03, t + b.start);
+            osc2.frequency.linearRampToValueAtTime(b.f2 * 1.02, t + b.start + b.dur);
+
+            gain.gain.setValueAtTime(0.001, t + b.start);
+            gain.gain.linearRampToValueAtTime(0.18, t + b.start + 0.015);
+            gain.gain.setValueAtTime(0.16, t + b.start + b.dur - 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + b.start + b.dur);
+
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(filter);
+
+            osc1.start(t + b.start);
+            osc2.start(t + b.start);
+            osc1.stop(t + b.start + b.dur + 0.02);
+            osc2.stop(t + b.start + b.dur + 0.02);
+          });
+        },
+
+        playSnareStroke(volume) {
+          if (!this.ctx || !this.noiseBuffer || state.muted) return;
+          const t = this.ctx.currentTime;
+          // Snare wire noise
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = this.noiseBuffer;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(1900 + Math.random() * 550, t);
+          bp.Q.setValueAtTime(1.1, t);
+
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(0.001, t);
+          nGain.gain.linearRampToValueAtTime(volume * 0.68, t + 0.003);
+          nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+
+          noise.connect(bp);
+          bp.connect(nGain);
+          nGain.connect(this.ctx.destination);
+          noise.start(t, Math.random() * 0.6, 0.065);
+
+          // Snare drum body resonance
+          const body = this.ctx.createOscillator();
+          const bGain = this.ctx.createGain();
+          body.type = "triangle";
+          body.frequency.setValueAtTime(175 + Math.random() * 20, t);
+          body.frequency.exponentialRampToValueAtTime(105, t + 0.045);
+          bGain.gain.setValueAtTime(volume * 0.35, t);
+          bGain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+          body.connect(bGain);
+          bGain.connect(this.ctx.destination);
+          body.start(t);
+          body.stop(t + 0.055);
+        },
+
+        playCymbalCrash() {
+          const ctx = this.ensure();
+          if (!ctx || !this.noiseBuffer) return;
+          const t = ctx.currentTime;
+          const noise = ctx.createBufferSource();
+          noise.buffer = this.noiseBuffer;
+          const hp = ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(4200, t);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.24, t + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 1.05);
+          noise.connect(hp);
+          hp.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(t, 0, 1.1);
+          this.playSnareStroke(0.46);
+        },
+
+        startDrumroll() {
+          const ctx = this.ensure();
+          this.stopDrumroll(false);
+          if (!ctx) return;
+          this.drumStartTime = performance.now();
+          let step = 0;
+          const tick = () => {
+            if (!state.drumActive || state.muted) return;
+            const elapsed = Math.min((performance.now() - this.drumStartTime) / 1800, 1);
+            const baseVol = 0.14 + elapsed * 0.24;
+            const accent = step % 2 === 0 ? 1.0 : 0.78;
+            this.playSnareStroke(baseVol * accent);
+            step += 1;
+          };
+          tick();
+          this.drumInterval = window.setInterval(tick, 54);
+        },
+
+        stopDrumroll(withCrash) {
+          if (this.drumInterval !== null) {
+            window.clearInterval(this.drumInterval);
+            this.drumInterval = null;
+          }
+          if (withCrash) {
+            this.playCymbalCrash();
+          }
+        }
+      };
+
+      /* Festive multi-shape confetti burst: dual side cannons + center burst (one-shot, stops cleanly) */
+      let confettiFrame = null;
+      let confettiPieces = [];
+      let reactionSeq = 0;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+
+      window.addEventListener("resize", resizeConfetti);
+      resizeConfetti();
+
+      function drawStar(ctx, r) {
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r : r * 0.45;
+          const ang = (Math.PI * i) / 5 - Math.PI / 2;
+          const x = Math.cos(ang) * rad;
+          const y = Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawXMark(ctx, r) {
+        const w = r * 0.42;
+        ctx.lineCap = "round";
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.moveTo(-r, -r);
+        ctx.lineTo(r, r);
+        ctx.moveTo(r, -r);
+        ctx.lineTo(-r, r);
+        ctx.stroke();
+      }
+
+      function clearParticles() {
+        if (confettiFrame) {
+          cancelAnimationFrame(confettiFrame);
+          confettiFrame = null;
+        }
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+
+      function launchConfetti() {
+        if (!prefersEffects()) return;
+        resizeConfetti();
+        const palette = ["#E5B54F", "#FCE08A", "#FBF4E4", "#4ADE80", "#22C55E", "#EF4444"];
+        const shapes = ["ribbon", "ribbon", "square", "circle", "star"];
+        confettiPieces = [];
+        const w = confettiCanvas.width;
+        const h = confettiCanvas.height;
+        const count = 175;
+        for (let i = 0; i < count; i++) {
+          const mode = i % 3;
+          let x, y, vx, vy;
+          if (mode === 0) {
+            x = w * 0.08 + Math.random() * (w * 0.06);
+            y = h * 0.72 + Math.random() * 40;
+            vx = 7 + Math.random() * 12;
+            vy = -14 - Math.random() * 12;
+          } else if (mode === 1) {
+            x = w * 0.86 + Math.random() * (w * 0.06);
+            y = h * 0.72 + Math.random() * 40;
+            vx = -(7 + Math.random() * 12);
+            vy = -14 - Math.random() * 12;
+          } else {
+            x = w * (0.25 + Math.random() * 0.5);
+            y = h * 0.22 + Math.random() * 35;
+            vx = (Math.random() - 0.5) * 16;
+            vy = -Math.random() * 11 - 3;
+          }
+          confettiPieces.push({
+            x, y, vx, vy,
+            size: 8 + Math.random() * 9,
+            color: palette[i % palette.length],
+            shape: shapes[i % shapes.length],
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.28,
+            wobble: Math.random() * Math.PI * 2,
+            wobbleSpeed: 0.08 + Math.random() * 0.08,
+            alpha: 1,
+            gravity: 0.28
+          });
+        }
+        runParticleLoop(3300, 2150);
+      }
+
+      function launchWrongParticles() {
+        if (!prefersEffects()) return;
+        resizeConfetti();
+        const palette = ["#EF4444", "#DC2626", "#FCA5A5", "#F87171", "#FBF4E4"];
+        const shapes = ["x", "x", "circle", "ribbon"];
+        confettiPieces = [];
+        const w = confettiCanvas.width;
+        const h = confettiCanvas.height;
+        const count = 90;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 5 + Math.random() * 13;
+          confettiPieces.push({
+            x: w * 0.5 + (Math.random() - 0.5) * 120,
+            y: h * 0.45 + (Math.random() - 0.5) * 80,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3,
+            size: 8 + Math.random() * 9,
+            color: palette[i % palette.length],
+            shape: shapes[i % shapes.length],
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.25,
+            wobble: Math.random() * Math.PI * 2,
+            wobbleSpeed: 0.06 + Math.random() * 0.06,
+            alpha: 1,
+            gravity: 0.22
+          });
+        }
+        runParticleLoop(2000, 1200);
+      }
+
+      function runParticleLoop(maxAge, fadeStart) {
+        if (confettiFrame) cancelAnimationFrame(confettiFrame);
+        const start = performance.now();
+        function step(now) {
+          const age = now - start;
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          let alive = false;
+          for (const p of confettiPieces) {
+            p.wobble += p.wobbleSpeed;
+            p.x += p.vx + Math.sin(p.wobble) * 1.3;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.vx *= 0.985;
+            p.rot += p.vr;
+            if (age > fadeStart) {
+              p.alpha = Math.max(0, 1 - (age - fadeStart) / (maxAge - fadeStart));
+            }
+            if (p.alpha > 0.02 && p.y < confettiCanvas.height + 60 && p.x > -60 && p.x < confettiCanvas.width + 60) {
+              alive = true;
+              confettiCtx.save();
+              confettiCtx.globalAlpha = p.alpha;
+              confettiCtx.translate(p.x, p.y);
+              confettiCtx.rotate(p.rot);
+              confettiCtx.fillStyle = p.color;
+              confettiCtx.strokeStyle = p.color;
+              if (p.shape === "ribbon") {
+                confettiCtx.fillRect(-p.size * 0.85, -p.size * 0.24, p.size * 1.7, p.size * 0.48);
+              } else if (p.shape === "circle") {
+                confettiCtx.beginPath();
+                confettiCtx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+                confettiCtx.fill();
+              } else if (p.shape === "star") {
+                drawStar(confettiCtx, p.size * 0.65);
+              } else if (p.shape === "x") {
+                drawXMark(confettiCtx, p.size * 0.58);
+              } else {
+                confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.72);
+              }
+              confettiCtx.restore();
+            }
+          }
+          if (alive && age < maxAge) {
+            confettiFrame = requestAnimationFrame(step);
+          } else {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiFrame = null;
+          }
+        }
+        confettiFrame = requestAnimationFrame(step);
+      }
+
+      /* Helpers */
+      function currentSlide() {
+        return SLIDES[state.index];
+      }
+
+      function isQuestionSlide(slide) {
+        return slide.kind === "emoji" || slide.kind === "verse" || slide.kind === "pattern";
+      }
+
+      function getMaxSteps(slide) {
+        if (slide.kind === "emoji") return slide.cluesMedia.length;
+        if (slide.kind === "pattern") return slide.clues.length;
+        return 0;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* Navigation actions */
+      function goToSlide(idx, revealAllSteps) {
+        const clamped = Math.max(0, Math.min(SLIDES.length - 1, idx));
+        state.index = clamped;
+        const slide = currentSlide();
+        if (slide.kind === "emoji") {
+          state.revealedSteps = revealAllSteps ? slide.cluesMedia.length : 1;
+        } else if (slide.kind === "pattern") {
+          state.revealedSteps = revealAllSteps ? slide.clues.length : 0;
+        } else {
+          state.revealedSteps = 0;
+        }
+        state.answerShown = false;
+        state.justRevealedStep = false;
+        state.justRevealedAnswer = false;
+        render();
+      }
+
+      function stepForward() {
+        if (state.held) return;
+        const slide = currentSlide();
+        if (slide.kind === "emoji" && state.revealedSteps < slide.cluesMedia.length) {
+          state.revealedSteps += 1;
+          state.justRevealedStep = true;
+          state.justRevealedAnswer = false;
+          Sound.playClueTick();
+          render();
+          return;
+        }
+        if (slide.kind === "pattern" && state.revealedSteps < slide.clues.length) {
+          state.revealedSteps += 1;
+          state.justRevealedStep = true;
+          state.justRevealedAnswer = false;
+          Sound.playClueTick();
+          render();
+          return;
+        }
+        // IMPORTANT (per PDF section 6): never jump straight from final clue to showing answer;
+        // operator explicitly presses J (Buka Jawaban). Next moves to next slide only.
+        if (state.index < SLIDES.length - 1) {
+          goToSlide(state.index + 1, false);
+        }
+      }
+
+      function stepBackward() {
+        if (state.held) return;
+        const slide = currentSlide();
+        if (slide.kind === "emoji" && state.revealedSteps > 1) {
+          state.revealedSteps -= 1;
+          state.justRevealedStep = false;
+          render();
+          return;
+        }
+        if (slide.kind === "pattern" && state.revealedSteps > 0) {
+          state.revealedSteps -= 1;
+          state.justRevealedStep = false;
+          render();
+          return;
+        }
+        if (state.index > 0) {
+          goToSlide(state.index - 1, true);
+        }
+      }
+
+      function toggleAnswer() {
+        const slide = currentSlide();
+        if (!isQuestionSlide(slide)) return;
+        if (state.reaction) {
+          clearReaction(false);
+        }
+        state.answerShown = !state.answerShown;
+        state.justRevealedStep = false;
+        state.justRevealedAnswer = state.answerShown;
+        if (state.answerShown) {
+          Sound.playAnswerChime();
+        }
+        render();
+      }
+
+      function toggleHold() {
+        state.held = !state.held;
+        document.body.classList.toggle("is-held", state.held);
+        btnHold.setAttribute("aria-pressed", String(state.held));
+        updateControls();
+      }
+
+      function toggleMute() {
+        state.muted = !state.muted;
+        btnMute.setAttribute("aria-pressed", String(state.muted));
+        btnMuteLabel.textContent = state.muted ? "Mati" : "Suara";
+        elAudioStatus.textContent = state.muted ? "Suara nonaktif" : "Suara aktif";
+        if (state.muted && state.drumActive) {
+          Sound.stopDrumroll(false);
+        } else if (!state.muted && state.drumActive) {
+          Sound.startDrumroll();
+        }
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      function toggleBarVisibility() {
+        state.barHidden = !state.barHidden;
+        document.body.classList.toggle("bar-hidden", state.barHidden);
+      }
+
+      function toggleEffects() {
+        state.effectsOn = !state.effectsOn;
+        document.body.classList.toggle("effects-off", !state.effectsOn);
+        btnEffects.setAttribute("aria-pressed", String(state.effectsOn));
+        btnEffectsLabel.textContent = state.effectsOn ? "Efek" : "Statis";
+        if (!state.effectsOn) {
+          clearParticles();
+        }
+      }
+
+      function setReactionSvg(src, w, h) {
+        reactionSeq += 1;
+        elReactionIcon.innerHTML = "";
+        const img = document.createElement("img");
+        img.className = "reaction-svg";
+        img.width = w;
+        img.height = h;
+        img.alt = "";
+        img.src = src + "?r=" + reactionSeq;
+        elReactionIcon.appendChild(img);
+      }
+
+      /* Reaction overlays */
+      function clearReaction(playDrumCrash) {
+        if (state.reactionTimerId !== null) {
+          window.clearTimeout(state.reactionTimerId);
+          state.reactionTimerId = null;
+        }
+        if (state.drumActive) {
+          state.drumActive = false;
+          Sound.stopDrumroll(playDrumCrash);
+          btnDrum.setAttribute("aria-pressed", "false");
+          btnDrumLabel.textContent = "Drum";
+        }
+        state.reaction = null;
+        elReactionOverlay.className = "reaction-overlay";
+        elReactionOverlay.hidden = true;
+        elReactionTimer.hidden = true;
+        elReactionTimer.classList.remove("is-running");
+        if (Sound.lastFocusBeforeOverlay && typeof Sound.lastFocusBeforeOverlay.focus === "function") {
+          Sound.lastFocusBeforeOverlay.focus();
+          Sound.lastFocusBeforeOverlay = null;
+        }
+      }
+
+      function makeActionButton(label, cls, onClick) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ctrl-btn " + cls;
+        b.textContent = label;
+        b.addEventListener("click", onClick);
+        return b;
+      }
+
+      function showBenar() {
+        const wasDrumming = state.drumActive;
+        if (state.reaction === null) {
+          Sound.lastFocusBeforeOverlay = document.activeElement;
+        }
+        if (state.reactionTimerId !== null) {
+          window.clearTimeout(state.reactionTimerId);
+        }
+        if (wasDrumming) {
+          state.drumActive = false;
+          Sound.stopDrumroll(true);
+          btnDrum.setAttribute("aria-pressed", "false");
+          btnDrumLabel.textContent = "Drum";
+        }
+        Sound.playCorrect();
+        launchConfetti();
+
+        state.reaction = "benar";
+        elReactionOverlay.className = "reaction-overlay is-benar-flash";
+        elReactionCard.className = "reaction-card type-benar";
+        setReactionSvg("assets/react-benar.svg", 180, 160);
+        elReactionHeading.hidden = false;
+        elReactionHeading.textContent = "BENAR!";
+        elReactionSub.hidden = false;
+        elReactionSub.textContent = "Selamat, langsung bawa pulang hadiah!";
+        elDrumBars.hidden = true;
+        elReactionActions.innerHTML = "";
+        if (isQuestionSlide(currentSlide()) && !state.answerShown) {
+          elReactionActions.appendChild(
+            makeActionButton("Buka Jawaban (J)", "btn-answer", () => {
+              clearReaction(false);
+              state.answerShown = true;
+              state.justRevealedAnswer = true;
+              render();
+            })
+          );
+        }
+        elReactionActions.appendChild(
+          makeActionButton("Tutup (Esc)", "", () => clearReaction(false))
+        );
+
+        const duration = 3400;
+        elReactionTimer.hidden = false;
+        elReactionTimer.style.setProperty("--timer-ms", duration + "ms");
+        elReactionTimer.classList.remove("is-running");
+        void elReactionTimer.offsetWidth;
+        elReactionTimer.classList.add("is-running");
+
+        elReactionOverlay.hidden = false;
+        state.reactionTimerId = window.setTimeout(() => clearReaction(false), duration);
+      }
+
+      function showSalah() {
+        const wasDrumming = state.drumActive;
+        if (state.reaction === null) {
+          Sound.lastFocusBeforeOverlay = document.activeElement;
+        }
+        if (state.reactionTimerId !== null) {
+          window.clearTimeout(state.reactionTimerId);
+        }
+        if (wasDrumming) {
+          state.drumActive = false;
+          Sound.stopDrumroll(false);
+          btnDrum.setAttribute("aria-pressed", "false");
+          btnDrumLabel.textContent = "Drum";
+        }
+        Sound.playWrong();
+        launchWrongParticles();
+
+        state.reaction = "salah";
+        elReactionOverlay.className = "reaction-overlay is-salah-flash";
+        elReactionCard.className = "reaction-card type-salah";
+        setReactionSvg("assets/react-salah.svg", 180, 160);
+        elReactionHeading.hidden = false;
+        elReactionHeading.textContent = "SALAH!";
+        elReactionSub.hidden = false;
+        elReactionSub.textContent = "Gugur untuk soal ini saja. Boleh ikut lagi di soal berikutnya.";
+        elDrumBars.hidden = true;
+        elReactionActions.innerHTML = "";
+        elReactionActions.appendChild(
+          makeActionButton("Tutup (Esc)", "", () => clearReaction(false))
+        );
+
+        const duration = 2300;
+        elReactionTimer.hidden = false;
+        elReactionTimer.style.setProperty("--timer-ms", duration + "ms");
+        elReactionTimer.classList.remove("is-running");
+        void elReactionTimer.offsetWidth;
+        elReactionTimer.classList.add("is-running");
+
+        elReactionOverlay.hidden = false;
+        state.reactionTimerId = window.setTimeout(() => clearReaction(false), duration);
+      }
+
+      function toggleDrumroll() {
+        if (state.drumActive) {
+          clearReaction(true);
+          return;
+        }
+        if (state.reaction === null) {
+          Sound.lastFocusBeforeOverlay = document.activeElement;
+        }
+        if (state.reactionTimerId !== null) {
+          window.clearTimeout(state.reactionTimerId);
+          state.reactionTimerId = null;
+        }
+        clearParticles();
+        state.drumActive = true;
+        state.reaction = "drum";
+        btnDrum.setAttribute("aria-pressed", "true");
+        btnDrumLabel.textContent = "Stop";
+        Sound.startDrumroll();
+
+        elReactionOverlay.className = "reaction-overlay is-drum-spot";
+        elReactionCard.className = "reaction-card type-drum";
+        setReactionSvg("assets/react-drumroll.svg", 220, 180);
+        elReactionHeading.hidden = false;
+        elReactionHeading.innerHTML = '<span class="sr-only">Drumroll</span>';
+        elReactionSub.hidden = true;
+        elReactionSub.textContent = "";
+        elDrumBars.hidden = false;
+        elReactionTimer.hidden = true;
+        elReactionTimer.classList.remove("is-running");
+        elReactionActions.innerHTML = "";
+        elReactionActions.appendChild(makeActionButton("Benar (B)", "btn-benar", showBenar));
+        elReactionActions.appendChild(makeActionButton("Salah (S)", "btn-salah", showSalah));
+        elReactionActions.appendChild(
+          makeActionButton("Stop (D)", "", () => clearReaction(true))
+        );
+
+        elReactionOverlay.hidden = false;
+      }
+
+      /* Operator Drawer */
+      function openDrawer(defaultTab) {
+        elDrawer.hidden = false;
+        btnDrawer.setAttribute("aria-expanded", "true");
+        switchDrawerTab(defaultTab || "list");
+        renderDrawerList();
+        renderDrawerMc();
+      }
+
+      function closeDrawer(returnFocus = true) {
+        elDrawer.hidden = true;
+        btnDrawer.setAttribute("aria-expanded", "false");
+        if (returnFocus) {
+          btnDrawer.focus();
+        } else {
+          elStageMain.focus({ preventScroll: true });
+        }
+      }
+
+      function switchDrawerTab(tab) {
+        const isList = tab === "list";
+        tabList.setAttribute("aria-selected", String(isList));
+        tabMc.setAttribute("aria-selected", String(!isList));
+        panelList.hidden = !isList;
+        panelMc.hidden = isList;
+      }
+
+      function renderDrawerList() {
+        const query = elSearch.value.trim().toLowerCase();
+        const matches = SLIDES.map((s, idx) => ({ s, idx })).filter(({ s }) => {
+          if (!query) return true;
+          const haystack = [
+            s.label,
+            s.shortTitle,
+            s.typeTag,
+            s.answer || "",
+            s.reference || ""
+          ]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(query);
+        });
+
+        elSlideList.innerHTML = "";
+        if (matches.length === 0) {
+          elSlideEmpty.hidden = false;
+          elSlideEmpty.textContent =
+            'Tidak ada slide yang cocok dengan "' + elSearch.value.trim() + '". Hapus kata kunci untuk melihat semua soal.';
+          return;
+        }
+        elSlideEmpty.hidden = true;
+        matches.forEach(({ s, idx }) => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slide-jump-btn";
+          if (idx === state.index) {
+            btn.setAttribute("aria-current", "true");
+          }
+          const left = document.createElement("span");
+          left.textContent = s.shortTitle;
+          const right = document.createElement("span");
+          right.className = "slide-jump-type";
+          right.textContent = s.typeTag;
+          btn.appendChild(left);
+          btn.appendChild(right);
+          btn.addEventListener("click", () => {
+            goToSlide(idx, false);
+            closeDrawer(false);
+          });
+          li.appendChild(btn);
+          elSlideList.appendChild(li);
+        });
+      }
+
+      function renderDrawerMc() {
+        const slide = currentSlide();
+        let html = "";
+        html += '<div class="mc-note-card">';
+        html += "<h3>Slide aktif: " + escapeHtml(slide.shortTitle) + "</h3>";
+        if (slide.mcSteps) {
+          html += "<ol>";
+          slide.mcSteps.forEach((step) => {
+            html += "<li>" + escapeHtml(step) + "</li>";
+          });
+          html += "</ol>";
+        } else if (slide.mcScript) {
+          html += "<p>" + escapeHtml(slide.mcScript) + "</p>";
+        }
+        if (slide.mcAnswer) {
+          html += "<p><strong>Setelah dijawab benar:</strong> " + escapeHtml(slide.mcAnswer) + "</p>";
+        }
+        if (slide.answer) {
+          html += "<p><strong>Kunci jawaban:</strong> " + escapeHtml(slide.answer) + "</p>";
+        } else if (slide.answerKey) {
+          html += "<p><strong>Catatan:</strong> " + escapeHtml(slide.answerKey) + "</p>";
+        }
+        html += "</div>";
+
+        html += '<div class="mc-note-card">';
+        html += "<h3>Ringkasan Kunci Jawaban</h3>";
+        html += "<ol>";
+        SLIDES.filter((s) => isQuestionSlide(s)).forEach((q) => {
+          html +=
+            "<li><strong>" +
+            escapeHtml(q.shortTitle) +
+            "</strong>: " +
+            escapeHtml(q.answer) +
+            "</li>";
+        });
+        html += "</ol>";
+        html += "</div>";
+
+        html += '<div class="mc-note-card">';
+        html += "<h3>Catatan Teknis Operator &amp; MC</h3>";
+        html += "<ul>";
+        html += "<li>Tekan <kbd>T</kbd> (Tahan) saat peserta mengangkat tangan agar tombol lanjut tidak sengaja tertekan.</li>";
+        html += "<li>Tombol lanjut berhenti di petunjuk terakhir dan tidak pernah otomatis membuka kunci jawaban. Gunakan <kbd>J</kbd> untuk menampilkan jawaban.</li>";
+        html += "<li>Semua ayat memakai terjemahan TB secara konsisten.</li>";
+        html += "<li>Saat Drumroll (<kbd>D</kbd>) berjalan, menekan <kbd>B</kbd> otomatis menutup drumroll dengan simbal dan fanfare Benar.</li>";
+        html += "</ul>";
+        html += "</div>";
+
+        panelMc.innerHTML = html;
+      }
+
+      /* Rendering */
+      function renderAnswerPanel(slide) {
+        if (!state.answerShown) return "";
+        return (
+          '<div class="answer-panel">' +
+          '<span class="answer-label">Jawaban</span>' +
+          '<div class="answer-text">' + escapeHtml(slide.answer) + "</div>" +
+          (slide.answerNote
+            ? '<div class="answer-extra">' + escapeHtml(slide.answerNote) + "</div>"
+            : "") +
+          "</div>"
+        );
+      }
+
+      function renderSlide(slide) {
+        if (slide.kind === "opening") {
+          return (
+            '<div class="opening-grid">' +
+            '<div class="opening-hero">' +
+            '<svg class="star-emblem" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' +
+            '<path d="M32 2l6.2 21.8L60 30l-21.8 6.2L32 58l-6.2-21.8L4 30l21.8-6.2L32 2z"/>' +
+            '<circle cx="32" cy="30" r="5" fill="#18342A"/>' +
+            "</svg>" +
+            '<h1 class="display-title">' + escapeHtml(slide.title) + "</h1>" +
+            '<p class="display-subtitle">' + escapeHtml(slide.subtitle) + "</p>" +
+            '<button type="button" class="primary-cta" id="cta-start">Mulai Tipe 1</button>' +
+            "</div>" +
+            '<div class="rules-panel">' +
+            "<h2>Aturan Main</h2>" +
+            '<ol class="rules-list">' +
+            slide.rules.map((r) => "<li>" + escapeHtml(r) + "</li>").join("") +
+            "</ol>" +
+            "</div>" +
+            "</div>"
+          );
+        }
+
+        if (slide.kind === "chapter") {
+          return (
+            '<div class="chapter-card">' +
+            '<hr class="chapter-rule">' +
+            '<h1 class="chapter-title">' + escapeHtml(slide.title) + "</h1>" +
+            '<p class="chapter-desc">' + escapeHtml(slide.desc) + "</p>" +
+            '<div class="chapter-actions">' +
+            '<button type="button" class="primary-cta" id="cta-next-slide">' + escapeHtml(slide.nextLabel) + "</button>" +
+            "</div>" +
+            "</div>"
+          );
+        }
+
+        if (slide.kind === "finish") {
+          return (
+            '<div class="chapter-card">' +
+            '<hr class="chapter-rule">' +
+            '<h1 class="chapter-title">' + escapeHtml(slide.title) + "</h1>" +
+            '<p class="chapter-desc">' + escapeHtml(slide.desc) + "</p>" +
+            '<div class="chapter-actions">' +
+            '<button type="button" class="primary-cta" id="cta-backup">Buka Soal Cadangan 1</button>' +
+            '<button type="button" class="secondary-cta" id="cta-celebrate">Bunyikan Fanfare</button>' +
+            '<button type="button" class="secondary-cta" id="cta-restart">Kembali ke Pembukaan</button>' +
+            "</div>" +
+            "</div>"
+          );
+        }
+
+        if (slide.kind === "emoji") {
+          const slots = slide.cluesMedia
+            .map((item, i) => {
+              const revealed = i < state.revealedSteps || state.answerShown;
+              const just = state.justRevealedStep && i === state.revealedSteps - 1;
+              return (
+                '<div class="emoji-slot' +
+                (revealed ? " is-revealed" : "") +
+                (just ? " just-revealed" : "") +
+                '">' +
+                (revealed
+                  ? '<img class="clue-svg" src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.alt) + '" width="128" height="128" decoding="async">'
+                  : '<span class="emoji-placeholder" aria-label="Belum dibuka">?</span>') +
+                '<span class="emoji-label">Tahap ' + (i + 1) + "</span>" +
+                "</div>"
+              );
+            })
+            .join("");
+
+          return (
+            '<div class="question-meta">' +
+            '<span class="question-kicker">' + escapeHtml(slide.kicker) + "</span>" +
+            '<span class="question-stage-hint">' +
+            (state.answerShown
+              ? "Jawaban dibuka"
+              : "Tahap " + state.revealedSteps + " / " + slide.cluesMedia.length) +
+            "</span>" +
+            "</div>" +
+            '<h1 class="question-title">' + escapeHtml(slide.prompt) + "</h1>" +
+            '<div class="emoji-rack">' + slots + "</div>" +
+            renderAnswerPanel(slide)
+          );
+        }
+
+        if (slide.kind === "verse") {
+          const verseHtml = slide.segments
+            .map((seg) => {
+              if (seg.blank !== undefined) {
+                return state.answerShown
+                  ? '<span class="verse-blank is-revealed">' + escapeHtml(seg.blank) + "</span>"
+                  : '<span class="verse-blank" aria-label="bagian kosong">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>';
+              }
+              return escapeHtml(seg.text);
+            })
+            .join("");
+
+          return (
+            '<div class="question-meta">' +
+            '<span class="question-kicker">' + escapeHtml(slide.kicker) + "</span>" +
+            '<span class="question-stage-hint">Terjemahan TB</span>' +
+            "</div>" +
+            '<div class="verse-stage">' +
+            '<h1 class="verse-ref">' + escapeHtml(slide.reference) + "</h1>" +
+            '<p class="verse-quote">' + verseHtml + "</p>" +
+            (!state.answerShown
+              ? '<p class="verse-note">Tebak kata yang hilang pada bagian bergaris emas.</p>'
+              : "") +
+            "</div>" +
+            renderAnswerPanel(slide)
+          );
+        }
+
+        if (slide.kind === "pattern") {
+          const lettersToShow =
+            state.answerShown
+              ? slide.solution
+              : slide.pattern;
+
+          const tilesHtml = lettersToShow
+            .map((ch, idx) => {
+              const isGiven = !state.answerShown && ch !== "";
+              const isAnswer = state.answerShown;
+              const just = state.justRevealedAnswer && isAnswer;
+              const cls =
+                "letter-tile" +
+                (isGiven ? " is-given" : "") +
+                (isAnswer ? " is-answer" : "") +
+                (just ? " just-revealed" : "");
+              return (
+                '<div class="' + cls + '"' +
+                (just ? ' style="animation-delay:' + idx * 55 + 'ms"' : "") +
+                ">" +
+                (ch ? escapeHtml(ch) : '<span aria-label="huruf kosong">_</span>') +
+                "</div>"
+              );
+            })
+            .join("");
+
+          const countNote =
+            state.answerShown
+              ? slide.answerNote
+              : (slide.displaySlots || slide.pattern.length) + " huruf";
+
+          const cluesHtml = slide.clues
+            .map((clue, i) => {
+              const open = i < state.revealedSteps || state.answerShown;
+              return (
+                '<div class="clue-row' + (open ? " is-revealed" : "") + '">' +
+                '<span class="clue-num">Klu ' + (i + 1) + "</span>" +
+                "<span>" + (open ? escapeHtml(clue) : "Belum dibuka") + "</span>" +
+                "</div>"
+              );
+            })
+            .join("");
+
+          return (
+            '<div class="question-meta">' +
+            '<span class="question-kicker">' + escapeHtml(slide.kicker) + "</span>" +
+            '<span class="question-stage-hint">' +
+            (state.answerShown
+              ? "Jawaban dibuka"
+              : "Klu " + state.revealedSteps + " / " + slide.clues.length) +
+            "</span>" +
+            "</div>" +
+            '<h1 class="question-title">Siapa tokoh Alkitab ini?</h1>' +
+            '<div class="tile-rack" aria-label="Pola huruf jawaban">' + tilesHtml + "</div>" +
+            '<p class="letter-count-note">' + escapeHtml(countNote) + "</p>" +
+            '<div class="clue-stack">' + cluesHtml + "</div>" +
+            renderAnswerPanel(slide)
+          );
+        }
+
+        return "";
+      }
+
+      function updateControls() {
+        const slide = currentSlide();
+        elCounter.textContent = slide.label;
+        const pct = (state.index / (SLIDES.length - 1)) * 100;
+        elProgress.style.width = pct.toFixed(1) + "%";
+
+        const atStart = state.index === 0 && state.revealedSteps === 0;
+        const atEnd =
+          state.index === SLIDES.length - 1 &&
+          (getMaxSteps(slide) === 0 || state.revealedSteps >= getMaxSteps(slide));
+
+        btnPrev.disabled = atStart || state.held;
+        btnNext.disabled = atEnd || state.held;
+
+        if (slide.kind === "emoji" && state.revealedSteps < slide.cluesMedia.length) {
+          btnNextLabel.textContent = "Tahap " + (state.revealedSteps + 1);
+        } else if (slide.kind === "pattern" && state.revealedSteps < slide.clues.length) {
+          btnNextLabel.textContent = "Klu " + (state.revealedSteps + 1);
+        } else if (slide.kind === "opening") {
+          btnNextLabel.textContent = "Mulai";
+        } else if (state.index < SLIDES.length - 1) {
+          btnNextLabel.textContent = "Soal Berikut";
+        } else {
+          btnNextLabel.textContent = "Selesai";
+        }
+
+        const canAnswer = isQuestionSlide(slide);
+        btnAnswer.disabled = !canAnswer;
+        btnAnswerLabel.textContent = state.answerShown ? "Tutup Jawaban" : "Buka Jawaban";
+      }
+
+      function bindInlineCtas() {
+        const startBtn = document.getElementById("cta-start");
+        if (startBtn) startBtn.addEventListener("click", () => goToSlide(1, false));
+
+        const nextBtn = document.getElementById("cta-next-slide");
+        if (nextBtn) nextBtn.addEventListener("click", () => goToSlide(state.index + 1, false));
+
+        const backupBtn = document.getElementById("cta-backup");
+        if (backupBtn) backupBtn.addEventListener("click", () => goToSlide(15, false));
+
+        const celebrateBtn = document.getElementById("cta-celebrate");
+        if (celebrateBtn) {
+          celebrateBtn.addEventListener("click", () => {
+            Sound.playCorrect();
+            launchConfetti();
+          });
+        }
+
+        const restartBtn = document.getElementById("cta-restart");
+        if (restartBtn) restartBtn.addEventListener("click", () => goToSlide(0, false));
+      }
+
+      function render() {
+        const slide = currentSlide();
+        elContent.innerHTML = renderSlide(slide);
+        bindInlineCtas();
+        updateControls();
+        if (!elDrawer.hidden) {
+          renderDrawerList();
+          renderDrawerMc();
+        }
+        state.justRevealedStep = false;
+        state.justRevealedAnswer = false;
+      }
+
+      /* Wire operator bar buttons */
+      btnPrev.addEventListener("click", stepBackward);
+      btnNext.addEventListener("click", stepForward);
+      btnAnswer.addEventListener("click", toggleAnswer);
+      btnBenar.addEventListener("click", showBenar);
+      btnSalah.addEventListener("click", showSalah);
+      btnDrum.addEventListener("click", toggleDrumroll);
+      btnHold.addEventListener("click", toggleHold);
+      btnDrawer.addEventListener("click", () => (elDrawer.hidden ? openDrawer("list") : closeDrawer()));
+      btnCloseDrawer.addEventListener("click", () => closeDrawer(true));
+      btnMute.addEventListener("click", toggleMute);
+      btnEffects.addEventListener("click", toggleEffects);
+      btnFullscreen.addEventListener("click", toggleFullscreen);
+      btnHideBar.addEventListener("click", toggleBarVisibility);
+      btnRestoreBar.addEventListener("click", toggleBarVisibility);
+
+      tabList.addEventListener("click", () => switchDrawerTab("list"));
+      tabMc.addEventListener("click", () => switchDrawerTab("mc"));
+      elSearch.addEventListener("input", renderDrawerList);
+      elSearch.addEventListener("search", renderDrawerList);
+      elSearch.addEventListener("change", renderDrawerList);
+
+      elReactionOverlay.addEventListener("click", (e) => {
+        if (e.target === elReactionOverlay) {
+          clearReaction(state.drumActive);
+        }
+      });
+
+      elDrawer.addEventListener("click", (e) => {
+        if (e.target === elDrawer) closeDrawer();
+      });
+
+      /* Keyboard shortcuts for live projector operation */
+      document.addEventListener("keydown", (e) => {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        const isTyping = tag === "input" || tag === "textarea" || tag === "select";
+
+        if (e.key === "Escape") {
+          if (state.reaction) {
+            e.preventDefault();
+            clearReaction(state.drumActive);
+          } else if (!elDrawer.hidden) {
+            e.preventDefault();
+            closeDrawer();
+          } else if (state.held) {
+            e.preventDefault();
+            toggleHold();
+          }
+          return;
+        }
+
+        if (isTyping || e.ctrlKey || e.metaKey || e.altKey) return;
+
+        const key = e.key.toLowerCase();
+
+        // Reaction shortcuts always responsive (even over drumroll)
+        if (key === "b" || key === "1") {
+          e.preventDefault();
+          showBenar();
+          return;
+        }
+        if (key === "s" || key === "2") {
+          e.preventDefault();
+          showSalah();
+          return;
+        }
+        if (key === "d" || key === "3") {
+          e.preventDefault();
+          toggleDrumroll();
+          return;
+        }
+
+        if (key === "j") {
+          e.preventDefault();
+          toggleAnswer();
+          return;
+        }
+        if (key === "t" || key === "p") {
+          e.preventDefault();
+          toggleHold();
+          return;
+        }
+        if (key === "g") {
+          e.preventDefault();
+          if (elDrawer.hidden) openDrawer("list");
+          else closeDrawer();
+          return;
+        }
+        if (key === "v") {
+          e.preventDefault();
+          toggleMute();
+          return;
+        }
+        if (key === "e") {
+          e.preventDefault();
+          toggleEffects();
+          return;
+        }
+        if (key === "f") {
+          e.preventDefault();
+          toggleFullscreen();
+          return;
+        }
+        if (key === "h") {
+          e.preventDefault();
+          toggleBarVisibility();
+          return;
+        }
+
+        // Do not hijack Enter/Space when focused on a native button or link (R-32)
+        const onControl = tag === "button" || tag === "a";
+        if (!elDrawer.hidden || state.reaction) return;
+
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          stepForward();
+          return;
+        }
+        if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          stepBackward();
+          return;
+        }
+        if (e.key === " " && !onControl) {
+          e.preventDefault();
+          stepForward();
+          return;
+        }
+        if (e.key === "Enter" && !onControl && isQuestionSlide(currentSlide())) {
+          e.preventDefault();
+          toggleAnswer();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

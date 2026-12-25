@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Simple Bethlehem wooden stable & manger -->
+  <!-- Ground base -->
+  <rect x="10" y="102" width="108" height="10" rx="5" fill="#9B6438" stroke="#10231C" stroke-width="2.5"/>
+  <!-- Inner dark shelter -->
+  <rect x="24" y="54" width="80" height="48" fill="#3D2818" stroke="#10231C" stroke-width="3"/>
+  <!-- Warm lantern/glow inside -->
+  <circle cx="64" cy="76" r="22" fill="#E5B54F" opacity="0.28"/>
+  <!-- Timber pillars -->
+  <rect x="22" y="54" width="9" height="48" fill="#9B6438" stroke="#10231C" stroke-width="2.5"/>
+  <rect x="97" y="54" width="9" height="48" fill="#9B6438" stroke="#10231C" stroke-width="2.5"/>
+  <!-- Hay & wooden manger crib -->
+  <path d="M46 84c4-7 10-8 18-8s14 1 18 8H46z" fill="#E5B54F" stroke="#10231C" stroke-width="2.2"/>
+  <path d="M44 82h40l-5 14H49l-5-14z" fill="#C48A55" stroke="#10231C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M49 102l7-10M79 102l-7-10" stroke="#9B6438" stroke-width="4" stroke-linecap="round"/>
+  <!-- Peaked straw roof -->
+  <path d="M12 58L64 20l52 38-8 6-44-32-44 32-8-6z" fill="#D4A655" stroke="#10231C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M64 20L32 48M64 20l32 28M64 20v16" stroke="#9B6438" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Crossed roof beam -->
+  <path d="M52 20l12 12 12-12" stroke="#6E4121" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

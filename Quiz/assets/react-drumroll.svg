@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" width="220" height="180" fill="none">
+  <style>
+    .stick-left {
+      transform-origin: 24px 28px;
+      animation: hitLeft 0.19s ease-in-out infinite alternate;
+    }
+    .stick-right {
+      transform-origin: 196px 28px;
+      animation: hitRight 0.19s ease-in-out 0.095s infinite alternate;
+    }
+    .hit-ring-l {
+      transform-origin: 88px 80px;
+      animation: ripple 0.38s ease-out infinite;
+    }
+    .hit-ring-r {
+      transform-origin: 132px 80px;
+      animation: ripple 0.38s ease-out 0.19s infinite;
+    }
+    .spark-l {
+      transform-origin: 88px 72px;
+      animation: sparkBurst 0.38s ease-out infinite;
+    }
+    .spark-r {
+      transform-origin: 132px 72px;
+      animation: sparkBurst 0.38s ease-out 0.19s infinite;
+    }
+    .drum-body {
+      transform-origin: 110px 124px;
+      animation: drumBounce 0.19s ease-in-out infinite alternate;
+    }
+    @keyframes hitLeft {
+      0% { transform: rotate(-26deg); }
+      100% { transform: rotate(10deg); }
+    }
+    @keyframes hitRight {
+      0% { transform: rotate(26deg); }
+      100% { transform: rotate(-10deg); }
+    }
+    @keyframes ripple {
+      0% { transform: scale(0.3); opacity: 1; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    @keyframes sparkBurst {
+      0% { transform: scale(0.4) translateY(4px); opacity: 1; }
+      100% { transform: scale(1.4) translateY(-16px); opacity: 0; }
+    }
+    @keyframes drumBounce {
+      0% { transform: scaleY(1) scaleX(1) translateY(0); }
+      100% { transform: scaleY(0.95) scaleX(1.03) translateY(3px); }
+    }
+  </style>
+
+  <!-- Warm dramatic spotlight glow behind drum -->
+  <ellipse cx="110" cy="112" rx="92" ry="56" fill="#E5B54F" opacity="0.22"/>
+  <ellipse cx="110" cy="154" rx="68" ry="10" fill="#10231C" opacity="0.55"/>
+
+  <!-- Drum body group -->
+  <g class="drum-body">
+    <!-- Red-mahogany shell -->
+    <path d="M44 82v54c0 14 29.5 25 66 25s66-11 66-25V82H44z" fill="#A62828" stroke="#10231C" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Highlight panel on left shell -->
+    <path d="M52 94v38c5 4 12 7 20 9V99c-8-1-15-3-20-5z" fill="#C9413A" opacity="0.55"/>
+    <!-- Brass bottom rim -->
+    <path d="M44 126c0 14 29.5 25 66 25s66-11 66-25v10c0 14-29.5 25-66 25s-66-11-66-25v-10z" fill="#E5B54F" stroke="#10231C" stroke-width="3.5"/>
+    <!-- Gold zig-zag tension ropes -->
+    <path d="M49 95l19 37 22-31 20 35 20-35 22 31 19-37" stroke="#FCE08A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Tension brass lugs -->
+    <circle cx="68" cy="138" r="4.5" fill="#FBF4E4" stroke="#10231C" stroke-width="2.2"/>
+    <circle cx="110" cy="142" r="4.5" fill="#FBF4E4" stroke="#10231C" stroke-width="2.2"/>
+    <circle cx="152" cy="138" r="4.5" fill="#FBF4E4" stroke="#10231C" stroke-width="2.2"/>
+    <!-- Brass top rim & cream drumhead -->
+    <ellipse cx="110" cy="82" rx="66" ry="23" fill="#E5B54F" stroke="#10231C" stroke-width="4"/>
+    <ellipse cx="110" cy="79" rx="56" ry="18" fill="#FBF4E4" stroke="#10231C" stroke-width="3"/>
+    <ellipse cx="110" cy="79" rx="34" ry="10.5" stroke="#E5B54F" stroke-width="2.2" opacity="0.65"/>
+  </g>
+
+  <!-- Impact ripples on drumhead -->
+  <ellipse class="hit-ring-l" cx="88" cy="79" rx="16" ry="5.5" stroke="#E5B54F" stroke-width="3.5"/>
+  <ellipse class="hit-ring-r" cx="132" cy="79" rx="16" ry="5.5" stroke="#FCE08A" stroke-width="3.5"/>
+
+  <!-- Impact sparks popping up on each drumstick strike -->
+  <g class="spark-l" stroke="#FCE08A" stroke-width="3.5" stroke-linecap="round">
+    <line x1="76" y1="68" x2="66" y2="56"/>
+    <line x1="88" y1="63" x2="88" y2="49"/>
+    <line x1="100" y1="67" x2="108" y2="57"/>
+  </g>
+  <g class="spark-r" stroke="#FBF4E4" stroke-width="3.5" stroke-linecap="round">
+    <line x1="120" y1="67" x2="112" y2="57"/>
+    <line x1="132" y1="63" x2="132" y2="49"/>
+    <line x1="144" y1="68" x2="154" y2="56"/>
+  </g>
+
+  <!-- Left animated drumstick -->
+  <g class="stick-left">
+    <line x1="20" y1="24" x2="86" y2="71" stroke="#10231C" stroke-width="13" stroke-linecap="round"/>
+    <line x1="20" y1="24" x2="86" y2="71" stroke="#E5B54F" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="88" cy="74" r="7.5" fill="#FBF4E4" stroke="#10231C" stroke-width="3"/>
+  </g>
+
+  <!-- Right animated drumstick -->
+  <g class="stick-right">
+    <line x1="200" y1="24" x2="134" y2="71" stroke="#10231C" stroke-width="13" stroke-linecap="round"/>
+    <line x1="200" y1="24" x2="134" y2="71" stroke="#E5B54F" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="132" cy="74" r="7.5" fill="#FBF4E4" stroke="#10231C" stroke-width="3"/>
+  </g>
+</svg>

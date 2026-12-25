@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Large curling ocean wave -->
+  <path d="M12 88c6-34 28-56 62-56 18 0 32 7 38 17-12-4-23-1-27 9-4 9 3 18 11 19 8 1 15-4 20-12v37c-3 6-8 10-15 10H22c-7 0-12-5-10-12v-12z" fill="#2A6E91" stroke="#10231C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Crest & inner curl highlight -->
+  <path d="M26 78c6-24 22-37 46-37 14 0 24 4 30 10-10-2-19 2-22 10-3 9 2 18 12 21-15 6-36 10-66-4z" fill="#4B9AC0"/>
+  <!-- Foam curl -->
+  <path d="M74 32c14-1 26 5 32 16-5 1-10-1-14-3-3-1-6 0-7 3-2 4 1 10 8 13-11 2-18-6-17-15 1-6 4-10-2-14z" fill="#FBF4E4" stroke="#10231C" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- White splash drops -->
+  <circle cx="108" cy="30" r="4.5" fill="#FBF4E4" stroke="#10231C" stroke-width="2"/>
+  <circle cx="98" cy="20" r="3" fill="#FBF4E4"/>
+  <circle cx="114" cy="43" r="3" fill="#FBF4E4"/>
+  <!-- Front rolling swell -->
+  <path d="M12 94c14-8 26 6 40-1s26 7 40 0 18 3 24 1v12c0 5-4 8-9 8H20c-5 0-8-4-8-9V94z" fill="#1D4F6E" stroke="#10231C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M22 98c10-4 20 3 30-1s20 4 30 0 16 2 22 0" stroke="#8BD0EA" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

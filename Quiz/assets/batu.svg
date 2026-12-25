@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Natural river stones ("batu") stacked cleanly for instant recognition -->
+  <ellipse cx="64" cy="100" rx="50" ry="9" fill="#10231C" opacity="0.45"/>
+  <!-- Back right rock -->
+  <path d="M74 66c8-10 24-11 34-2 8 7 10 18 5 26-4 7-18 9-32 7-12-2-14-22-7-31z" fill="#71807A" stroke="#10231C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M80 68c6-5 16-5 22 0" stroke="#9AA7A1" stroke-width="3" stroke-linecap="round"/>
+  <!-- Large angular river rock -->
+  <path d="M16 86l5-24 17-14 26 2 18 16 4 22c-6 8-20 12-38 11-18-1-28-6-32-13z" fill="#9AA7A1" stroke="#10231C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M23 64l16-12 22 2-12 16-24 2-2-8z" fill="#C6D0CB"/>
+  <path d="M49 70l12-16 18 14-8 16-22-14z" fill="#82918B"/>
+  <!-- Subtle stone texture speckles -->
+  <circle cx="34" cy="78" r="2.2" fill="#5D6B65"/>
+  <circle cx="46" cy="84" r="1.8" fill="#5D6B65"/>
+  <circle cx="62" cy="82" r="2.4" fill="#5D6B65"/>
+  <circle cx="40" cy="61" r="1.8" fill="#71807A"/>
+  <!-- Small smooth sling stone in front -->
+  <ellipse cx="86" cy="92" rx="14" ry="9" fill="#B4C0BA" stroke="#10231C" stroke-width="2.8"/>
+  <path d="M78 89c4-3 10-3 14-1" stroke="#FBF4E4" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
