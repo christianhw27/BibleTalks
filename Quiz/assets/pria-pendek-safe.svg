@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Frameless height comparison: tall silhouette + short man (safe cartoon version) -->
+  <path d="M8 112h112" stroke="#FFD02E" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="34" cy="24" r="11" fill="#64748B" stroke="#180326" stroke-width="3.2"/>
+  <path d="M18 48c0-7 7-12 16-12s16 5 16 12v30h-7v34H25V78h-7V48z" fill="#64748B" stroke="#180326" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M12 62h92" stroke="#FFE66D" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M88 30v20M80 42l8 10 8-10" stroke="#FF7B00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="72" r="12" fill="#F2C69E" stroke="#180326" stroke-width="3.4"/>
+  <path d="M76 70c0-8 5-13 12-13s12 5 12 13c-3-4-7-5-12-5s-9 1-12 5z" fill="#4A2F1B" stroke="#180326" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="84" cy="72" r="2.2" fill="#180326"/>
+  <circle cx="92" cy="72" r="2.2" fill="#180326"/>
+  <path d="M84.5 77c2 2 5 2 7 0" stroke="#180326" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M73 91c0-5 7-8 15-8s15 3 15 8v10H73V91z" fill="#3B82A6" stroke="#180326" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M76 101v11h10v-11M90 101v11h10v-11" fill="#1E293B" stroke="#180326" stroke-width="3.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Frameless clear tombstone / grave (mati dikubur / kuburan) -->
+  <!-- Ground shadow -->
+  <ellipse cx="64" cy="108" rx="48" ry="8" fill="#180326" opacity="0.28"/>
+  <!-- Stone tombstone -->
+  <path d="M34 94V52c0-18 13-30 30-30s30 12 30 30v42H34z" fill="#94A3B8" stroke="#180326" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Lighter inner stone bevel -->
+  <path d="M42 90V53c0-13 10-22 22-22s22 9 22 22v37H42z" fill="#CBD5E1"/>
+  <!-- Carved cross on tombstone -->
+  <path d="M64 40v34M51 52h26" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Base pedestal slab -->
+  <rect x="26" y="88" width="76" height="14" rx="4" fill="#64748B" stroke="#180326" stroke-width="3.8"/>
+  <!-- Dirt mound in front -->
+  <path d="M18 106c10-12 28-16 46-16s36 4 46 16H18z" fill="#7C4A27" stroke="#180326" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Grass tufts -->
+  <path d="M24 102l-4-10M28 101l2-11M98 101l-2-10M103 102l5-9" stroke="#22A845" stroke-width="4" stroke-linecap="round"/>
+  <!-- Small white grave flower -->
+  <circle cx="88" cy="96" r="4" fill="#FFE66D" stroke="#180326" stroke-width="1.8"/>
+</svg>

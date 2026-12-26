@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Purple square badge with Star of David (Bintang Daud) -->
+  <rect x="14" y="14" width="100" height="100" rx="22" fill="#8E24AA" stroke="#180326" stroke-width="4"/>
+  <!-- Top subtle highlight -->
+  <rect x="20" y="20" width="88" height="44" rx="16" fill="#BA68C8" opacity="0.35"/>
+  <!-- Upward triangle -->
+  <polygon points="64,28 96,82 32,82" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round"/>
+  <!-- Downward triangle -->
+  <polygon points="64,100 96,46 32,46" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round"/>
+</svg>

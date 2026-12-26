@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Frameless cave tomb with big round stone rolled aside (batu kubur terguling) -->
+  <!-- Ground shadow -->
+  <ellipse cx="64" cy="108" rx="56" ry="8" fill="#180326" opacity="0.28"/>
+  <!-- Rocky hill / tomb cliff -->
+  <path d="M10 104C10 58 26 22 60 22c28 0 48 28 54 82H10z" fill="#8B7D6B" stroke="#180326" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Subtle rock highlight ridge -->
+  <path d="M22 68c8-22 20-36 38-36 10 0 20 6 28 18" stroke="#B5A692" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <!-- Dark tomb cave entrance -->
+  <path d="M24 104V68c0-18 11-28 24-28s24 10 24 28v36H24z" fill="#1C1026" stroke="#180326" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- Warm golden miracle light inside entrance -->
+  <path d="M32 104V72c0-12 7-19 16-19s16 7 16 19v32H32z" fill="#FFD02E" opacity="0.32"/>
+  <path d="M38 104V78c0-8 4-13 10-13s10 5 10 13v26H38z" fill="#FFE66D" opacity="0.48"/>
+  <!-- Big round tomb stone rolled to the right -->
+  <circle cx="91" cy="83" r="24" fill="#9E9589" stroke="#180326" stroke-width="4"/>
+  <path d="M76 74c5-8 14-12 23-9" stroke="#D1C7BA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M84 96c8 3 16 0 20-7" stroke="#6E655A" stroke-width="4" stroke-linecap="round"/>
+  <!-- Motion arrow showing the stone rolled right -->
+  <path d="M62 56c12-4 24-2 33 6" stroke="#FFD02E" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M90 52l7 11-12 1" fill="#FFD02E" stroke="#180326" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Ground bar -->
+  <path d="M6 105h116" stroke="#180326" stroke-width="4" stroke-linecap="round"/>
+</svg>

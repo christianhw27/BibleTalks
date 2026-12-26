@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Frameless bold multiply by 4 (dikali 4 / mengganti 4 kali lipat) -->
+  <!-- Light sunburst accents -->
+  <path d="M64 10v10M24 22l7 7M104 22l-7 7" stroke="#FFE66D" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Bold multiply sign (×) on left -->
+  <path d="M18 46l34 36M52 46L18 82" stroke="#180326" stroke-width="17" stroke-linecap="round"/>
+  <path d="M18 46l34 36M52 46L18 82" stroke="#FF7B00" stroke-width="9.5" stroke-linecap="round"/>
+  <!-- Giant golden number 4 badge on right -->
+  <rect x="64" y="28" width="54" height="72" rx="14" fill="#FFD02E" stroke="#180326" stroke-width="4"/>
+  <text x="91" y="84" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="60" font-weight="900" fill="#240838">4</text>
+</svg>

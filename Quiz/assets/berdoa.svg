@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Frameless bold praying hands (clear & unmistakable "berdoa" icon!) -->
+  <!-- Subtle golden light rays above hands -->
+  <path d="M64 8v12M36 16l7 10M92 16l-7 10M18 38l10 4M110 38l-10 4" stroke="#FFD02E" stroke-width="5" stroke-linecap="round"/>
+  <!-- Left praying palm & wrist -->
+  <path d="M64 106L34 86c-6-4-8-11-5-17l22-40c3-5 10-5 13 0v77z" fill="#F2C69E" stroke="#180326" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- Right praying palm & wrist -->
+  <path d="M64 106l30-20c6-4 8-11 5-17L77 29c-3-5-10-5-13 0v77z" fill="#E8B486" stroke="#180326" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- Finger crease lines left -->
+  <path d="M46 66l11-22M52 72l8-18" stroke="#B67D52" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Finger crease lines right -->
+  <path d="M82 66L71 44M76 72l-8-18" stroke="#B67D52" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Subtle thumb curves -->
+  <path d="M40 82c4-8 10-12 16-12M88 82c-4-8-10-12-16-12" stroke="#180326" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Center meeting line between palms -->
+  <path d="M64 28v76" stroke="#180326" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Sleeves at the bottom (royal purple matching Ester clues) -->
+  <path d="M22 104l20-16 14 22-18 14-16-20z" fill="#9333EA" stroke="#180326" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M106 104L86 88l-14 22 18 14 16-20z" fill="#7E22CE" stroke="#180326" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Gold sleeve cuffs -->
+  <path d="M27 100l15-12M101 100L86 88" stroke="#FFD02E" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

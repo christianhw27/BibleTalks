@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Frameless dramatic whirlwind / tornado (angin puting beliung) -->
+  <!-- Dark billowing storm cloud at top -->
+  <path d="M12 34c0-11 10-19 23-18 5-10 17-15 30-12 13-3 25 4 29 14 13 0 22 7 22 17 0 10-10 16-23 16H35c-13 0-23-7-23-17z" fill="#64748B" stroke="#180326" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M22 33c0-7 7-12 16-11 4-6 12-9 21-7" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Bold swirling tornado funnel rings -->
+  <ellipse cx="64" cy="48" rx="44" ry="10.5" fill="#94A3B8" stroke="#180326" stroke-width="3.6"/>
+  <ellipse cx="60" cy="63" rx="34" ry="8.5" fill="#CBD5E1" stroke="#180326" stroke-width="3.6"/>
+  <ellipse cx="67" cy="78" rx="25" ry="7" fill="#E2E8F0" stroke="#180326" stroke-width="3.4"/>
+  <ellipse cx="61" cy="92" rx="17" ry="5.5" fill="#CBD5E1" stroke="#180326" stroke-width="3.2"/>
+  <ellipse cx="67" cy="105" rx="10" ry="4.2" fill="#94A3B8" stroke="#180326" stroke-width="3"/>
+  <path d="M62 109c2 6 8 10 12 12" stroke="#180326" stroke-width="3.8" stroke-linecap="round"/>
+  <!-- Crisp wind swirl lines -->
+  <path d="M12 58c12 3 22 5 34 2" stroke="#E0F7FF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M88 68c11-2 20-4 28-8" stroke="#E0F7FF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M22 86c9 2 17 2 25 0" stroke="#E0F7FF" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M88 94c8-2 15-4 20-8" stroke="#E0F7FF" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Flying dust & leaf specs -->
+  <circle cx="24" cy="72" r="3.5" fill="#E2E8F0" stroke="#180326" stroke-width="1.6"/>
+  <circle cx="106" cy="80" r="3.5" fill="#E2E8F0" stroke="#180326" stroke-width="1.6"/>
+  <circle cx="38" cy="102" r="2.8" fill="#CBD5E1"/>
+</svg>

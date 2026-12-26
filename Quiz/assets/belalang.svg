@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Frameless bold unmistakable grasshopper / locust (belalang) -->
+  <!-- Ground shadow -->
+  <ellipse cx="64" cy="100" rx="44" ry="7" fill="#180326" opacity="0.28"/>
+  <!-- Long curved antennae -->
+  <path d="M98 44c8-15 16-22 24-24M100 50c11-7 19-9 25-6" stroke="#180326" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M98 44c8-15 16-22 24-24M100 50c11-7 19-9 25-6" stroke="#8CE853" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Front & middle legs -->
+  <path d="M80 72l12 18 10 4M60 72l4 20 12 4" stroke="#180326" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 72l12 18 10 4M60 72l4 20 12 4" stroke="#64C43D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Segmented bright green body -->
+  <path d="M12 68c12-13 34-18 60-14 14 2 24 6 28 12-5 9-18 14-36 14-24 0-42-3-52-12z" fill="#64C43D" stroke="#180326" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Abdomen stripes -->
+  <path d="M30 62l-3 12M42 59l-2 16M54 58v19" stroke="#2D6A1A" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Translucent lime wing -->
+  <path d="M14 66c16-16 44-22 72-12-16 8-42 12-72 12z" fill="#B6F06C" stroke="#180326" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Thorax shield -->
+  <path d="M70 46c15-3 25 5 27 18-8 8-18 11-28 8-5-8-5-18 1-26z" fill="#4BAE2D" stroke="#180326" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- Head -->
+  <ellipse cx="101" cy="56" rx="13" ry="15" transform="rotate(-12 101 56)" fill="#5CC137" stroke="#180326" stroke-width="3.6"/>
+  <!-- Big expressive eye -->
+  <circle cx="104" cy="50" r="5.5" fill="#180326"/>
+  <circle cx="105.5" cy="48.2" r="2" fill="#FFF8E6"/>
+  <!-- Signature huge bent jumping hind leg -->
+  <path d="M56 64L36 30l-6 42" stroke="#180326" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 64L36 30l-6 42" stroke="#4BAE2D" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 72L14 96H6" stroke="#180326" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 72L14 96H6" stroke="#64C43D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Spines on hind leg -->
+  <path d="M26 78l-5-2M20 87l-5-2" stroke="#180326" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

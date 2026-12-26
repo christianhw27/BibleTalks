@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Frameless clear Queen portrait wearing a golden crown -->
+  <!-- Long flowing dark hair behind -->
+  <path d="M26 56c0-22 16-36 38-36s38 14 38 36v42c0 8-5 12-12 12H38c-7 0-12-4-12-12V56z" fill="#231426" stroke="#180326" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Neck -->
+  <rect x="54" y="76" width="20" height="22" fill="#E6B38A" stroke="#180326" stroke-width="3"/>
+  <!-- Royal purple shoulders & robe -->
+  <path d="M16 122c3-24 21-36 48-36s45 12 48 36H16z" fill="#9333EA" stroke="#180326" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Royal gold collar trim -->
+  <path d="M40 90c9 11 39 11 48 0" stroke="#FFD02E" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="64" cy="99" r="5" fill="#E11D24" stroke="#180326" stroke-width="2.4"/>
+  <!-- Face -->
+  <path d="M39 54c0-14 11-24 25-24s25 10 25 24v7c0 15-11 26-25 26S39 76 39 61v-7z" fill="#F2C69E" stroke="#180326" stroke-width="3.4"/>
+  <!-- Side hair strands framing face -->
+  <path d="M37 58c0-18 12-28 27-28s27 10 27 28c-6-9-14-15-27-15s-21 6-27 15z" fill="#231426" stroke="#180326" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Expressive eyes -->
+  <circle cx="53" cy="59" r="3.8" fill="#180326"/>
+  <circle cx="75" cy="59" r="3.8" fill="#180326"/>
+  <circle cx="51.8" cy="57.6" r="1.4" fill="#FFF8E6"/>
+  <circle cx="73.8" cy="57.6" r="1.4" fill="#FFF8E6"/>
+  <!-- Eyelashes & soft brows -->
+  <path d="M47 54l5-1.5M76 52.5l5 1.5" stroke="#180326" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Warm smile & blush -->
+  <path d="M55 72c4.5 5 13.5 5 18 0" stroke="#B83B4B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="46" cy="67" r="4" fill="#EC8B84" opacity="0.5"/>
+  <circle cx="82" cy="67" r="4" fill="#EC8B84" opacity="0.5"/>
+  <!-- Golden crown perched on head -->
+  <path d="M30 22l15 14 19-25 19 25 15-14-6 27H36L30 22z" fill="#FFD02E" stroke="#180326" stroke-width="3.4" stroke-linejoin="round"/>
+  <rect x="35" y="40" width="58" height="10" rx="3.5" fill="#E0A010" stroke="#180326" stroke-width="3"/>
+  <circle cx="64" cy="45" r="3.4" fill="#E11D24" stroke="#180326" stroke-width="1.6"/>
+  <circle cx="49" cy="45" r="2.8" fill="#22A845" stroke="#180326" stroke-width="1.5"/>
+  <circle cx="79" cy="45" r="2.8" fill="#22A845" stroke="#180326" stroke-width="1.5"/>
+  <circle cx="30" cy="20" r="4.5" fill="#FFE66D" stroke="#180326" stroke-width="2.4"/>
+  <circle cx="64" cy="10" r="5.2" fill="#FFE66D" stroke="#180326" stroke-width="2.4"/>
+  <circle cx="98" cy="20" r="4.5" fill="#FFE66D" stroke="#180326" stroke-width="2.4"/>
+</svg>

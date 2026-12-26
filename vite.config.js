@@ -18,8 +18,17 @@ const serveQuizAssets = (baseDir, pathname, res) => {
   if (!filePath.startsWith(baseDir + path.sep) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
     return false
   }
-  const contentType = filePath.endsWith('.svg') ? 'image/svg+xml' : 'application/octet-stream'
-  res.setHeader('Content-Type', contentType)
+  const ext = path.extname(filePath).toLowerCase()
+  const mimeMap = {
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.mp4': 'video/mp4',
+    '.webm': 'video/webm',
+  }
+  res.setHeader('Content-Type', mimeMap[ext] || 'application/octet-stream')
   fs.createReadStream(filePath).pipe(res)
   return true
 }

@@ -262,23 +262,72 @@
       gap: clamp(0.85rem, 1.8vw, 1.4rem);
     }
 
-    /* Progress bar along top edge of stage frame */
-    .stage-progress {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      border-radius: calc(var(--radius-stage) - 3px) calc(var(--radius-stage) - 3px) 0 0;
-      overflow: hidden;
-      background: var(--outline-plum);
+    /* Format penjelasan 3 model soal */
+    .formats-slide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 1.65rem);
+      text-align: center;
     }
 
-    .stage-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #E11D24 0%, #FF7B00 42%, #FFD02E 78%, #49D66A 100%);
-      width: 0%;
-      transition: width 260ms ease;
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(0.85rem, 2vw, 1.5rem);
+      width: 100%;
+    }
+
+    .format-card {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-brass);
+      border-radius: var(--radius-card);
+      box-shadow: 0 5px 0 var(--outline-plum);
+      padding: clamp(1.1rem, 2.2vw, 1.75rem);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 0.65rem;
+    }
+
+    .format-badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: var(--accent-gold-ink);
+      font-family: var(--font-display);
+      font-size: clamp(0.82rem, 1.15vw, 0.98rem);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .format-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--text-cream);
+      text-shadow: 0 2px 0 var(--outline-plum);
+    }
+
+    .format-desc {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .format-example {
+      margin: auto 0 0;
+      padding-top: 0.6rem;
+      width: 100%;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: clamp(0.88rem, 1.25vw, 1rem);
+      font-weight: 700;
+      color: var(--accent-gold);
     }
 
     /* Question context header inside stage */
@@ -559,16 +608,16 @@
       margin: 0;
       font-family: var(--font-sans);
       font-weight: 800;
-      font-size: clamp(1.5rem, 3.1vw, 2.65rem);
-      line-height: 1.44;
+      font-size: clamp(1.22rem, 2.35vw, 2.05rem);
+      line-height: 1.5;
       color: var(--text-cream);
     }
 
     .verse-blank {
       display: inline-block;
-      min-width: 6ch;
-      padding: 0 0.45em 0.08em;
-      margin-inline: 0.1em;
+      min-width: 4.8ch;
+      padding: 0 0.4em 0.06em;
+      margin-inline: 0.08em;
       border-bottom: 4px solid var(--accent-gold);
       color: var(--accent-gold);
       font-weight: 700;
@@ -601,8 +650,8 @@
     }
 
     .letter-tile {
-      width: clamp(48px, 7.2vw, 94px);
-      height: clamp(56px, 8vw, 104px);
+      width: clamp(38px, 5.4vw, 74px);
+      height: clamp(48px, 6.4vw, 86px);
       border-radius: var(--radius-tile);
       border: 3px solid var(--border-brass);
       background: var(--bg-slot);
@@ -612,9 +661,14 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4.4vw, 3.8rem);
+      font-size: clamp(1.55rem, 3.3vw, 2.8rem);
       font-weight: 400;
       transition: transform 260ms ease, background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .letter-gap {
+      width: clamp(16px, 2.2vw, 34px);
+      flex-shrink: 0;
     }
 
     .letter-tile.is-given {
@@ -696,13 +750,14 @@
 
     .answer-text {
       font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3.2vw, 2.7rem);
+      font-size: clamp(1.2rem, 2.3vw, 2.05rem);
       font-weight: 400;
-      letter-spacing: 0.025em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--text-cream);
       text-shadow: 0 3px 0 #072B12;
-      line-height: 1.15;
+      line-height: 1.25;
+      overflow-wrap: break-word;
     }
 
     .answer-extra {
@@ -924,9 +979,277 @@
       justify-content: center;
     }
 
+    /* ===== HILARIOUS SALAH JUMPSCARE ===== */
+    .jumpscare-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: jumpscareSlam 220ms cubic-bezier(0.12, 0.95, 0.25, 1.25) both,
+                 jumpscareJitter 120ms 220ms linear infinite;
+    }
+
+    .jumpscare-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 0 26px rgba(255, 38, 38, 0.95)) drop-shadow(0 0 60px rgba(220, 38, 38, 0.7));
+    }
+
+    @keyframes jumpscareSlam {
+      0%   { opacity: 0; transform: scale(0.12) rotate(-14deg); }
+      60%  { opacity: 1; transform: scale(1.42) rotate(5deg); }
+      100% { opacity: 1; transform: scale(1.18) rotate(0deg); }
+    }
+
+    @keyframes jumpscareJitter {
+      0%   { transform: scale(1.18) translate(0, 0) rotate(0deg); }
+      20%  { transform: scale(1.24) translate(-7px, 4px) rotate(-3.5deg); }
+      40%  { transform: scale(1.20) translate(8px, -5px) rotate(3deg); }
+      60%  { transform: scale(1.26) translate(-5px, -4px) rotate(-2deg); }
+      80%  { transform: scale(1.22) translate(6px, 5px) rotate(3.5deg); }
+      100% { transform: scale(1.18) translate(0, 0) rotate(0deg); }
+    }
+
+    .reaction-card.type-benar .reaction-icon,
+    .reaction-card.type-salah .reaction-icon {
+      width: auto;
+      height: clamp(190px, 32vh, 270px);
+      aspect-ratio: 320 / 300;
+      overflow: visible;
+    }
+
+    /* ===== SANTA BENAR: lifts gift box -> lid pops -> DAR confetti! ===== */
+    .santa-gift-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .santa-gift-svg .sg-santa {
+      transform-origin: 160px 260px;
+      animation: sgSantaCheer 680ms ease-out both;
+    }
+    .santa-gift-svg .sg-box {
+      transform-origin: 160px 248px;
+      animation: sgBoxLiftShake 460ms ease-in-out both;
+    }
+    .santa-gift-svg .sg-lid {
+      transform-origin: 160px 192px;
+      animation: sgLidPop 900ms 430ms cubic-bezier(0.18, 0.9, 0.32, 1.1) both;
+    }
+    .santa-gift-svg .sg-burst {
+      transform-origin: 160px 192px;
+      animation: sgConfettiBurst 820ms 430ms cubic-bezier(0.15, 0.85, 0.35, 1) both;
+    }
+    .santa-gift-svg .sg-ray {
+      transform-origin: 160px 192px;
+      animation: sgRayGlow 700ms 430ms ease-out both;
+    }
+    .santa-gift-svg .sg-head {
+      transform-origin: 160px 135px;
+      animation: sgHeadJoy 520ms 430ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    }
+
+    @keyframes sgSantaCheer {
+      0%   { transform: scale(0.9) translateY(14px); }
+      45%  { transform: scale(1.03) translateY(-4px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    @keyframes sgBoxLiftShake {
+      0%   { transform: translateY(20px) scale(0.85); }
+      35%  { transform: translateY(-6px) rotate(-6deg) scale(1.04); }
+      55%  { transform: translateY(-8px) rotate(6deg) scale(1.06); }
+      75%  { transform: translateY(-4px) rotate(-4deg) scale(1.08); }
+      92%  { transform: translateY(-2px) rotate(2deg) scale(1.05); }
+      100% { transform: translateY(0) rotate(0) scale(1); }
+    }
+    @keyframes sgLidPop {
+      0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      28%  { transform: translate(26px, -68px) rotate(28deg) scale(1.05); opacity: 1; }
+      65%  { transform: translate(58px, -110px) rotate(56deg) scale(0.96); opacity: 0.95; }
+      100% { transform: translate(86px, -96px) rotate(78deg) scale(0.82); opacity: 0; }
+    }
+    @keyframes sgConfettiBurst {
+      0%   { opacity: 0; transform: scale(0.15) translateY(12px); }
+      22%  { opacity: 1; transform: scale(1.15) translateY(-16px); }
+      100% { opacity: 0; transform: scale(1.65) translateY(-56px); }
+    }
+    @keyframes sgRayGlow {
+      0%   { opacity: 0; transform: scale(0.3); }
+      25%  { opacity: 1; transform: scale(1.18); }
+      100% { opacity: 0; transform: scale(1.55); }
+    }
+    @keyframes sgHeadJoy {
+      0%   { transform: translateY(0); }
+      40%  { transform: translateY(-10px) rotate(-4deg); }
+      75%  { transform: translateY(2px) rotate(3deg); }
+      100% { transform: translateY(0) rotate(0); }
+    }
+
+    /* ===== SANTA SALAH: shakes -> DARRR red explosion! ===== */
+    .santa-gift-svg .ss-box {
+      transform-origin: 160px 236px;
+      animation: ssBoxRattle 280ms ease-in-out both;
+    }
+    .santa-gift-svg .ss-blast {
+      transform-origin: 160px 205px;
+      animation: ssRedBoom 780ms 260ms cubic-bezier(0.15, 0.9, 0.25, 1) both;
+    }
+    .santa-gift-svg .ss-ring {
+      transform-origin: 160px 205px;
+      animation: ssRingExpand 700ms 260ms ease-out both;
+    }
+    .santa-gift-svg .ss-ring-2 {
+      transform-origin: 160px 205px;
+      animation: ssRingExpand 780ms 340ms ease-out both;
+    }
+    .santa-gift-svg .ss-santa {
+      transform-origin: 160px 260px;
+      animation: ssSantaShock 600ms 260ms ease-out both;
+    }
+    .santa-gift-svg .ss-lid {
+      transform-origin: 160px 192px;
+      animation: ssLidBlow 680ms 260ms ease-out both;
+    }
+
+    @keyframes ssBoxRattle {
+      0%   { transform: translateX(0); }
+      25%  { transform: translateX(-10px) rotate(-6deg); }
+      50%  { transform: translateX(10px) rotate(6deg); }
+      75%  { transform: translateX(-8px) rotate(-4deg); }
+      100% { transform: translateX(0) scale(1.1); }
+    }
+    @keyframes ssRedBoom {
+      0%   { opacity: 0; transform: scale(0.15) rotate(-18deg); }
+      18%  { opacity: 1; transform: scale(1.22) rotate(6deg); }
+      58%  { opacity: 0.95; transform: scale(1.38) rotate(-4deg); }
+      100% { opacity: 0; transform: scale(1.68) rotate(10deg); }
+    }
+    @keyframes ssRingExpand {
+      0%   { opacity: 0.9; transform: scale(0.2); }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
+    @keyframes ssSantaShock {
+      0%   { transform: translateY(0) scale(1); }
+      22%  { transform: translateY(10px) scale(1.06, 0.92); }
+      50%  { transform: translateY(-6px) rotate(-5deg); }
+      75%  { transform: translateY(2px) rotate(3deg); }
+      100% { transform: translateY(0) rotate(0); }
+    }
+    @keyframes ssLidBlow {
+      0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+      40%  { transform: translate(-44px, -78px) rotate(-48deg); opacity: 1; }
+      100% { transform: translate(-92px, -96px) rotate(-95deg); opacity: 0; }
+    }
+
     .reaction-card.type-drum .reaction-icon {
-      width: clamp(240px, 38vw, 390px);
-      aspect-ratio: 220 / 180;
+      width: auto;
+      height: clamp(300px, 56vh, 490px);
+      aspect-ratio: 360 / 540;
+      filter: drop-shadow(0 0 32px rgba(255, 208, 46, 0.45));
+    }
+
+    .santa-drum-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .santa-drum-svg .s-body {
+      transform-origin: 180px 440px;
+      animation: sBodyGroove calc(var(--drum-beat, 115ms) * 2) ease-in-out infinite alternate;
+    }
+    .santa-drum-svg .s-head {
+      transform-origin: 180px 175px;
+      animation: sHeadBob calc(var(--drum-beat, 115ms) * 2) ease-in-out infinite alternate;
+    }
+    .santa-drum-svg .s-pom {
+      transform-origin: 96px 86px;
+      animation: sPomWag calc(var(--drum-beat, 115ms) * 2) ease-in-out infinite alternate;
+    }
+    .santa-drum-svg .s-arm-l {
+      transform-origin: 98px 256px;
+      animation: sStickLeft var(--drum-beat, 115ms) cubic-bezier(0.24, 0.9, 0.32, 1) infinite alternate;
+    }
+    .santa-drum-svg .s-arm-r {
+      transform-origin: 256px 248px;
+      animation: sStickRight var(--drum-beat, 115ms) cubic-bezier(0.24, 0.9, 0.32, 1) infinite alternate-reverse;
+    }
+    .santa-drum-svg .s-drum {
+      transform-origin: 234px 312px;
+      animation: sDrumBounce var(--drum-beat, 115ms) ease-out infinite alternate;
+    }
+    .santa-drum-svg .s-drumhead {
+      transform-origin: 232px 294px;
+      animation: sHeadHit var(--drum-beat, 115ms) ease-out infinite alternate;
+    }
+    .santa-drum-svg .s-ripple-l {
+      transform-origin: 212px 294px;
+      animation: sRipplePop calc(var(--drum-beat, 115ms) * 2) ease-out infinite;
+    }
+    .santa-drum-svg .s-ripple-r {
+      transform-origin: 248px 291px;
+      animation: sRipplePop calc(var(--drum-beat, 115ms) * 2) ease-out infinite;
+      animation-delay: var(--drum-beat, 115ms);
+    }
+    .santa-drum-svg .s-spark-l {
+      transform-origin: 212px 282px;
+      animation: sSparkPop calc(var(--drum-beat, 115ms) * 2) ease-out infinite;
+    }
+    .santa-drum-svg .s-spark-r {
+      transform-origin: 264px 276px;
+      animation: sSparkPop calc(var(--drum-beat, 115ms) * 2) ease-out infinite;
+      animation-delay: var(--drum-beat, 115ms);
+    }
+    .santa-drum-svg .s-motion-l {
+      animation: sMotionBlink calc(var(--drum-beat, 115ms) * 2) ease-out infinite;
+    }
+
+    @keyframes sBodyGroove {
+      0%   { transform: translateY(0) rotate(-1.3deg); }
+      100% { transform: translateY(-4px) rotate(1.3deg); }
+    }
+    @keyframes sHeadBob {
+      0%   { transform: translateY(0) rotate(-2deg); }
+      100% { transform: translateY(3px) rotate(2deg); }
+    }
+    @keyframes sPomWag {
+      0%   { transform: rotate(-16deg) translateY(0); }
+      100% { transform: rotate(14deg) translateY(-6px); }
+    }
+    @keyframes sStickLeft {
+      0%   { transform: rotate(-22deg); }
+      100% { transform: rotate(11deg); }
+    }
+    @keyframes sStickRight {
+      0%   { transform: rotate(22deg); }
+      100% { transform: rotate(-13deg); }
+    }
+    @keyframes sDrumBounce {
+      0%   { transform: translateY(0) scale(1, 1); }
+      100% { transform: translateY(3px) scale(1.028, 0.968); }
+    }
+    @keyframes sHeadHit {
+      0%   { transform: scale(1, 1); }
+      100% { transform: scale(0.96, 1.06); }
+    }
+    @keyframes sRipplePop {
+      0%   { opacity: 0.7; transform: scale(0.35); }
+      100% { opacity: 0; transform: scale(1.45); }
+    }
+    @keyframes sSparkPop {
+      0%   { opacity: 0; transform: scale(0.35); }
+      20%  { opacity: 1; transform: scale(1.2); }
+      65%  { opacity: 0.45; transform: scale(1.4); }
+      100% { opacity: 0; transform: scale(1.55); }
+    }
+    @keyframes sMotionBlink {
+      0%, 100% { opacity: 0.15; }
+      45%      { opacity: 0.9; }
     }
 
     .reaction-card.type-drum .drum-bar {
@@ -1203,6 +1526,24 @@
       color: var(--text-muted);
     }
 
+    .gamepad-status {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(34, 168, 69, 0.2);
+      border: 1.5px solid #49D66A;
+      color: #8DF7A5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .gamepad-status.is-connected {
+      display: inline-flex;
+    }
+
     /* Gameshow keyframes: kept active for live projector reaction overlays even if OS animations vary */
     @keyframes popIn {
       0% { transform: scale(0.84); opacity: 0; }
@@ -1260,6 +1601,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .formats-grid {
+        grid-template-columns: 1fr;
+      }
+
       .stage-frame {
         min-height: auto;
         padding: 2.25rem 1.75rem;
@@ -1310,6 +1655,7 @@
       <span>Christmas Games: Rebutan Hadiah</span>
     </div>
     <div class="header-meta">
+      <span id="gamepad-status" class="gamepad-status" aria-live="polite">Gamepad aktif</span>
       <span id="audio-status" class="audio-status" aria-live="polite">Suara aktif saat interaksi pertama</span>
       <span id="slide-counter" class="slide-counter" aria-live="polite">Pembukaan</span>
     </div>
@@ -1339,10 +1685,6 @@
       <path d="M-10 8 C30 22, 70 40, 118 68" stroke="#115E27" stroke-width="4" stroke-linecap="round"/>
     </svg>
     <section class="stage-frame" aria-live="polite" aria-label="Layar kuis proyektor">
-      <div class="stage-progress" aria-hidden="true">
-        <div id="stage-progress-fill" class="stage-progress-fill"></div>
-      </div>
-
       <svg class="stage-corner tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
         <path d="M2 18V2h16"/>
         <path d="M6 12V6h6"/>
@@ -1502,14 +1844,46 @@
           shortTitle: "Briefing Aturan",
           typeTag: "Pembukaan",
           title: "Christmas Games: Rebutan Hadiah",
-          subtitle: "10 soal utama (Tebak Gambar, Tebak Ayat, Tebak Tokoh Pola Huruf) serta 3 soal cadangan.",
+          subtitle: "Tebak Gambar, Tebak Ayat, dan Tebak Kota Pola Huruf.",
           rules: [
             "Kapan pun tahu jawabannya, langsung angkat tangan.",
             "Kalau benar, langsung bawa pulang hadiah.",
             "Kalau salah, gugur khusus untuk soal itu saja dan boleh ikut lagi di soal berikutnya."
           ],
-          mcScript: "Halo semuanya! Sekarang kita masuk ke sesi paling seru, yaitu Rebutan Hadiah! Ada 10 soal utama dengan 3 tipe: Tebak Gambar, Tebak Ayat, dan Tebak Tokoh pakai pola huruf. Aturannya gampang banget: kapan pun kalian tahu jawabannya, langsung angkat tangan! Kalau jawabannya benar, langsung bawa pulang hadiah. Tapi kalau salah, kalian gugur khusus untuk soal itu saja, dan boleh ikut lagi di soal berikutnya. Sudah siap? Kita mulai dari Tipe 1: Tebak Gambar!",
+          mcScript: "Halo semuanya! Sekarang kita masuk ke sesi paling seru, yaitu Rebutan Hadiah! Ada 10 soal utama dengan 3 tipe: Tebak Gambar, Tebak Ayat, dan Tebak Tokoh pakai pola huruf. Aturannya gampang banget: kapan pun kalian tahu jawabannya, langsung angkat tangan! Kalau jawabannya benar, langsung bawa pulang hadiah. Tapi kalau salah, kalian gugur khusus untuk soal itu saja, dan boleh ikut lagi di soal berikutnya. Yuk kita lihat dulu penjelasan 3 model soalnya!",
           answerKey: "Tidak ada kunci jawaban (slide pembukaan)."
+        },
+        {
+          id: "formats",
+          kind: "formats",
+          label: "Format Soal",
+          shortTitle: "Penjelasan 3 Model Soal",
+          typeTag: "Penjelasan",
+          title: "3 Model Soal",
+          subtitle: "Kenali cara main masing-masing tipe sebelum kita mulai!",
+          items: [
+            {
+              badge: "Tipe 1",
+              title: "Tebak Gambar",
+              desc: "Ada 4 gambar petunjuk yang dibuka satu per satu setiap tahap (jeda 3–5 detik). Langsung angkat tangan kapan pun sudah bisa menebak tokohnya!",
+              example: "Contoh: gambar → gambar → siapa aku?"
+            },
+            {
+              badge: "Tipe 2",
+              title: "Tebak Ayat",
+              desc: "Di layar muncul potongan ayat Alkitab terjemahan Baru (TB) dengan bagian kosong. Tebak kata yang tepat untuk melengkapi ayat tersebut!",
+              example: "Contoh: \"Kasih itu _____ dan murah hati...\""
+            },
+            {
+              badge: "Tipe 3",
+              title: "Tebak Kota (Pola Huruf)",
+              desc: "Awalnya hanya tampil kotak kosong & beberapa huruf yang terbuka. Langsung nebak? Angkat tangan! Jika belum, klu 1–3 akan dibuka bertahap.",
+              example: "Contoh: _ A _ _ _  +  Klu 1–3"
+            }
+          ],
+          nextLabel: "Lanjut ke Tipe 1",
+          mcScript: "Sebelum mulai, ini 3 model soalnya: Pertama, Tebak Gambar (4 soal), gambar dibuka satu per satu sampai kalian tahu tokohnya. Kedua, Tebak Ayat (3 soal), lengkapi bagian yang kosong dari ayat Alkitab terjemahan TB. Ketiga, Tebak Tokoh Pola Huruf (3 soal), tebak nama tokoh dari huruf yang terbuka, dan kalau belum ketemu kita buka klu 1 sampai 3. Sudah paham? Yuk mulai Tipe 1!",
+          answerKey: "Slide penjelasan 3 model soal."
         },
         {
           id: "intro-1",
@@ -1518,7 +1892,7 @@
           shortTitle: "Tipe 1: Tebak Gambar",
           typeTag: "Pengantar",
           title: "Tipe 1: Tebak Gambar",
-          desc: "4 soal. Gambar dibuka satu per satu setiap tahap dengan jeda 3 sampai 5 detik. Siapa cepat dia dapat.",
+          desc: "Gambar dibuka satu per satu setiap tahap dengan jeda 3 sampai 5 detik. Siapa cepat dia dapat.",
           nextLabel: "Mulai Soal 1",
           mcScript: "Kita mulai dari Tipe 1: Tebak Gambar! Gambar petunjuk akan muncul satu per satu per tahap dengan jeda 3 sampai 5 detik.",
           answerKey: "Pengantar Tipe 1 (Soal 1 sampai 4)."
@@ -1526,98 +1900,98 @@
         {
           id: "q1",
           kind: "emoji",
-          label: "Soal 1 / 10",
+          label: "Soal 1",
           shortTitle: "Soal 1: Siapa aku?",
           typeTag: "Tebak Gambar",
-          kicker: "Tipe 1: Tebak Gambar  |  Soal 1 dari 10",
+          kicker: "Tipe 1: Tebak Gambar  |  Soal 1",
           prompt: "Siapa aku?",
           cluesMedia: [
-            { src: "assets/pria.svg", alt: "Petunjuk 1: seorang pria" },
-            { src: "assets/kapal.svg", alt: "Petunjuk 2: kapal layar" },
-            { src: "assets/ombak.svg", alt: "Petunjuk 3: ombak besar" },
-            { src: "assets/ikan-besar.svg", alt: "Petunjuk 4: ikan besar" }
+            { src: "assets/kuburan.svg", alt: "Petunjuk 1: mati dikubur atau kuburan" },
+            { src: "assets/angka-4.svg", alt: "Petunjuk 2: angka 4 (empat hari)" },
+            { src: "assets/batu-kubur.svg", alt: "Petunjuk 3: batu kubur terguling" },
+            { src: "assets/lazarus-kain.svg", alt: "Petunjuk 4: orang berbalut kain berjalan keluar" }
           ],
-          answer: "NABI YUNUS",
-          answerNote: "Pria, kapal, ombak besar, dan ikan besar.",
+          answer: "LAZARUS",
+          answerNote: "Mati dikubur 4 hari, batu kubur terguling, lalu keluar masih berbalut kain kapan.",
           mcSteps: [
-            "Tahap 1: Soal 1, siapa aku? Ini petunjuk pertama: seorang pria. (jeda 3-5 detik)",
-            "Tahap 2: Lanjut petunjuk kedua: pria dan kapal. (jeda 3-5 detik)",
-            "Tahap 3: Masih belum ada? Petunjuk ketiga: ombak besar! (jeda 3-5 detik)",
-            "Tahap 4: Petunjuk terakhir: ikan besar! Siapa hayo?"
+            "Tahap 1: Soal 1, siapa aku? Petunjuk pertama: kuburan. (jeda 3-5 detik)",
+            "Tahap 2: Petunjuk kedua: angka 4! (jeda 3-5 detik)",
+            "Tahap 3: Petunjuk ketiga: batu kubur terguling! (jeda 3-5 detik)",
+            "Tahap 4: Petunjuk terakhir: orang berbalut kain berjalan keluar! Siapa hayo?"
           ],
-          mcAnswer: "Betul! Nabi Yunus!"
+          mcAnswer: "Betul! Lazarus!"
         },
         {
           id: "q2",
           kind: "emoji",
-          label: "Soal 2 / 10",
-          shortTitle: "Soal 2: Peristiwa apa ini?",
+          label: "Soal 2",
+          shortTitle: "Soal 2: Siapa aku?",
           typeTag: "Tebak Gambar",
-          kicker: "Tipe 1: Tebak Gambar  |  Soal 2 dari 10",
-          prompt: "Peristiwa apa ini?",
+          kicker: "Tipe 1: Tebak Gambar  |  Soal 2",
+          prompt: "Siapa aku?",
           cluesMedia: [
-            { src: "assets/bayi.svg", alt: "Petunjuk 1: seorang bayi" },
-            { src: "assets/bintang.svg", alt: "Petunjuk 2: bintang terang" },
-            { src: "assets/domba.svg", alt: "Petunjuk 3: seekor domba" },
-            { src: "assets/kandang.svg", alt: "Petunjuk 4: kandang atau palungan" }
+            { src: "assets/pria.svg", alt: "Petunjuk 1: seorang pria" },
+            { src: "assets/sungai.svg", alt: "Petunjuk 2: sungai" },
+            { src: "assets/jubah.svg", alt: "Petunjuk 3: jubah" },
+            { src: "assets/belalang.svg", alt: "Petunjuk 4: belalang" }
           ],
-          answer: "KELAHIRAN YESUS",
-          answerNote: "Bayi, bintang, domba, dan kandang atau palungan.",
+          answer: "YOHANES PEMBAPTIS",
+          answerNote: "Pria, sungai (Yordan), jubah (bulu unta), dan belalang.",
           mcSteps: [
-            "Tahap 1: Soal 2, peristiwa apa ini? Petunjuk pertama: seorang bayi. (jeda 3-5 detik)",
-            "Tahap 2: Petunjuk kedua: ada bintang. (jeda 3-5 detik)",
-            "Tahap 3: Petunjuk ketiga: ada domba. (jeda 3-5 detik)",
-            "Tahap 4: Petunjuk terakhir: sebuah rumah atau kandang. Peristiwa apa ini?"
+            "Tahap 1: Soal 2, siapa aku? Petunjuk pertama: seorang pria. (jeda 3-5 detik)",
+            "Tahap 2: Petunjuk kedua: sungai! (jeda 3-5 detik)",
+            "Tahap 3: Petunjuk ketiga: sebuah jubah! (jeda 3-5 detik)",
+            "Tahap 4: Petunjuk terakhir: belalang! Siapa aku?"
           ],
-          mcAnswer: "Tepat sekali! Kelahiran Yesus!"
+          mcAnswer: "Tepat sekali! Yohanes Pembaptis!"
         },
         {
           id: "q3",
           kind: "emoji",
-          label: "Soal 3 / 10",
+          label: "Soal 3",
           shortTitle: "Soal 3: Siapa aku?",
           typeTag: "Tebak Gambar",
-          kicker: "Tipe 1: Tebak Gambar  |  Soal 3 dari 10",
+          kicker: "Tipe 1: Tebak Gambar  |  Soal 3",
           prompt: "Siapa aku?",
           cluesMedia: [
-            { src: "assets/pria.svg", alt: "Petunjuk 1: seorang pria" },
-            { src: "assets/domba.svg", alt: "Petunjuk 2: seekor domba" },
-            { src: "assets/batu.svg", alt: "Petunjuk 3: batu sungai" },
-            { src: "assets/mahkota.svg", alt: "Petunjuk 4: mahkota emas" }
+            { src: "assets/kereta-kuda.svg", alt: "Petunjuk 1: kereta kuda" },
+            { src: "assets/api.svg", alt: "Petunjuk 2: kobaran api" },
+            { src: "assets/puting-beliung.svg", alt: "Petunjuk 3: angin puting beliung" },
+            { src: "assets/naik-sorga.svg", alt: "Petunjuk 4: naik ke sorga" }
           ],
-          answer: "RAJA DAUD",
-          answerNote: "Pria, domba, batu, dan mahkota.",
+          answer: "ELIA",
+          answerNote: "Kereta kuda berapi dan angin puting beliung yang membawanya naik ke sorga.",
           mcSteps: [
-            "Tahap 1: Soal 3, siapa aku? Mulai dari seorang pria. (jeda 3-5 detik)",
-            "Tahap 2: Petunjuk kedua: dekat dengan domba. (jeda 3-5 detik)",
-            "Tahap 3: Petunjuk ketiga: ada batu! (jeda 3-5 detik)",
-            "Tahap 4: Petunjuk terakhir: mahkota! Siapa tokoh ini?"
+            "Tahap 1: Soal 3, siapa aku? Petunjuk pertama: kereta kuda. (jeda 3-5 detik)",
+            "Tahap 2: Petunjuk kedua: api! (jeda 3-5 detik)",
+            "Tahap 3: Petunjuk ketiga: angin puting beliung! (jeda 3-5 detik)",
+            "Tahap 4: Petunjuk terakhir: panah ke atas, naik ke sorga! Siapa tokoh ini?"
           ],
-          mcAnswer: "Keren! Raja Daud!"
+          mcAnswer: "Keren! Nabi Elia!"
         },
         {
           id: "q4",
           kind: "emoji",
-          label: "Soal 4 / 10",
+          label: "Soal 4",
           shortTitle: "Soal 4: Siapa aku?",
           typeTag: "Tebak Gambar",
-          kicker: "Tipe 1: Tebak Gambar  |  Soal 4 dari 10",
+          kicker: "Tipe 1: Tebak Gambar  |  Soal 4",
           prompt: "Siapa aku?",
           cluesMedia: [
-            { src: "assets/pria.svg", alt: "Petunjuk 1: seorang pria" },
-            { src: "assets/uang.svg", alt: "Petunjuk 2: kantong uang" },
-            { src: "assets/pohon.svg", alt: "Petunjuk 3: pohon rindang" },
-            { src: "assets/makan-bersama.svg", alt: "Petunjuk 4: makan bersama" }
+            { src: "assets/pria-pendek.svg", alt: "Petunjuk 1: pria pendek" },
+            { src: "assets/pohon.svg", alt: "Petunjuk 2: pohon" },
+            { src: "assets/harta-bagi-2.svg", alt: "Petunjuk 3: harta dibagi dua" },
+            { src: "assets/kali-4.svg", alt: "Petunjuk 4: dikali empat" }
           ],
           answer: "ZAKHEUS",
-          answerNote: "Memanjat pohon ara lalu mengundang Yesus makan di rumahnya.",
+          answerNote: "Pria pendek yang memanjat pohon ara, membagi setengah hartanya, dan mengembalikan 4 kali lipat.",
           mcSteps: [
-            "Tahap 1: Soal 4, terakhir di Tebak Gambar. Siapa aku? Seorang pria. (jeda 3-5 detik)",
-            "Tahap 2: Petunjuk kedua: identik dengan uang. (jeda 3-5 detik)",
-            "Tahap 3: Petunjuk ketiga: ada pohon! (jeda 3-5 detik)",
-            "Tahap 4: Petunjuk terakhir: makan bersama! Siapa aku?"
+            "Tahap 1: Soal 4, terakhir di Tebak Gambar. Siapa aku? Petunjuk pertama: pria pendek. (jeda 3-5 detik)",
+            "Tahap 2: Petunjuk kedua: pohon! (jeda 3-5 detik)",
+            "Tahap 3: Petunjuk ketiga: harta dibagi 2! (jeda 3-5 detik)",
+            "Tahap 4: Petunjuk terakhir: dikali 4! Siapa aku?"
           ],
-          mcAnswer: "Mantap! Zakheus, yang memanjat pohon ara lalu mengundang Yesus makan di rumahnya!"
+          mcAnswer: "Mantap! Zakheus, yang memanjat pohon ara, membagikan setengah hartanya, dan mengganti empat kali lipat!"
         },
         {
           id: "intro-2",
@@ -1626,7 +2000,7 @@
           shortTitle: "Tipe 2: Tebak Ayat",
           typeTag: "Pengantar",
           title: "Tipe 2: Tebak Ayat",
-          desc: "3 soal. Di layar muncul potongan ayat Alkitab terjemahan Baru (TB) dengan bagian kosong. Langsung angkat tangan kalau tahu kata yang hilang.",
+          desc: "Di layar muncul potongan ayat Alkitab terjemahan Baru (TB) dengan bagian kosong. Langsung angkat tangan kalau tahu kata yang hilang.",
           nextLabel: "Mulai Soal 5",
           mcScript: "Masuk ke Tipe 2: Tebak Ayat. Di layar akan muncul potongan ayat Alkitab terjemahan TB dengan bagian yang kosong. Langsung angkat tangan kalau tahu kata yang hilang!",
           answerKey: "Pengantar Tipe 2 (Soal 5 sampai 7)."
@@ -1634,58 +2008,76 @@
         {
           id: "q5",
           kind: "verse",
-          label: "Soal 5 / 10",
-          shortTitle: "Soal 5: Yohanes 3:16",
+          label: "Soal 5",
+          shortTitle: "Soal 5: 1 Timotius 4:12",
           typeTag: "Tebak Ayat",
-          kicker: "Tipe 2: Tebak Ayat  |  Soal 5 dari 10",
-          reference: "Yohanes 3:16 (TB)",
+          kicker: "Tipe 2: Tebak Ayat  |  Soal 5",
+          reference: "1 Timotius 4:12 (TB)",
           segments: [
-            { text: "\"Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang " },
-            { blank: "tunggal" },
-            { text: "...\"" }
+            { text: "\"Jangan seorang pun menganggap engkau rendah karena engkau muda. Jadilah " },
+            { blank: "teladan" },
+            { text: " bagi orang-orang percaya, dalam " },
+            { blank: "perkataanmu" },
+            { text: ", dalam " },
+            { blank: "tingkah lakumu" },
+            { text: ", dalam " },
+            { blank: "kasihmu" },
+            { text: ", dalam " },
+            { blank: "kesetiaanmu" },
+            { text: " dan dalam " },
+            { blank: "kesucianmu" },
+            { text: ".\"" }
           ],
-          answer: "tunggal",
-          answerNote: "Yohanes 3:16 (TB)",
-          mcScript: "Soal 5, Yohanes 3:16. Kata apa yang mengisi bagian kosong setelah 'Anak-Nya yang'?",
-          mcAnswer: "Benar: tunggal."
+          answer: "teladan • perkataanmu • tingkah lakumu • kasihmu • kesetiaanmu • kesucianmu",
+          answerNote: "1 Timotius 4:12 (TB)",
+          mcScript: "Soal 5, 1 Timotius 4:12! Lengkapi enam bagian kosong pada ayat ini.",
+          mcAnswer: "teladan, perkataanmu, tingkah lakumu, kasihmu, kesetiaanmu, kesucianmu."
         },
         {
           id: "q6",
           kind: "verse",
-          label: "Soal 6 / 10",
-          shortTitle: "Soal 6: Mazmur 23:1",
+          label: "Soal 6",
+          shortTitle: "Soal 6: Yeremia 29:11",
           typeTag: "Tebak Ayat",
-          kicker: "Tipe 2: Tebak Ayat  |  Soal 6 dari 10",
-          reference: "Mazmur 23:1 (TB)",
+          kicker: "Tipe 2: Tebak Ayat  |  Soal 6",
+          reference: "Yeremia 29:11 (TB)",
           segments: [
-            { text: "\"" },
-            { blank: "TUHAN" },
-            { text: " adalah gembalaku, takkan kekurangan aku.\"" }
+            { text: "\"Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan " },
+            { blank: "damai sejahtera" },
+            { text: " dan bukan " },
+            { blank: "rancangan kecelakaan" },
+            { text: ", untuk memberikan kepadamu " },
+            { blank: "hari depan yang penuh harapan" },
+            { text: ".\"" }
           ],
-          answer: "TUHAN",
-          answerNote: "Mazmur 23:1 (TB)",
-          mcScript: "Soal 6, Mazmur 23:1. Satu kata di awal ayat, siapa yang jadi gembala?",
-          mcAnswer: "Benar: TUHAN."
+          answer: "damai sejahtera • rancangan kecelakaan • hari depan yang penuh harapan",
+          answerNote: "Yeremia 29:11 (TB)",
+          mcScript: "Soal 6, Yeremia 29:11! Lengkapi tiga bagian kosong pada ayat ini.",
+          mcAnswer: "damai sejahtera, rancangan kecelakaan, hari depan yang penuh harapan."
         },
         {
           id: "q7",
           kind: "verse",
-          label: "Soal 7 / 10",
-          shortTitle: "Soal 7: Lukas 2:10",
+          label: "Soal 7",
+          shortTitle: "Soal 7: Matius 5:16",
           typeTag: "Tebak Ayat",
-          kicker: "Tipe 2: Tebak Ayat  |  Soal 7 dari 10",
-          reference: "Lukas 2:10 (TB)",
+          kicker: "Tipe 2: Tebak Ayat  |  Soal 7",
+          reference: "Matius 5:16 (TB)",
           segments: [
-            { text: "\"Jangan takut, sebab sesungguhnya aku memberitakan kepadamu " },
-            { blank: "kesukaan" },
-            { text: " " },
-            { blank: "besar" },
-            { text: " untuk seluruh bangsa.\"" }
+            { text: "\"Demikianlah hendaknya " },
+            { blank: "terangmu" },
+            { text: " bercahaya di depan orang, supaya mereka melihat " },
+            { blank: "perbuatanmu" },
+            { text: " yang " },
+            { blank: "baik" },
+            { text: " dan " },
+            { blank: "memuliakan" },
+            { text: " Bapamu yang di sorga.\"" }
           ],
-          answer: "kesukaan besar",
-          answerNote: "Lukas 2:10 (TB)",
-          mcScript: "Soal 7, Lukas 2:10. Dua kata! Apa yang diberitakan malaikat kepada para gembala?",
-          mcAnswer: "Benar: kesukaan besar."
+          answer: "terangmu • perbuatanmu • baik • memuliakan",
+          answerNote: "Matius 5:16 (TB)",
+          mcScript: "Soal 7, Matius 5:16! Lengkapi empat bagian kosong pada ayat ini.",
+          mcAnswer: "terangmu, perbuatanmu, baik, memuliakan."
         },
         {
           id: "intro-3",
@@ -1693,84 +2085,89 @@
           label: "Tipe 3",
           shortTitle: "Tipe 3: Pola Huruf + 3 Klu",
           typeTag: "Pengantar",
-          title: "Tipe 3: Tebak Tokoh",
-          desc: "3 soal. Awalnya hanya tampil garis dan beberapa huruf. Kalau langsung tahu, angkat tangan. Jika belum, buka klu 1 sampai klu 3.",
+          title: "Tipe 3: Tebak Kota",
+          desc: "Awalnya hanya tampil garis dan beberapa huruf. Kalau langsung tahu, angkat tangan. Jika belum, buka klu 1 sampai klu 3.",
           nextLabel: "Mulai Soal 8",
-          mcScript: "Sekarang tipe terakhir dan paling menantang: Tebak Tokoh pakai pola huruf! Awalnya cuma tampil garis dan beberapa huruf. Kalau langsung bisa nebak, langsung angkat tangan. Kalau belum ada yang tahu, kita buka klu 1 sampai klu 3!",
+          mcScript: "Sekarang tipe terakhir dan paling menantang: Tebak Kota pakai pola huruf! Awalnya cuma tampil garis dan beberapa huruf. Kalau langsung bisa nebak, langsung angkat tangan. Kalau belum ada yang tahu, kita buka klu 1 sampai klu 3!",
           answerKey: "Pengantar Tipe 3 (Soal 8 sampai 10)."
         },
         {
           id: "q8",
           kind: "pattern",
-          label: "Soal 8 / 10",
-          shortTitle: "Soal 8: Pola _ _ S _",
+          label: "Soal 8",
+          shortTitle: "Soal 8: _ _ D _ _  G _ _ _ _ _",
           typeTag: "Pola Huruf",
-          kicker: "Tipe 3: Tebak Tokoh  |  Soal 8 dari 10",
-          pattern: ["", "", "S", ""],
-          solution: ["M", "U", "S", "A"],
+          kicker: "Tipe 3: Tebak Kota  |  Soal 8",
+          prompt: "Kota apakah aku?",
+          pattern: ["", "", "D", "", "", " ", "G", "", "", "", "", ""],
+          solution: ["S", "O", "D", "O", "M", " ", "G", "O", "M", "O", "R", "A"],
+          displaySlots: "5 + 6",
           clues: [
-            "Dibesarkan di istana, berasal dari bangsa tertindas.",
-            "Semak belukar menyala tapi tidak hangus.",
-            "Memimpin Israel keluar dari Mesir."
+            "Dua kota subur di dataran lembah Yordan yang pernah memicu perang koalisi raja-raja pada zaman Abraham.",
+            "Dalam Perjanjian Baru, nama kedua kota ini sering dipakai Yesus sebagai peringatan keras bagi kota yang menolak kabar baik.",
+            "Musnah total oleh hujan belerang dan api, dengan satu orang saksi mata yang berubah menjadi tiang garam saat menoleh ke belakang."
           ],
-          answer: "MUSA",
-          answerNote: "4 huruf (pola: _ _ S _)",
+          answer: "SODOM GOMORA",
+          answerNote: "11 huruf, 2 kata (pola: _ _ D _ _  G _ _ _ _ _)",
           mcSteps: [
-            "Awal: Soal 8! Tokoh 4 huruf, ada huruf S di posisi ketiga. Ada yang berani langsung nebak? (jeda 5 detik)",
-            "Klu 1: Aku dibesarkan di lingkungan istana, tapi berasal dari bangsa yang tertindas. (jeda 5 detik)",
-            "Klu 2: Aku pernah berbicara kepada Tuhan di dekat semak belukar yang menyala tapi tidak hangus. (jeda 5 detik)",
-            "Klu 3: Aku memimpin bangsa Israel keluar dari tanah Mesir dan membelah Laut Teberau!"
+            "Awal: Soal 8! Kota apakah aku? Pola: _ _ D _ _   G _ _ _ _ _. Ada yang berani langsung nebak? (jeda 5 detik)",
+            "Klu 1: Dua kota subur di dataran lembah Yordan yang pernah memicu perang koalisi raja-raja pada zaman Abraham. (jeda 5 detik)",
+            "Klu 2: Dalam Perjanjian Baru, nama kedua kota ini sering dipakai Yesus sebagai peringatan keras bagi kota yang menolak kabar baik. (jeda 5 detik)",
+            "Klu 3: Musnah total oleh hujan belerang dan api, dengan satu orang saksi mata yang berubah menjadi tiang garam saat menoleh ke belakang."
           ],
-          mcAnswer: "Benar! Jawabannya Musa!"
+          mcAnswer: "Benar! Jawabannya Sodom Gomora!"
         },
         {
           id: "q9",
           kind: "pattern",
-          label: "Soal 9 / 10",
-          shortTitle: "Soal 9: Pola _ A _ D",
+          label: "Soal 9",
+          shortTitle: "Soal 9: _ _ P _ _ _ A _ _",
           typeTag: "Pola Huruf",
-          kicker: "Tipe 3: Tebak Tokoh  |  Soal 9 dari 10",
-          pattern: ["", "A", "", "D"],
-          solution: ["D", "A", "U", "D"],
-          displaySlots: 4,
+          kicker: "Tipe 3: Tebak Kota  |  Soal 9",
+          prompt: "Kota apakah aku?",
+          pattern: ["", "", "P", "", "", "", "A", "", ""],
+          solution: ["K", "A", "P", "E", "R", "N", "A", "U", "M"],
+          displaySlots: 9,
           clues: [
-            "Anak bungsu keluarga Isai.",
-            "Pandai bermain kecapi.",
-            "Mengalahkan Goliat."
+            "Kota nelayan dan pos pemungutan cukai yang ramai di tepi utara Danau Galilea.",
+            "Dijuluki sebagai \"kota-Nya sendiri\" karena menjadi markas utama pelayanan Yesus di Galilea.",
+            "Di kota ini, seorang perwira Romawi meminta hamba kesayangannya disembuhkan tanpa perlu Yesus datang ke rumahnya."
           ],
-          answer: "DAUD",
-          answerNote: "4 huruf (pola: _ A _ D)",
+          answer: "KAPERNAUM",
+          answerNote: "9 huruf (pola: _ _ P _ _ _ A _ _)",
           mcSteps: [
-            "Awal: Soal 9! Tokoh 4 huruf, huruf kedua A dan berakhir D. Siapa nih? (jeda 5 detik)",
-            "Klu 1: Aku anak bungsu dari keluarga Isai yang pekerjaannya sehari-hari di padang rumput. (jeda 5 detik)",
-            "Klu 2: Aku pandai bermain kecapi dan menulis banyak nyanyian Mazmur. (jeda 5 detik)",
-            "Klu 3: Aku mengalahkan raksasa Goliat hanya dengan batu dan umban!"
+            "Awal: Soal 9! Kota apakah aku? 9 huruf, pola: _ _ P _ _ _ A _ _. Siapa tahu? (jeda 5 detik)",
+            "Klu 1: Kota nelayan dan pos pemungutan cukai yang ramai di tepi utara Danau Galilea. (jeda 5 detik)",
+            "Klu 2: Dijuluki sebagai \"kota-Nya sendiri\" karena menjadi markas utama pelayanan Yesus di Galilea. (jeda 5 detik)",
+            "Klu 3: Di kota ini, seorang perwira Romawi meminta hamba kesayangannya disembuhkan tanpa perlu Yesus datang ke rumahnya."
           ],
-          mcAnswer: "Tepat! Daud!"
+          mcAnswer: "Tepat! Kapernaum!"
         },
         {
           id: "q10",
           kind: "pattern",
-          label: "Soal 10 / 10",
-          shortTitle: "Soal 10: Pola _ A _ _ E _",
+          label: "Soal 10",
+          shortTitle: "Soal 10: _ _ T _ _ _ _ _ A",
           typeTag: "Pola Huruf",
-          kicker: "Tipe 3: Tebak Tokoh  |  Soal 10 dari 10",
-          pattern: ["", "A", "", "", "E", ""],
-          solution: ["D", "A", "N", "I", "E", "L"],
+          kicker: "Tipe 3: Tebak Kota  |  Soal 10",
+          prompt: "Kota apakah aku?",
+          pattern: ["", "", "T", "", "", "", "", "", "A"],
+          solution: ["A", "N", "T", "I", "O", "K", "H", "I", "A"],
+          displaySlots: 9,
           clues: [
-            "Dibawa ke negeri Babel.",
-            "Tetap berdoa 3x sehari meski dilarang raja.",
-            "Dilempar ke gua singa tetapi selamat."
+            "Kota metropolitan terbesar ketiga di Kekaisaran Romawi saat itu, terkenal sangat maju dan beragam budayanya.",
+            "Menjadi markas utama atau \"titik berangkat\" perjalanan misi Paulus bersama Barnabas.",
+            "Di kota inilah para pengikut Yesus untuk pertama kalinya disebut \"orang Kristen\"."
           ],
-          answer: "DANIEL",
-          answerNote: "6 huruf (pola: _ A _ _ E _)",
+          answer: "ANTIOKHIA",
+          answerNote: "9 huruf (pola: _ _ T _ _ _ _ _ A)",
           mcSteps: [
-            "Awal: Soal 10, soal utama terakhir! 6 huruf, huruf kedua A, huruf kelima E. Ada yang bisa? (jeda 5 detik)",
-            "Klu 1: Aku dibawa ke negeri Babel bersama tiga orang temanku sejak muda. (jeda 5 detik)",
-            "Klu 2: Aku tetap berdoa menghadap Yerusalem tiga kali sehari meskipun dilarang oleh perintah raja. (jeda 5 detik)",
-            "Klu 3: Karena imanku, aku pernah dilempar ke dalam gua singa tetapi tetap selamat!"
+            "Awal: Soal 10, soal utama terakhir! Kota apakah aku? 9 huruf, pola: _ _ T _ _ _ _ _ A. Ada yang bisa? (jeda 5 detik)",
+            "Klu 1: Kota metropolitan terbesar ketiga di Kekaisaran Romawi saat itu, terkenal sangat maju dan beragam budayanya. (jeda 5 detik)",
+            "Klu 2: Menjadi markas utama atau \"titik berangkat\" perjalanan misi Paulus bersama Barnabas. (jeda 5 detik)",
+            "Klu 3: Di kota inilah para pengikut Yesus untuk pertama kalinya disebut \"orang Kristen\"."
           ],
-          mcAnswer: "Luar biasa! Jawabannya Daniel!"
+          mcAnswer: "Luar biasa! Jawabannya Antiokhia!"
         },
         {
           id: "finish",
@@ -1778,15 +2175,15 @@
           label: "Selesai",
           shortTitle: "Penutup & Soal Cadangan",
           typeTag: "Penutup",
-          title: "10 Soal Utama Selesai",
-          desc: "Terima kasih sudah ikut Rebutan Hadiah. Masih ada waktu atau terjadi seri? Buka 3 soal cadangan di bawah.",
-          mcScript: "10 soal utama sudah selesai! Jika waktu masih ada atau ada seri, lanjut ke 3 soal cadangan.",
-          answerKey: "Pembatas sebelum Cadangan 1 sampai 3."
+          title: "Sesi Utama Selesai",
+          desc: "Terima kasih sudah ikut Rebutan Hadiah. Masih ada waktu atau terjadi seri? Buka soal cadangan di bawah.",
+          mcScript: "10 soal utama sudah selesai! Jika waktu masih ada atau ada seri, lanjut ke 4 soal cadangan.",
+          answerKey: "Pembatas sebelum Cadangan 1 sampai 4."
         },
         {
           id: "c1",
           kind: "emoji",
-          label: "Cadangan 1 / 3",
+          label: "Cadangan 1",
           shortTitle: "Cadangan 1: Tebak Gambar",
           typeTag: "Cadangan",
           kicker: "Soal Cadangan 1 (Tebak Gambar)",
@@ -1810,25 +2207,31 @@
         {
           id: "c2",
           kind: "verse",
-          label: "Cadangan 2 / 3",
-          shortTitle: "Cadangan 2: Filipi 4:13",
+          label: "Cadangan 2",
+          shortTitle: "Cadangan 2: Mazmur 23:4",
           typeTag: "Cadangan",
           kicker: "Soal Cadangan 2 (Tebak Ayat)",
-          reference: "Filipi 4:13 (TB)",
+          reference: "Mazmur 23:4 (TB)",
           segments: [
-            { text: "\"Segala perkara dapat kutanggung di dalam Dia yang memberi " },
-            { blank: "kekuatan" },
-            { text: " kepadaku.\"" }
+            { text: "\"Sekalipun aku berjalan dalam " },
+            { blank: "lembah kekelaman" },
+            { text: ", aku tidak " },
+            { blank: "takut" },
+            { text: " bahaya, sebab Engkau besertaku; " },
+            { blank: "gada-Mu" },
+            { text: " dan " },
+            { blank: "tongkat-Mu" },
+            { text: ", itulah yang menghibur aku.\"" }
           ],
-          answer: "kekuatan",
-          answerNote: "Filipi 4:13 (TB)",
-          mcScript: "Soal cadangan, Filipi 4:13! Satu kata untuk mengisi bagian kosong.",
-          mcAnswer: "kekuatan."
+          answer: "lembah kekelaman • takut • gada-Mu • tongkat-Mu",
+          answerNote: "Mazmur 23:4 (TB)",
+          mcScript: "Soal cadangan, Mazmur 23:4! Lengkapi empat bagian kosong pada ayat ini.",
+          mcAnswer: "lembah kekelaman, takut, gada-Mu, tongkat-Mu."
         },
         {
           id: "c3",
           kind: "pattern",
-          label: "Cadangan 3 / 3",
+          label: "Cadangan 3",
           shortTitle: "Cadangan 3: Pola _ E _ _ _ S",
           typeTag: "Cadangan",
           kicker: "Soal Cadangan 3 (Pola Huruf)",
@@ -1849,6 +2252,30 @@
             "Klu 3: Pernah berjalan di atas air dan menyangkal Yesus 3 kali."
           ],
           mcAnswer: "PETRUS."
+        },
+        {
+          id: "c4",
+          kind: "emoji",
+          label: "Cadangan 4",
+          shortTitle: "Cadangan 4: Nabi Yunus",
+          typeTag: "Cadangan",
+          kicker: "Soal Cadangan 4 (Tebak Gambar)",
+          prompt: "Siapa aku?",
+          cluesMedia: [
+            { src: "assets/pria.svg", alt: "Petunjuk 1: seorang pria" },
+            { src: "assets/kapal.svg", alt: "Petunjuk 2: kapal layar" },
+            { src: "assets/ombak.svg", alt: "Petunjuk 3: ombak besar" },
+            { src: "assets/ikan-besar.svg", alt: "Petunjuk 4: ikan besar" }
+          ],
+          answer: "NABI YUNUS",
+          answerNote: "Pria, kapal, ombak besar, dan ikan besar.",
+          mcSteps: [
+            "Tahap 1: Soal cadangan, siapa aku? Petunjuk pertama: seorang pria. (jeda 3-5 detik)",
+            "Tahap 2: Petunjuk kedua: pria dan kapal. (jeda 3-5 detik)",
+            "Tahap 3: Petunjuk ketiga: ombak besar! (jeda 3-5 detik)",
+            "Tahap 4: Petunjuk terakhir: ikan besar! Siapa hayo?"
+          ],
+          mcAnswer: "Betul! Nabi Yunus!"
         }
       ];
 
@@ -1860,6 +2287,7 @@
         held: false,
         muted: false,
         effectsOn: true,
+        safeMode: localStorage.getItem("quiz_safe_mode") === "1",
         drumActive: false,
         barHidden: false,
         reaction: null, // null | 'benar' | 'salah' | 'drum'
@@ -1872,7 +2300,6 @@
       const elStageMain = document.getElementById("stage-main");
       const elContent = document.getElementById("slide-content");
       const elCounter = document.getElementById("slide-counter");
-      const elProgress = document.getElementById("stage-progress-fill");
       const elAudioStatus = document.getElementById("audio-status");
       const btnPrev = document.getElementById("btn-prev");
       const btnNext = document.getElementById("btn-next");
@@ -1890,6 +2317,8 @@
       const btnMuteLabel = document.getElementById("btn-mute-label");
       const btnEffects = document.getElementById("btn-effects");
       const btnEffectsLabel = document.getElementById("btn-effects-label");
+      const btnSafe = document.getElementById("btn-safe");
+      const btnSafeLabel = document.getElementById("btn-safe-label");
       const btnFullscreen = document.getElementById("btn-fullscreen");
       const btnHideBar = document.getElementById("btn-hide-bar");
       const btnRestoreBar = document.getElementById("btn-restore-bar");
@@ -2526,6 +2955,21 @@
         document.body.classList.toggle("bar-hidden", state.barHidden);
       }
 
+      function toggleSafeMode() {
+        state.safeMode = !state.safeMode;
+        try {
+          localStorage.setItem("quiz_safe_mode", state.safeMode ? "1" : "0");
+        } catch (_) {}
+        if (btnSafe) btnSafe.setAttribute("aria-pressed", String(state.safeMode));
+        if (btnSafeLabel) btnSafeLabel.textContent = state.safeMode ? "Aman: ON" : "Aman";
+        // Re-render current slide immediately so Zakheus photo swaps live
+        render();
+        // If SALAH overlay is currently open, swap it live too
+        if (state.reaction === "salah") {
+          setSantaSalah();
+        }
+      }
+
       function toggleEffects() {
         state.effectsOn = !state.effectsOn;
         document.body.classList.toggle("effects-off", !state.effectsOn);
@@ -2548,8 +2992,482 @@
         elReactionIcon.appendChild(img);
       }
 
+      /* Detailed pure-SVG layered Santa Claus drumroll (NO PNG, 100% customizable!) */
+      const SANTA_ANIM_CONFIG = {
+        beatMs: 112,        // lower = faster drumroll
+        accelerando: true,  // gradually speeds up for extra suspense
+        minBeatMs: 64,      // fastest tempo reached during accelerando
+        showSparks: true    // toggle golden/green hit sparks on drumhead
+      };
+
+      let santaTempoTimer = null;
+      let santaBurstTimer = null;
+
+      function stopSantaCanvas() {
+        if (santaTempoTimer !== null) {
+          clearInterval(santaTempoTimer);
+          santaTempoTimer = null;
+        }
+        if (santaBurstTimer !== null) {
+          clearTimeout(santaBurstTimer);
+          santaBurstTimer = null;
+        }
+      }
+
+      /* Shared upper-body Tropical Santa SVG for BENAR / SALAH gift-box reveals */
+      function buildSantaUpperMarkup(headClass, shocked) {
+        return (
+          '<g class="' + headClass + '">' +
+            '<!-- Hat & floppy tail -->' +
+            '<path d="M106 88c4-38 36-56 72-50 24 4 40 24 36 52H106z" fill="#E11D24" stroke="#140A18" stroke-width="3.6" stroke-linejoin="round"/>' +
+            '<path d="M118 52c-24 6-34 26-34 46l24 4c4-18 12-32 24-40-5-5-9-8-14-10z" fill="#B91C1C" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+            '<path d="M104 82c4-10 18-14 28-8 10-8 28-10 40-3 12-7 30-4 38 7 8 2 13 10 8 18-3 7-12 10-18 7-10 6-26 6-38 2-12 5-28 5-38-2-8 3-18 0-22-8-1-5 0-9 2-13z" fill="#FFF8EC" stroke="#140A18" stroke-width="3.2" stroke-linejoin="round"/>' +
+            '<circle cx="78" cy="100" r="14" fill="#FFF8EC" stroke="#140A18" stroke-width="3.2"/>' +
+            '<!-- Face -->' +
+            '<ellipse cx="114" cy="120" rx="9" ry="12" fill="#E8AD84" stroke="#140A18" stroke-width="2.8"/>' +
+            '<ellipse cx="206" cy="120" rx="9" ry="12" fill="#E8AD84" stroke="#140A18" stroke-width="2.8"/>' +
+            '<ellipse cx="160" cy="118" rx="45" ry="39" fill="#F2C098" stroke="#140A18" stroke-width="3.4"/>' +
+            '<ellipse cx="126" cy="128" rx="9" ry="5.5" fill="#E67A73" opacity="0.5"/>' +
+            '<ellipse cx="194" cy="128" rx="9" ry="5.5" fill="#E67A73" opacity="0.5"/>' +
+            '<!-- Fluffy beard -->' +
+            '<path d="M114 126c-12 18-8 44 4 58 8 9 20 12 28 18 8 6 20 6 28 0 8-6 20-9 28-18 12-14 16-40 4-58-8 12-22 18-46 18s-38-6-46-18z" fill="#FFF8EC" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+            (shocked
+              ? '<!-- Shocked open O mouth -->' +
+                '<ellipse cx="160" cy="147" rx="13" ry="12" fill="#7F1D1D" stroke="#140A18" stroke-width="3"/>' +
+                '<ellipse cx="160" cy="152" rx="7" ry="4.5" fill="#F472B6"/>'
+              : '<!-- Joyful big laugh -->' +
+                '<path d="M140 138c5 22 35 22 40 0h-40z" fill="#63121A" stroke="#140A18" stroke-width="3" stroke-linejoin="round"/>' +
+                '<path d="M147 148c7-6 19-6 26 0-5 7-21 7-26 0z" fill="#F06292"/>') +
+            '<!-- Mustache & nose -->' +
+            '<path d="M160 129c-12-10-34-8-42 5 12 5 29 2 42-1 13 3 30 6 42 1-8-13-30-15-42-5z" fill="#FFFFFF" stroke="#140A18" stroke-width="3.2" stroke-linejoin="round"/>' +
+            '<ellipse cx="160" cy="124" rx="11" ry="8.5" fill="#E89A76" stroke="#140A18" stroke-width="3"/>' +
+            '<!-- Sunglasses -->' +
+            '<path d="M117 100h38l-3 20c-2 6-7 8-14 8h-9c-7 0-10-4-11-10l-1-18z" fill="#111015" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+            '<path d="M203 100h-38l3 20c2 6 7 8 14 8h9c7 0 10-4 11-10l1-18z" fill="#111015" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+            '<path d="M155 106h10" stroke="#140A18" stroke-width="5.5" stroke-linecap="round"/>' +
+            '<path d="M124 122l14-18h5l-14 18h-5zM173 122l14-18h5l-14 18h-5z" fill="#FFFFFF" opacity="0.34"/>' +
+            (shocked
+              ? '<!-- Raised shocked eyebrows + comic lines -->' +
+                '<path d="M122 86c8-10 22-10 30-4M168 82c8-6 22-6 30 4" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>' +
+                '<path d="M122 86c8-10 22-10 30-4M168 82c8-6 22-6 30 4" stroke="#140A18" stroke-width="2" stroke-linecap="round"/>'
+              : '<path d="M124 91c9-6 22-6 28-1M168 90c6-5 19-5 28 1" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>' +
+                '<path d="M124 91c9-6 22-6 28-1M168 90c6-5 19-5 28 1" stroke="#140A18" stroke-width="2" stroke-linecap="round"/>') +
+          '</g>'
+        );
+      }
+
+      function buildSantaTorsoMarkup() {
+        return (
+          '<path d="M100 182c18-14 102-14 120 0l18 98H82l18-98z" fill="#0F7B36" stroke="#140A18" stroke-width="3.6" stroke-linejoin="round"/>' +
+          '<g stroke="#EFFFF4" stroke-width="2.2" stroke-linecap="round" opacity="0.88">' +
+            '<path d="M116 206v14M109 213h14M111 208l10 10M121 208l-10 10"/>' +
+            '<path d="M204 206v14M197 213h14M199 208l10 10M209 208l-10 10"/>' +
+          '</g>' +
+          '<rect x="86" y="256" width="148" height="20" rx="5" fill="#18161C" stroke="#140A18" stroke-width="3.4"/>' +
+          '<rect x="142" y="252" width="36" height="28" rx="5" fill="#FFD02E" stroke="#140A18" stroke-width="3.4"/>' +
+          '<rect x="150" y="259" width="20" height="14" rx="2" fill="#18161C"/>'
+        );
+      }
+
+      function setSantaBenar() {
+        stopSantaCanvas();
+        elReactionIcon.innerHTML =
+          '<svg class="santa-gift-svg" viewBox="0 0 320 300" fill="none" role="img" aria-label="Santa membuka kado berisi konfeti">' +
+            '<g class="sg-santa">' +
+              buildSantaTorsoMarkup() +
+              buildSantaUpperMarkup("sg-head", false) +
+              '<!-- Hands holding gift box sides -->' +
+              '<path d="M98 196c-22 22-24 44-4 54h24" stroke="#140A18" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<path d="M98 196c-22 22-24 44-4 54h24" stroke="#F2C098" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<path d="M222 196c22 22 24 44 4 54h-24" stroke="#140A18" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<path d="M222 196c22 22 24 44 4 54h-24" stroke="#F2C098" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</g>' +
+            '<!-- Golden light rays bursting from opened gift -->' +
+            '<g class="sg-ray">' +
+              '<path d="M160 192l-62-84h30l32 84zM160 192l-18-102h36l-18 102zM160 192l62-84h-30l-32 84z" fill="#FFE66D" opacity="0.72"/>' +
+            '</g>' +
+            '<!-- Gift box base -->' +
+            '<g class="sg-box">' +
+              '<rect x="112" y="200" width="96" height="74" rx="8" fill="#E11D24" stroke="#140A18" stroke-width="4"/>' +
+              '<rect x="148" y="200" width="24" height="74" fill="#FFD02E" stroke="#140A18" stroke-width="3"/>' +
+              '<rect x="112" y="226" width="96" height="18" fill="#FFD02E" stroke="#140A18" stroke-width="3"/>' +
+              '<!-- Hands gripping edges -->' +
+              '<circle cx="110" cy="240" r="14" fill="#F2C098" stroke="#140A18" stroke-width="3.6"/>' +
+              '<circle cx="210" cy="240" r="14" fill="#F2C098" stroke="#140A18" stroke-width="3.6"/>' +
+              '<!-- Gift box lid (flies up on DAR!) -->' +
+              '<g class="sg-lid">' +
+                '<rect x="104" y="182" width="112" height="24" rx="6" fill="#FF3B30" stroke="#140A18" stroke-width="4"/>' +
+                '<rect x="148" y="182" width="24" height="24" fill="#FFD02E" stroke="#140A18" stroke-width="3"/>' +
+                '<!-- Big golden bow -->' +
+                '<path d="M160 182c-24-28-46-12-30 2 10 8 24 4 30-2z" fill="#FFD02E" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+                '<path d="M160 182c24-28 46-12 30 2-10 8-24 4-30-2z" fill="#FFD02E" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+                '<circle cx="160" cy="180" r="7" fill="#FF9F1C" stroke="#140A18" stroke-width="3"/>' +
+              '</g>' +
+            '</g>' +
+            '<!-- Mini SVG confetti burst popping straight out of the box -->' +
+            '<g class="sg-burst">' +
+              '<rect x="122" y="138" width="14" height="10" rx="2" transform="rotate(-24 129 143)" fill="#FFE033" stroke="#140A18" stroke-width="1.8"/>' +
+              '<rect x="184" y="132" width="15" height="10" rx="2" transform="rotate(28 191 137)" fill="#49D66A" stroke="#140A18" stroke-width="1.8"/>' +
+              '<circle cx="152" cy="116" r="7" fill="#FF7B00" stroke="#140A18" stroke-width="1.8"/>' +
+              '<circle cx="174" cy="122" r="6" fill="#E11D24" stroke="#140A18" stroke-width="1.8"/>' +
+              '<path d="M138 106l4 9 9 4-9 4-4 9-4-9-9-4 9-4 4-9z" fill="#FFF8E6" stroke="#140A18" stroke-width="1.6"/>' +
+              '<path d="M204 148l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" fill="#FFE033" stroke="#140A18" stroke-width="1.6"/>' +
+              '<rect x="98" y="156" width="13" height="9" rx="2" transform="rotate(-38 104 160)" fill="#FF4D1A" stroke="#140A18" stroke-width="1.6"/>' +
+            '</g>' +
+          '</svg>';
+      }
+
+      function setSantaSalah() {
+        stopSantaCanvas();
+        if (state.safeMode) {
+          setReactionSvg("assets/react-salah.svg", 180, 160);
+          return;
+        }
+        reactionSeq += 1;
+        elReactionIcon.innerHTML =
+          '<div class="jumpscare-wrap">' +
+            '<img class="jumpscare-img" src="assets/salah-jumpscare.png?r=' + reactionSeq + '" width="431" height="511" alt="SALAH!">' +
+          '</div>';
+      }
+
+      function buildSnowflake(cx, cy, r, rot) {
+        const arm = (ang) => {
+          const rad = ((ang + rot) * Math.PI) / 180;
+          const x2 = cx + Math.cos(rad) * r;
+          const y2 = cy + Math.sin(rad) * r;
+          const bx = cx + Math.cos(rad) * r * 0.62;
+          const by = cy + Math.sin(rad) * r * 0.62;
+          const a1 = ((ang + rot + 42) * Math.PI) / 180;
+          const a2 = ((ang + rot - 42) * Math.PI) / 180;
+          const t = r * 0.3;
+          return (
+            '<path d="M' + cx.toFixed(1) + ' ' + cy.toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1) +
+            'M' + bx.toFixed(1) + ' ' + by.toFixed(1) + 'L' + (bx + Math.cos(a1) * t).toFixed(1) + ' ' + (by + Math.sin(a1) * t).toFixed(1) +
+            'M' + bx.toFixed(1) + ' ' + by.toFixed(1) + 'L' + (bx + Math.cos(a2) * t).toFixed(1) + ' ' + (by + Math.sin(a2) * t).toFixed(1) + '"/>'
+          );
+        };
+        return '<g stroke="#EFFFF4" stroke-width="2" stroke-linecap="round" opacity="0.92">' +
+          arm(0) + arm(60) + arm(120) + arm(180) + arm(240) + arm(300) + '</g>';
+      }
+
+      function setSantaDrumroll() {
+        stopSantaCanvas();
+        let currentBeat = SANTA_ANIM_CONFIG.beatMs;
+
+        const shirtFlakes =
+          buildSnowflake(126, 224, 15, 10) +
+          buildSnowflake(156, 260, 12, 25) +
+          buildSnowflake(116, 278, 13, 0) +
+          buildSnowflake(118, 344, 12, 18) +
+          buildSnowflake(158, 342, 13, 8) +
+          buildSnowflake(216, 214, 14, 15) +
+          buildSnowflake(238, 252, 13, 5) +
+          buildSnowflake(188, 286, 11, 22) +
+          buildSnowflake(92, 232, 10, 12) +
+          buildSnowflake(268, 216, 11, 0);
+
+        elReactionIcon.innerHTML =
+          '<svg class="santa-drum-svg" viewBox="0 0 360 540" fill="none" role="img" aria-label="Santa Claus bermain drumroll" style="--drum-beat:' + currentBeat + 'ms">' +
+            '<defs>' +
+              '<linearGradient id="s-hat-g" x1="110" y1="20" x2="220" y2="120" gradientUnits="userSpaceOnUse">' +
+                '<stop offset="0%" stop-color="#FF3B30"/>' +
+                '<stop offset="55%" stop-color="#DC1E24"/>' +
+                '<stop offset="100%" stop-color="#920E14"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="s-fur-g" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="#FFFFFF"/>' +
+                '<stop offset="72%" stop-color="#F1F5F9"/>' +
+                '<stop offset="100%" stop-color="#CBD5E1"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="s-skin-g" x1="140" y1="90" x2="220" y2="180" gradientUnits="userSpaceOnUse">' +
+                '<stop offset="0%" stop-color="#FCE0C6"/>' +
+                '<stop offset="58%" stop-color="#F2B991"/>' +
+                '<stop offset="100%" stop-color="#D48B62"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="s-arm-g" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="#FBD8BB"/>' +
+                '<stop offset="100%" stop-color="#DC9A70"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="s-shirt-g" x1="90" y1="180" x2="270" y2="360" gradientUnits="userSpaceOnUse">' +
+                '<stop offset="0%" stop-color="#159A43"/>' +
+                '<stop offset="52%" stop-color="#0E7232"/>' +
+                '<stop offset="100%" stop-color="#074B21"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="s-shorts-g" x1="100" y1="320" x2="250" y2="415" gradientUnits="userSpaceOnUse">' +
+                '<stop offset="0%" stop-color="#F42C33"/>' +
+                '<stop offset="65%" stop-color="#C8141B"/>' +
+                '<stop offset="100%" stop-color="#8C0C11"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="s-drum-g" x1="172" y1="312" x2="320" y2="360" gradientUnits="userSpaceOnUse">' +
+                '<stop offset="0%" stop-color="#8B0E14"/>' +
+                '<stop offset="28%" stop-color="#E11D24"/>' +
+                '<stop offset="52%" stop-color="#FF5252"/>' +
+                '<stop offset="78%" stop-color="#B91C1C"/>' +
+                '<stop offset="100%" stop-color="#6B0A0E"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="s-chrome-g" x1="0" y1="0" x2="1" y2="0">' +
+                '<stop offset="0%" stop-color="#94A3B8"/>' +
+                '<stop offset="35%" stop-color="#F8FAFC"/>' +
+                '<stop offset="70%" stop-color="#CBD5E1"/>' +
+                '<stop offset="100%" stop-color="#64748B"/>' +
+              '</linearGradient>' +
+              '<radialGradient id="s-drumhead-g" cx="46%" cy="42%" r="58%">' +
+                '<stop offset="0%" stop-color="#FFFDF5"/>' +
+                '<stop offset="72%" stop-color="#F7EAD0"/>' +
+                '<stop offset="100%" stop-color="#DFCCA6"/>' +
+              '</radialGradient>' +
+              '<linearGradient id="s-gold-g" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="#FFF08A"/>' +
+                '<stop offset="50%" stop-color="#F5B81D"/>' +
+                '<stop offset="100%" stop-color="#B87A08"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="s-stick-g" x1="0" y1="0" x2="1" y2="0">' +
+                '<stop offset="0%" stop-color="#9A6332"/>' +
+                '<stop offset="50%" stop-color="#E2AE73"/>' +
+                '<stop offset="100%" stop-color="#B3763E"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="s-glass-g" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="#272530"/>' +
+                '<stop offset="100%" stop-color="#050507"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+
+            '<!-- Ground contact shadow -->' +
+            '<ellipse cx="180" cy="512" rx="108" ry="13" fill="#180326" opacity="0.38"/>' +
+
+            '<g class="s-body">' +
+              '<!-- ===== LEGS & FLIP-FLOPS ===== -->' +
+              '<g>' +
+                '<!-- Left calf -->' +
+                '<path d="M126 410c0 24 4 48 6 70h26c2-22 6-46 6-70h-38z" fill="url(#s-arm-g)" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+                '<path d="M148 414c-2 22-4 44-4 62" stroke="#C78159" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>' +
+                '<!-- Right calf -->' +
+                '<path d="M196 410c0 24 4 48 6 70h26c2-22 6-46 6-70h-38z" fill="url(#s-arm-g)" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+                '<path d="M210 414c2 22 4 44 4 62" stroke="#C78159" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>' +
+
+                '<!-- Left foot & green/red flip-flop -->' +
+                '<path d="M98 497c2-12 22-18 46-16 14 2 22 10 22 20 0 8-14 14-34 14-20 0-36-7-34-18z" fill="#15803D" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+                '<path d="M100 494c2-10 20-16 42-14 12 1 20 8 20 16-2 7-14 12-30 12-18 0-34-6-32-14z" fill="#22A845" stroke="#140A18" stroke-width="2"/>' +
+                '<path d="M126 476c-8 4-16 10-16 20 0 6 12 10 28 10 14 0 22-5 22-12 0-8-6-14-12-18h-22z" fill="url(#s-arm-g)" stroke="#140A18" stroke-width="3"/>' +
+                '<!-- Toes -->' +
+                '<path d="M109 494c0-3 4-4 6 0M116 497c0-3 4-4 6 0M123 499c0-3 4-4 6 0M131 499c0-3 4-4 6 0" stroke="#A66142" stroke-width="2" stroke-linecap="round"/>' +
+                '<!-- Red Y-strap -->' +
+                '<path d="M126 492c6-12 18-16 32-4M126 492c-8-10-18-8-22 2" stroke="#E11D24" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<path d="M126 492c6-12 18-16 32-4M126 492c-8-10-18-8-22 2" stroke="#140A18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+
+                '<!-- Right foot & green/red flip-flop -->' +
+                '<path d="M262 497c-2-12-22-18-46-16-14 2-22 10-22 20 0 8 14 14 34 14 20 0 36-7 34-18z" fill="#15803D" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+                '<path d="M260 494c-2-10-20-16-42-14-12 1-20 8-20 16 2 7 14 12 30 12 18 0 34-6 32-14z" fill="#22A845" stroke="#140A18" stroke-width="2"/>' +
+                '<path d="M234 476c8 4 16 10 16 20 0 6-12 10-28 10-14 0-22-5-22-12 0-8 6-14 12-18h22z" fill="url(#s-arm-g)" stroke="#140A18" stroke-width="3"/>' +
+                '<!-- Toes -->' +
+                '<path d="M251 494c0-3-4-4-6 0M244 497c0-3-4-4-6 0M237 499c0-3-4-4-6 0M229 499c0-3-4-4-6 0" stroke="#A66142" stroke-width="2" stroke-linecap="round"/>' +
+                '<!-- Red Y-strap -->' +
+                '<path d="M234 492c-6-12-18-16-32-4M234 492c8-10 18-8 22 2" stroke="#E11D24" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<path d="M234 492c-6-12-18-16-32-4M234 492c8-10 18-8 22 2" stroke="#140A18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+              '</g>' +
+
+              '<!-- ===== RED CHRISTMAS SWIM SHORTS ===== -->' +
+              '<path d="M112 332h136l12 72c-18 6-46 8-70 6l-10-32-10 32c-24 2-52 0-70-6l12-72z" fill="url(#s-shorts-g)" stroke="#140A18" stroke-width="3.6" stroke-linejoin="round"/>' +
+              '<!-- Shorts crease folds -->' +
+              '<path d="M132 362c6 10 8 22 8 34M228 362c-6 10-8 22-8 34M180 356v24" stroke="#7A0B10" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>' +
+              '<!-- Scalloped white fur cuff left -->' +
+              '<path d="M98 400c2-7 10-9 16-6 6-6 16-6 22-2 6-5 16-5 22 0 8-4 18 0 18 8 0 9-8 14-16 12-6 5-16 5-22 1-6 4-16 4-22-1-9 2-19-3-18-12z" fill="url(#s-fur-g)" stroke="#140A18" stroke-width="3.2" stroke-linejoin="round"/>' +
+              '<!-- Scalloped white fur cuff right -->' +
+              '<path d="M184 400c2-7 10-9 16-6 6-6 16-6 22-2 6-5 16-5 22 0 8-4 18 0 18 8 0 9-8 14-16 12-6 5-16 5-22 1-6 4-16 4-22-1-9 2-19-3-18-12z" fill="url(#s-fur-g)" stroke="#140A18" stroke-width="3.2" stroke-linejoin="round"/>' +
+
+              '<!-- ===== GREEN TROPICAL HAWAIIAN SHIRT ===== -->' +
+              '<path d="M108 190c20-16 124-16 144 0l22 128c-34 22-154 22-188 0l22-128z" fill="url(#s-shirt-g)" stroke="#140A18" stroke-width="3.8" stroke-linejoin="round"/>' +
+              '<!-- Lower shirt tail peek beneath belt -->' +
+              '<path d="M96 322c28 18 140 18 168 0l6 28c-30 14-60 12-90 6-30 6-60 8-90-6l6-28z" fill="url(#s-shirt-g)" stroke="#140A18" stroke-width="3.6" stroke-linejoin="round"/>' +
+              '<!-- Button placket line & golden buttons -->' +
+              '<path d="M180 218v132" stroke="#063B1A" stroke-width="3.2"/>' +
+              '<circle cx="180" cy="242" r="4" fill="url(#s-gold-g)" stroke="#140A18" stroke-width="1.8"/>' +
+              '<circle cx="180" cy="276" r="4" fill="url(#s-gold-g)" stroke="#140A18" stroke-width="1.8"/>' +
+              '<circle cx="180" cy="340" r="4" fill="url(#s-gold-g)" stroke="#140A18" stroke-width="1.8"/>' +
+              '<!-- Crisp Hawaiian snowflakes -->' +
+              shirtFlakes +
+              '<!-- Camp collar flaps -->' +
+              '<path d="M132 184l48 34-22 18-36-30 10-22z" fill="#179441" stroke="#140A18" stroke-width="3.2" stroke-linejoin="round"/>' +
+              '<path d="M228 184l-48 34 22 18 36-30-10-22z" fill="#179441" stroke="#140A18" stroke-width="3.2" stroke-linejoin="round"/>' +
+
+              '<!-- ===== CROSSBODY DRUM STRAP ===== -->' +
+              '<path d="M126 184L214 294" stroke="#140A18" stroke-width="26" stroke-linecap="round"/>' +
+              '<path d="M126 184L214 294" stroke="#2D2B33" stroke-width="18" stroke-linecap="round"/>' +
+              '<path d="M124 182L210 290" stroke="#4D4A57" stroke-width="4" stroke-linecap="round" opacity="0.65"/>' +
+              '<!-- Metallic slider buckle -->' +
+              '<rect x="148" y="218" width="28" height="20" rx="4" transform="rotate(52 162 228)" fill="url(#s-chrome-g)" stroke="#140A18" stroke-width="3"/>' +
+              '<rect x="155" y="223" width="14" height="10" rx="2" transform="rotate(52 162 228)" fill="#1E1B24"/>' +
+
+              '<!-- ===== BLACK LEATHER BELT & GOLD BUCKLE ===== -->' +
+              '<path d="M98 300c36 16 128 16 164 0v26c-36 16-128 16-164 0v-26z" fill="#18161C" stroke="#140A18" stroke-width="3.6" stroke-linejoin="round"/>' +
+              '<path d="M104 304c34 14 118 14 152 0" stroke="#4B4757" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>' +
+              '<!-- Belt loops -->' +
+              '<rect x="128" y="303" width="9" height="27" rx="2" fill="#0F6B30" stroke="#140A18" stroke-width="2.6"/>' +
+              '<rect x="222" y="303" width="9" height="27" rx="2" fill="#0F6B30" stroke="#140A18" stroke-width="2.6"/>' +
+              '<!-- Chunky beveled gold buckle -->' +
+              '<rect x="158" y="304" width="44" height="36" rx="7" fill="url(#s-gold-g)" stroke="#140A18" stroke-width="3.6"/>' +
+              '<rect x="167" y="312" width="26" height="20" rx="3" fill="#18161C" stroke="#140A18" stroke-width="2.2"/>' +
+              '<path d="M167 322h16" stroke="url(#s-gold-g)" stroke-width="4.5" stroke-linecap="round"/>' +
+
+              '<!-- ===== DETAILED HEAD, SUNGLASSES, BEARD & HAT ===== -->' +
+              '<g class="s-head">' +
+                '<!-- Ears -->' +
+                '<ellipse cx="122" cy="118" rx="11" ry="15" fill="url(#s-skin-g)" stroke="#140A18" stroke-width="3.2"/>' +
+                '<ellipse cx="238" cy="118" rx="11" ry="15" fill="url(#s-skin-g)" stroke="#140A18" stroke-width="3.2"/>' +
+                '<!-- Face -->' +
+                '<ellipse cx="180" cy="116" rx="54" ry="48" fill="url(#s-skin-g)" stroke="#140A18" stroke-width="3.6"/>' +
+                '<!-- Soft rosy cheeks -->' +
+                '<ellipse cx="139" cy="128" rx="11" ry="7" fill="#E67A73" opacity="0.48"/>' +
+                '<ellipse cx="221" cy="128" rx="11" ry="7" fill="#E67A73" opacity="0.48"/>' +
+
+                '<!-- Multi-layered fluffy white beard -->' +
+                '<path d="M124 124c-14 20-12 52 2 70 8 10 18 14 24 22 10 12 24 14 30 14s20-2 30-14c6-8 16-12 24-22 14-18 16-50 2-70-10 16-28 24-56 24s-46-8-56-24z" fill="url(#s-fur-g)" stroke="#140A18" stroke-width="3.6" stroke-linejoin="round"/>' +
+                '<!-- Beard lock texture strokes -->' +
+                '<path d="M142 160c2 18 8 34 16 44M164 168c0 18 2 34 6 44M196 168c0 18-2 34-6 44M218 160c-2 18-8 34-16 44" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>' +
+                '<path d="M132 148c-2 14 2 28 8 38M228 148c2 14-2 28-8 38" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>' +
+
+                '<!-- Joyful open laughing mouth -->' +
+                '<path d="M156 140c6 26 42 26 48 0h-48z" fill="#63121A" stroke="#140A18" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<path d="M161 140h38c-2 5-36 5-38 0z" fill="#FFFDF8"/>' +
+                '<path d="M164 152c8-8 24-8 32 0-6 9-26 9-32 0z" fill="#F06292"/>' +
+
+                '<!-- Handlebar curled white mustache -->' +
+                '<path d="M180 129c-14-12-40-10-50 5 14 6 34 2 50-1 16 3 36 7 50 1-10-15-36-17-50-5z" fill="#FFFFFF" stroke="#140A18" stroke-width="3.4" stroke-linejoin="round"/>' +
+                '<path d="M142 132c10-4 22-3 32 2M218 132c-10-4-22-3-32 2" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/>' +
+
+                '<!-- Round warm nose -->' +
+                '<ellipse cx="180" cy="123" rx="13" ry="10" fill="#E89A76" stroke="#140A18" stroke-width="3.2"/>' +
+                '<ellipse cx="176" cy="119" rx="5" ry="2.8" fill="#FCE0C6" opacity="0.72"/>' +
+
+                '<!-- Glossy Wayfarer sunglasses -->' +
+                '<path d="M128 96h46l-4 24c-2 7-8 10-16 10h-12c-8 0-12-5-13-12l-1-22z" fill="url(#s-glass-g)" stroke="#140A18" stroke-width="4" stroke-linejoin="round"/>' +
+                '<path d="M232 96h-46l4 24c2 7 8 10 16 10h12c8 0 12-5 13-12l1-22z" fill="url(#s-glass-g)" stroke="#140A18" stroke-width="4" stroke-linejoin="round"/>' +
+                '<path d="M174 102h12" stroke="#140A18" stroke-width="6.5" stroke-linecap="round"/>' +
+                '<!-- Metallic hinge dots -->' +
+                '<circle cx="131" cy="100" r="2.2" fill="#E2E8F0"/>' +
+                '<circle cx="229" cy="100" r="2.2" fill="#E2E8F0"/>' +
+                '<!-- Diagonal glossy lens glare -->' +
+                '<path d="M136 122l18-21h6l-18 21h-6zM152 122l12-14h4l-12 14h-4z" fill="#FFFFFF" opacity="0.34"/>' +
+                '<path d="M194 122l18-21h6l-18 21h-6zM210 122l12-14h4l-12 14h-4z" fill="#FFFFFF" opacity="0.34"/>' +
+
+                '<!-- Expressive thick white eyebrows -->' +
+                '<path d="M136 86c11-9 26-7 34-1" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round"/>' +
+                '<path d="M136 86c11-9 26-7 34-1" stroke="#140A18" stroke-width="2.2" stroke-linecap="round"/>' +
+                '<path d="M190 85c8-6 23-8 34 1" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round"/>' +
+                '<path d="M190 85c8-6 23-8 34 1" stroke="#140A18" stroke-width="2.2" stroke-linecap="round"/>' +
+
+                '<!-- Red curved Santa hat -->' +
+                '<path d="M114 78c4-46 42-68 84-60 28 5 46 28 42 62H114z" fill="url(#s-hat-g)" stroke="#140A18" stroke-width="3.8" stroke-linejoin="round"/>' +
+                '<!-- Floppy left tail -->' +
+                '<path d="M126 36c-28 6-40 30-42 54l30 6c4-22 14-38 28-48-5-6-10-10-16-12z" fill="#B91C1C" stroke="#140A18" stroke-width="3.8" stroke-linejoin="round"/>' +
+                '<!-- Fabric highlight fold -->' +
+                '<path d="M142 30c24-10 56-4 72 16" stroke="#FF7870" stroke-width="5" stroke-linecap="round" opacity="0.55"/>' +
+                '<!-- Scalloped fluffy hat fur brim -->' +
+                '<path d="M112 72c4-12 20-16 32-10 12-10 34-12 48-4 14-8 36-4 46 8 10 2 16 12 10 22-4 8-14 12-22 8-12 8-32 8-46 2-14 6-34 6-46-2-10 4-22 0-26-10-2-6 0-10 4-14z" fill="url(#s-fur-g)" stroke="#140A18" stroke-width="3.6" stroke-linejoin="round"/>' +
+                '<!-- Scalloped bouncing pom-pom -->' +
+                '<g class="s-pom">' +
+                  '<path d="M84 74c8-6 18-2 22 6 8 2 12 12 6 20 2 10-6 18-16 16-8 6-20 4-24-6-8-4-10-16-2-22 0-10 6-16 14-14z" fill="url(#s-fur-g)" stroke="#140A18" stroke-width="3.6" stroke-linejoin="round"/>' +
+                '</g>' +
+              '</g>' +
+
+              '<!-- ===== DETAILED MARCHING SNARE DRUM ===== -->' +
+              '<g class="s-drum">' +
+                '<!-- Red cylindrical drum shell -->' +
+                '<path d="M170 296v62c0 24 146 24 146 0v-62H170z" fill="url(#s-drum-g)" stroke="#140A18" stroke-width="3.8" stroke-linejoin="round"/>' +
+                '<!-- Glossy shell vertical highlight -->' +
+                '<path d="M214 316v60" stroke="#FF9999" stroke-width="8" stroke-linecap="round" opacity="0.45"/>' +
+                '<!-- Bottom chrome hoop rim -->' +
+                '<path d="M168 356c0 26 150 26 150 0" stroke="url(#s-chrome-g)" stroke-width="9" stroke-linecap="round"/>' +
+                '<path d="M168 356c0 26 150 26 150 0" stroke="#140A18" stroke-width="2.4" stroke-linecap="round"/>' +
+                '<!-- 5 vertical chrome tension lugs & rods -->' +
+                '<g>' +
+                  '<rect x="179" y="318" width="9" height="44" rx="4" fill="url(#s-chrome-g)" stroke="#140A18" stroke-width="2.4"/>' +
+                  '<rect x="208" y="326" width="9" height="44" rx="4" fill="url(#s-chrome-g)" stroke="#140A18" stroke-width="2.4"/>' +
+                  '<rect x="239" y="329" width="9" height="44" rx="4" fill="url(#s-chrome-g)" stroke="#140A18" stroke-width="2.4"/>' +
+                  '<rect x="270" y="326" width="9" height="44" rx="4" fill="url(#s-chrome-g)" stroke="#140A18" stroke-width="2.4"/>' +
+                  '<rect x="299" y="318" width="9" height="44" rx="4" fill="url(#s-chrome-g)" stroke="#140A18" stroke-width="2.4"/>' +
+                '</g>' +
+                '<!-- Top chrome hoop & creamy vibrating drumhead -->' +
+                '<ellipse cx="243" cy="296" rx="75" ry="26" fill="url(#s-chrome-g)" stroke="#140A18" stroke-width="3.8"/>' +
+                '<ellipse class="s-drumhead" cx="243" cy="295" rx="68" ry="22" fill="url(#s-drumhead-g)" stroke="#140A18" stroke-width="2.8"/>' +
+                '<!-- Animated drumhead hit ripple rings -->' +
+                '<ellipse class="s-ripple-l" cx="212" cy="294" rx="22" ry="8" stroke="#FFE66D" stroke-width="3" fill="none"/>' +
+                '<ellipse class="s-ripple-r" cx="248" cy="291" rx="22" ry="8" stroke="#FF9F1C" stroke-width="3" fill="none"/>' +
+                '<!-- Strap chrome clip on rim -->' +
+                '<rect x="206" y="286" width="14" height="14" rx="3" fill="url(#s-chrome-g)" stroke="#140A18" stroke-width="2.6"/>' +
+              '</g>' +
+
+              (SANTA_ANIM_CONFIG.showSparks
+                ? '<g class="s-spark-l" stroke="#FFE66D" stroke-width="4" stroke-linecap="round">' +
+                    '<path d="M200 269l-9-16M214 264v-18M226 270l10-14"/>' +
+                  '</g>' +
+                  '<g class="s-spark-r" stroke="#8DF7A5" stroke-width="4" stroke-linecap="round">' +
+                    '<path d="M242 267l-6-16M258 265l5-17M272 274l15-10"/>' +
+                  '</g>'
+                : '') +
+
+              '<!-- Motion blur arcs on viewer left arm -->' +
+              '<g class="s-motion-l" stroke="#FFF8E6" stroke-width="3" stroke-linecap="round" opacity="0.7">' +
+                '<path d="M52 292c8 12 18 18 30 22"/>' +
+                '<path d="M44 300c8 14 20 22 34 26"/>' +
+              '</g>' +
+
+              '<!-- ===== LEFT ARM + DRUMSTICK (viewer left = Santa right arm) ===== -->' +
+              '<g class="s-arm-l">' +
+                '<!-- Forearm & bicep -->' +
+                '<path d="M98 228c-22 24-30 50-16 68 12 16 40 16 64 4" stroke="#140A18" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<path d="M98 228c-22 24-30 50-16 68 12 16 40 16 64 4" stroke="url(#s-arm-g)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<!-- Green tropical sleeve -->' +
+                '<path d="M108 194l-32 42 26 20 30-40-24-22z" fill="url(#s-shirt-g)" stroke="#140A18" stroke-width="3.6" stroke-linejoin="round"/>' +
+                '<path d="M74 234l28 22" stroke="#179441" stroke-width="7" stroke-linecap="round"/>' +
+                '<!-- Tapered wooden drumstick -->' +
+                '<path d="M126 286l90 12" stroke="#140A18" stroke-width="11" stroke-linecap="round"/>' +
+                '<path d="M126 286l90 12" stroke="url(#s-stick-g)" stroke-width="6.5" stroke-linecap="round"/>' +
+                '<ellipse cx="217" cy="298" rx="7.5" ry="5.5" transform="rotate(8 217 298)" fill="#F3D2A2" stroke="#140A18" stroke-width="2.8"/>' +
+                '<!-- Hand gripping stick -->' +
+                '<path d="M132 276c14-4 26 2 28 14 2 10-8 16-20 14-12-2-18-10-16-20 0-4 4-7 8-8z" fill="url(#s-arm-g)" stroke="#140A18" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<path d="M140 282v14M148 282v14" stroke="#B6764D" stroke-width="2" stroke-linecap="round"/>' +
+              '</g>' +
+
+              '<!-- ===== RIGHT ARM + DRUMSTICK (viewer right = Santa left arm) ===== -->' +
+              '<g class="s-arm-r">' +
+                '<!-- Forearm & bicep -->' +
+                '<path d="M262 226c24 22 34 46 22 64-8 12-22 14-36 10" stroke="#140A18" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<path d="M262 226c24 22 34 46 22 64-8 12-22 14-36 10" stroke="url(#s-arm-g)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<!-- Green tropical sleeve -->' +
+                '<path d="M252 194l34 40-26 22-32-40 24-22z" fill="url(#s-shirt-g)" stroke="#140A18" stroke-width="3.6" stroke-linejoin="round"/>' +
+                '<path d="M288 232l-28 24" stroke="#179441" stroke-width="7" stroke-linecap="round"/>' +
+                '<!-- Tapered wooden drumstick -->' +
+                '<path d="M304 234l-56 58" stroke="#140A18" stroke-width="11" stroke-linecap="round"/>' +
+                '<path d="M304 234l-56 58" stroke="url(#s-stick-g)" stroke-width="6.5" stroke-linecap="round"/>' +
+                '<ellipse cx="247" cy="293" rx="7.5" ry="5.5" transform="rotate(-45 247 293)" fill="#F3D2A2" stroke="#140A18" stroke-width="2.8"/>' +
+                '<!-- Hand gripping stick -->' +
+                '<path d="M268 258c10-6 22-2 26 8 4 10-2 20-14 22-10 2-18-4-20-14-2-7 2-13 8-16z" fill="url(#s-arm-g)" stroke="#140A18" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<path d="M276 266l-8 12M284 270l-8 12" stroke="#B6764D" stroke-width="2" stroke-linecap="round"/>' +
+              '</g>' +
+            '</g>' +
+          '</svg>';
+
+        if (SANTA_ANIM_CONFIG.accelerando) {
+          const svgEl = elReactionIcon.querySelector(".santa-drum-svg");
+          santaTempoTimer = setInterval(() => {
+            if (!svgEl || !document.body.contains(svgEl)) {
+              stopSantaCanvas();
+              return;
+            }
+            if (currentBeat > SANTA_ANIM_CONFIG.minBeatMs) {
+              currentBeat = Math.max(SANTA_ANIM_CONFIG.minBeatMs, currentBeat - 4);
+              svgEl.style.setProperty("--drum-beat", currentBeat + "ms");
+            } else {
+              stopSantaCanvas();
+            }
+          }, 420);
+        }
+      }
+
       /* Reaction overlays */
       function clearReaction(playDrumCrash) {
+        stopSantaCanvas();
         if (state.reactionTimerId !== null) {
           window.clearTimeout(state.reactionTimerId);
           state.reactionTimerId = null;
@@ -2595,12 +3513,14 @@
           btnDrumLabel.textContent = "Drum";
         }
         Sound.playCorrect();
-        launchConfetti();
-
         state.reaction = "benar";
         elReactionOverlay.className = "reaction-overlay is-benar-flash";
         elReactionCard.className = "reaction-card type-benar";
-        setReactionSvg("assets/react-benar.svg", 180, 160);
+        setSantaBenar();
+        santaBurstTimer = window.setTimeout(() => {
+          santaBurstTimer = null;
+          if (state.reaction === "benar") launchConfetti();
+        }, 430);
         elReactionHeading.hidden = false;
         elReactionHeading.textContent = "BENAR!";
         elReactionSub.hidden = false;
@@ -2648,11 +3568,10 @@
         }
         Sound.playWrong();
         launchWrongParticles();
-
         state.reaction = "salah";
         elReactionOverlay.className = "reaction-overlay is-salah-flash";
         elReactionCard.className = "reaction-card type-salah";
-        setReactionSvg("assets/react-salah.svg", 180, 160);
+        setSantaSalah();
         elReactionHeading.hidden = false;
         elReactionHeading.textContent = "SALAH!";
         elReactionSub.hidden = false;
@@ -2695,7 +3614,7 @@
 
         elReactionOverlay.className = "reaction-overlay is-drum-spot";
         elReactionCard.className = "reaction-card type-drum";
-        setReactionSvg("assets/react-drumroll.svg", 220, 180);
+        setSantaDrumroll();
         elReactionHeading.hidden = false;
         elReactionHeading.innerHTML = '<span class="sr-only">Drumroll</span>';
         elReactionSub.hidden = true;
@@ -2864,13 +3783,38 @@
             "</svg>" +
             '<h1 class="display-title">' + escapeHtml(slide.title) + "</h1>" +
             '<p class="display-subtitle">' + escapeHtml(slide.subtitle) + "</p>" +
-            '<button type="button" class="primary-cta" id="cta-start">Mulai Tipe 1</button>' +
+            '<button type="button" class="primary-cta" id="cta-start">Lihat Format Soal</button>' +
             "</div>" +
             '<div class="rules-panel">' +
             "<h2>Aturan Main</h2>" +
             '<ol class="rules-list">' +
             slide.rules.map((r) => "<li>" + escapeHtml(r) + "</li>").join("") +
             "</ol>" +
+            "</div>" +
+            "</div>"
+          );
+        }
+
+        if (slide.kind === "formats") {
+          return (
+            '<div class="formats-slide">' +
+            '<h1 class="chapter-title">' + escapeHtml(slide.title) + "</h1>" +
+            '<p class="display-subtitle" style="max-width:56ch;">' + escapeHtml(slide.subtitle) + "</p>" +
+            '<div class="formats-grid">' +
+            slide.items
+              .map(
+                (item) =>
+                  '<article class="format-card">' +
+                  '<span class="format-badge">' + escapeHtml(item.badge) + "</span>" +
+                  '<h2 class="format-title">' + escapeHtml(item.title) + "</h2>" +
+                  '<p class="format-desc">' + escapeHtml(item.desc) + "</p>" +
+                  '<p class="format-example">' + escapeHtml(item.example) + "</p>" +
+                  "</article>"
+              )
+              .join("") +
+            "</div>" +
+            '<div class="chapter-actions">' +
+            '<button type="button" class="primary-cta" id="cta-next-slide">' + escapeHtml(slide.nextLabel) + "</button>" +
             "</div>" +
             "</div>"
           );
@@ -2915,7 +3859,13 @@
                 (just ? " just-revealed" : "") +
                 '">' +
                 (revealed
-                  ? '<img class="clue-svg" src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.alt) + '" width="128" height="128" decoding="async">'
+                  ? '<img class="clue-svg" src="' + escapeHtml(
+                      state.safeMode
+                        ? item.src
+                            .replace("pria-pendek.svg", "pria-pendek-safe.svg")
+                            .replace("lazarus-kain.svg", "lazarus-kain-safe.svg")
+                        : item.src
+                    ) + '" alt="' + escapeHtml(item.alt) + '" width="128" height="128" decoding="async">'
                   : '<span class="emoji-placeholder" aria-label="Belum dibuka">?</span>') +
                 '<span class="emoji-label">Tahap ' + (i + 1) + "</span>" +
                 "</div>"
@@ -2974,6 +3924,9 @@
 
           const tilesHtml = lettersToShow
             .map((ch, idx) => {
+              if (ch === " ") {
+                return '<div class="letter-gap" aria-hidden="true"></div>';
+              }
               const isGiven = !state.answerShown && ch !== "";
               const isAnswer = state.answerShown;
               const just = state.justRevealedAnswer && isAnswer;
@@ -3018,7 +3971,7 @@
               : "Klu " + state.revealedSteps + " / " + slide.clues.length) +
             "</span>" +
             "</div>" +
-            '<h1 class="question-title">Siapa tokoh Alkitab ini?</h1>' +
+            '<h1 class="question-title">' + escapeHtml(slide.prompt || "Siapa tokoh Alkitab ini?") + "</h1>" +
             '<div class="tile-rack" aria-label="Pola huruf jawaban">' + tilesHtml + "</div>" +
             '<p class="letter-count-note">' + escapeHtml(countNote) + "</p>" +
             '<div class="clue-stack">' + cluesHtml + "</div>" +
@@ -3032,8 +3985,6 @@
       function updateControls() {
         const slide = currentSlide();
         elCounter.textContent = slide.label;
-        const pct = (state.index / (SLIDES.length - 1)) * 100;
-        elProgress.style.width = pct.toFixed(1) + "%";
 
         const atStart = state.index === 0 && state.revealedSteps === 0;
         const atEnd =
@@ -3068,7 +4019,12 @@
         if (nextBtn) nextBtn.addEventListener("click", () => goToSlide(state.index + 1, false));
 
         const backupBtn = document.getElementById("cta-backup");
-        if (backupBtn) backupBtn.addEventListener("click", () => goToSlide(15, false));
+        if (backupBtn) {
+          backupBtn.addEventListener("click", () => {
+            const idx = SLIDES.findIndex((s) => s.id === "c1");
+            if (idx >= 0) goToSlide(idx, false);
+          });
+        }
 
         const celebrateBtn = document.getElementById("cta-celebrate");
         if (celebrateBtn) {
@@ -3107,6 +4063,13 @@
       btnCloseDrawer.addEventListener("click", () => closeDrawer(true));
       btnMute.addEventListener("click", toggleMute);
       btnEffects.addEventListener("click", toggleEffects);
+      if (btnSafe) {
+        btnSafe.addEventListener("click", toggleSafeMode);
+        btnSafe.setAttribute("aria-pressed", String(state.safeMode));
+      }
+      if (btnSafeLabel) {
+        btnSafeLabel.textContent = state.safeMode ? "Aman: ON" : "Aman";
+      }
       btnFullscreen.addEventListener("click", toggleFullscreen);
       btnHideBar.addEventListener("click", toggleBarVisibility);
       btnRestoreBar.addEventListener("click", toggleBarVisibility);
@@ -3193,6 +4156,11 @@
           toggleEffects();
           return;
         }
+        if (key === "m") {
+          e.preventDefault();
+          toggleSafeMode();
+          return;
+        }
         if (key === "f") {
           e.preventDefault();
           toggleFullscreen();
@@ -3230,6 +4198,119 @@
       });
 
       render();
+
+      /* Gamepad API support for wireless/USB stage controllers (Xbox, PlayStation, 8BitDo, generic) */
+      const elGamepadStatus = document.getElementById("gamepad-status");
+      const gpPrevButtons = new Map();
+      const gpPrevAxisDir = new Map();
+      let gpRafId = null;
+
+      function updateGamepadStatus() {
+        if (!elGamepadStatus || !navigator.getGamepads) return;
+        const pads = Array.from(navigator.getGamepads()).filter(Boolean);
+        if (pads.length > 0) {
+          elGamepadStatus.classList.add("is-connected");
+          elGamepadStatus.textContent = pads.length > 1 ? `Gamepad (${pads.length})` : "Gamepad aktif";
+          elGamepadStatus.title =
+            "Kontrol Gamepad: A/R1 = Lanjut, L1 = Kembali, X = Jawaban, Y = Benar, B = Salah, L2 = Tahan, R2 = Drumroll, Back = Daftar, Start = Sembunyikan Bar, D-Pad Atas = Layar Penuh, D-Pad Bawah = Suara";
+        } else {
+          elGamepadStatus.classList.remove("is-connected");
+        }
+      }
+
+      function handleGamepadButton(index) {
+        // Reaction shortcuts stay responsive even over drumroll
+        if (index === 3) { showBenar(); return; }       // Y / △ -> Benar
+        if (index === 7) { toggleDrumroll(); return; }  // RT / R2 -> Drumroll
+
+        // B / ○ -> close drawer/overlay if open, otherwise Salah
+        if (index === 1) {
+          if (!elDrawer.hidden) closeDrawer();
+          else showSalah();
+          return;
+        }
+
+        // A / ✕ -> dismiss reaction overlay if open, otherwise next step
+        if (index === 0) {
+          if (state.reaction) clearReaction(state.drumActive);
+          else if (elDrawer.hidden) stepForward();
+          return;
+        }
+
+        if (index === 2) { toggleAnswer(); return; }           // X / □ -> Buka/Tutup Jawaban
+        if (index === 6) { toggleHold(); return; }             // LT / L2 -> Tahan
+        if (index === 8) {                                     // View / Back -> Daftar Soal
+          if (elDrawer.hidden) openDrawer("list");
+          else closeDrawer();
+          return;
+        }
+        if (index === 9) { toggleBarVisibility(); return; }    // Menu / Start -> Bilah Kontrol
+        if (index === 12) { toggleFullscreen(); return; }      // D-Pad Up -> Fullscreen
+        if (index === 13) { toggleMute(); return; }            // D-Pad Down -> Mute/Unmute
+
+        if (!elDrawer.hidden || state.reaction) return;
+
+        if (index === 4 || index === 14) stepBackward();       // LB / L1 / D-Pad Left
+        else if (index === 5 || index === 15) stepForward();   // RB / R1 / D-Pad Right
+      }
+
+      function pollGamepads() {
+        const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+        let activeCount = 0;
+
+        for (let i = 0; i < pads.length; i++) {
+          const pad = pads[i];
+          if (!pad) continue;
+          activeCount += 1;
+
+          const prevBtns = gpPrevButtons.get(pad.index) || [];
+          const nextBtns = pad.buttons.map((b) => Boolean(b && (b.pressed || b.value > 0.55)));
+
+          for (let b = 0; b < nextBtns.length; b++) {
+            if (nextBtns[b] && !prevBtns[b]) {
+              handleGamepadButton(b);
+            }
+          }
+          gpPrevButtons.set(pad.index, nextBtns);
+
+          // Left stick horizontal edge-triggered navigation
+          const ax = pad.axes && pad.axes.length > 0 ? pad.axes[0] : 0;
+          const dir = ax < -0.65 ? -1 : ax > 0.65 ? 1 : 0;
+          const prevDir = gpPrevAxisDir.get(pad.index) || 0;
+          if (dir !== 0 && prevDir === 0 && elDrawer.hidden && !state.reaction) {
+            if (dir < 0) stepBackward();
+            else stepForward();
+          }
+          gpPrevAxisDir.set(pad.index, dir);
+        }
+
+        if (activeCount > 0) {
+          gpRafId = window.requestAnimationFrame(pollGamepads);
+        } else {
+          gpRafId = null;
+        }
+      }
+
+      function startGamepadPolling() {
+        updateGamepadStatus();
+        if (gpRafId === null && navigator.getGamepads) {
+          gpRafId = window.requestAnimationFrame(pollGamepads);
+        }
+      }
+
+      window.addEventListener("gamepadconnected", (e) => {
+        gpPrevButtons.set(e.gamepad.index, e.gamepad.buttons.map((b) => Boolean(b && (b.pressed || b.value > 0.55))));
+        gpPrevAxisDir.set(e.gamepad.index, 0);
+        startGamepadPolling();
+      });
+
+      window.addEventListener("gamepaddisconnected", (e) => {
+        gpPrevButtons.delete(e.gamepad.index);
+        gpPrevAxisDir.delete(e.gamepad.index);
+        updateGamepadStatus();
+      });
+
+      startGamepadPolling();
     })();
   </script>
 </body>
