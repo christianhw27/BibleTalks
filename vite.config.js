@@ -27,6 +27,8 @@ const serveQuizAssets = (baseDir, pathname, res) => {
     '.webp': 'image/webp',
     '.mp4': 'video/mp4',
     '.webm': 'video/webm',
+    '.mp3': 'audio/mpeg',
+    '.wav': 'audio/wav',
   }
   res.setHeader('Content-Type', mimeMap[ext] || 'application/octet-stream')
   fs.createReadStream(filePath).pipe(res)

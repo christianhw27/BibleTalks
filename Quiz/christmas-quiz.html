@@ -84,8 +84,9 @@
     body {
       display: flex;
       flex-direction: column;
-      min-height: 100dvh;
-      overflow-x: hidden;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
     }
 
     /* Pointer affordance set once in the base layer (R-39) */
@@ -161,6 +162,25 @@
       color: var(--accent-gold);
     }
 
+    /* Stealth operator-only dot indicator for Mode Aman (shortcut M):
+       red/orange = custom photos ON, green = safe cartoon mode ON */
+    .stealth-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-left: 2px;
+      background: #FF4D4D;
+      opacity: 0.78;
+      box-shadow: 0 0 6px rgba(255, 77, 77, 0.55);
+      transition: background-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    body.safe-mode .stealth-dot {
+      background: #49D66A;
+      box-shadow: 0 0 6px rgba(73, 214, 106, 0.6);
+    }
+
     .header-meta {
       display: flex;
       align-items: center;
@@ -196,13 +216,13 @@
     /* Main projector stage canvas */
     .stage-viewport {
       flex: 1 1 auto;
+      min-height: 0;
       display: flex;
-      align-items: safe center;
+      align-items: center;
       justify-content: center;
-      padding: clamp(0.75rem, 1.8vw, 1.4rem) clamp(0.75rem, 3vw, 2.25rem);
+      padding: clamp(0.4rem, 1.1vh, 0.9rem) clamp(0.6rem, 1.6vw, 1.4rem);
       position: relative;
-      overflow-y: auto;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
     /* Tropical palm silhouettes framing top corners (inspired by HOLY HEAT poster) */
@@ -227,8 +247,10 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1360px;
-      min-height: clamp(380px, 64vh, 700px);
+      height: 100%;
+      max-width: 1920px;
+      min-height: 0;
+      max-height: 100%;
       margin-block: auto;
       background:
         radial-gradient(circle at 50% 0%, rgba(255, 123, 0, 0.22) 0%, transparent 56%),
@@ -236,10 +258,11 @@
       border: 3px solid var(--accent-gold);
       border-radius: var(--radius-stage);
       box-shadow: var(--shadow-stage);
-      padding: clamp(1.35rem, 2.8vw, 2.6rem) clamp(1.5rem, 3.6vw, 3.2rem);
+      padding: clamp(0.65rem, 1.7vh, 1.45rem) clamp(1rem, 2.2vw, 2.2rem);
       display: flex;
       flex-direction: column;
       justify-content: center;
+      overflow: hidden;
     }
 
     /* Brass corner frame ticks: vintage Christmas stage marquee motif */
@@ -257,9 +280,11 @@
 
     .slide-content {
       width: 100%;
+      max-height: 100%;
       display: flex;
       flex-direction: column;
-      gap: clamp(0.85rem, 1.8vw, 1.4rem);
+      justify-content: center;
+      gap: clamp(0.4rem, 1.3vh, 1.05rem);
     }
 
     /* Format penjelasan 3 model soal */
@@ -267,7 +292,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(1rem, 2.2vw, 1.65rem);
+      gap: clamp(0.65rem, 1.8vh, 1.4rem);
       text-align: center;
     }
 
@@ -293,12 +318,12 @@
 
     .format-badge {
       display: inline-block;
-      padding: 0.25rem 0.7rem;
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
       background: var(--accent-gold);
       color: var(--accent-gold-ink);
       font-family: var(--font-display);
-      font-size: clamp(0.82rem, 1.15vw, 0.98rem);
+      font-size: clamp(1rem, 1.5vw, 1.35rem);
       letter-spacing: 0.03em;
       text-transform: uppercase;
     }
@@ -306,26 +331,26 @@
     .format-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+      font-size: clamp(1.75rem, 2.8vw, 2.5rem);
       font-weight: 400;
-      line-height: 1.12;
+      line-height: 1.1;
       color: var(--text-cream);
       text-shadow: 0 2px 0 var(--outline-plum);
     }
 
     .format-desc {
       margin: 0;
-      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-      line-height: 1.48;
+      font-size: clamp(1.2rem, 1.85vw, 1.65rem);
+      line-height: 1.42;
       color: var(--text-muted);
     }
 
     .format-example {
       margin: auto 0 0;
-      padding-top: 0.6rem;
+      padding-top: 0.7rem;
       width: 100%;
       border-top: 1px dashed var(--border-subtle);
-      font-size: clamp(0.88rem, 1.25vw, 1rem);
+      font-size: clamp(1.05rem, 1.55vw, 1.35rem);
       font-weight: 700;
       color: var(--accent-gold);
     }
@@ -336,20 +361,21 @@
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 0.75rem;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 0.75rem;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border-subtle);
+      padding-bottom: clamp(0.25rem, 0.8vh, 0.55rem);
     }
 
     .question-kicker {
       font-family: var(--font-sans);
-      font-size: clamp(0.95rem, 1.4vw, 1.2rem);
-      font-weight: 700;
+      font-size: clamp(1rem, min(1.7vw, 2.4vh), 1.55rem);
+      font-weight: 800;
       color: var(--accent-gold);
     }
 
     .question-stage-hint {
-      font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+      font-size: clamp(0.95rem, min(1.5vw, 2.2vh), 1.4rem);
+      font-weight: 700;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
@@ -378,8 +404,8 @@
     .display-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(2.35rem, 5.4vw, 4.5rem);
-      line-height: 1.05;
+      font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+      line-height: 1.04;
       color: var(--accent-gold);
       font-weight: 400;
       letter-spacing: 0.025em;
@@ -389,7 +415,7 @@
 
     .display-subtitle {
       margin: 0;
-      font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
       color: var(--text-muted);
       max-width: 44ch;
     }
@@ -399,13 +425,13 @@
       border: 2px solid var(--border-brass);
       border-radius: var(--radius-card);
       box-shadow: 0 5px 0 var(--outline-plum);
-      padding: clamp(1.25rem, 2.5vw, 2rem);
+      padding: clamp(1.4rem, 2.6vw, 2.4rem);
     }
 
     .rules-panel h2 {
       margin: 0 0 1rem 0;
       font-family: var(--font-display);
-      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+      font-size: clamp(1.85rem, 2.9vw, 2.6rem);
       color: var(--accent-gold);
       font-weight: 400;
       letter-spacing: 0.02em;
@@ -415,11 +441,12 @@
 
     .rules-list {
       margin: 0;
-      padding-left: 1.35rem;
+      padding-left: 1.45rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      font-size: clamp(1rem, 1.55vw, 1.25rem);
+      gap: 1rem;
+      font-size: clamp(1.3rem, 2.1vw, 1.85rem);
+      font-weight: 600;
       color: var(--text-cream);
     }
 
@@ -496,8 +523,8 @@
     .chapter-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(2.35rem, 5.5vw, 4.6rem);
-      line-height: 1.08;
+      font-size: clamp(2.8rem, 6.2vw, 5.5rem);
+      line-height: 1.06;
       font-weight: 400;
       letter-spacing: 0.025em;
       text-transform: uppercase;
@@ -507,8 +534,9 @@
 
     .chapter-desc {
       margin: 0;
-      max-width: 52ch;
-      font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+      max-width: 48ch;
+      font-size: clamp(1.45rem, 2.5vw, 2.2rem);
+      font-weight: 600;
       color: var(--text-muted);
     }
 
@@ -524,12 +552,12 @@
     .question-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 3.8vw, 3.2rem);
-      line-height: 1.12;
+      font-size: clamp(1.85rem, min(4vw, 5.8vh), 3.8rem);
+      line-height: 1.05;
       font-weight: 400;
       letter-spacing: 0.02em;
       color: var(--accent-gold);
-      text-shadow: 0 3px 0 var(--outline-plum);
+      text-shadow: 0 4px 0 var(--outline-plum);
       text-align: center;
     }
 
@@ -537,33 +565,34 @@
     .emoji-rack {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(0.75rem, 2vw, 1.5rem);
-      margin-block: clamp(0.35rem, 1.2vw, 1rem);
+      gap: clamp(0.55rem, 1.3vw, 1.15rem);
+      margin-block: clamp(0.15rem, 0.7vh, 0.6rem);
     }
 
     .emoji-slot {
-      aspect-ratio: 1 / 0.94;
+      height: min(44vh, 360px);
       background: var(--bg-slot);
-      border: 2px dashed var(--border-brass);
+      border: 3px dashed var(--border-brass);
       border-radius: var(--radius-card);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: clamp(0.55rem, 1.2vw, 0.9rem);
+      gap: clamp(0.2rem, 0.6vh, 0.45rem);
+      padding: clamp(0.3rem, 0.9vh, 0.65rem);
       transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
     }
 
     .emoji-slot.is-revealed {
       background: var(--bg-elevated);
-      border: 3px solid var(--accent-gold);
-      box-shadow: 0 5px 0 var(--outline-plum);
+      border: 4px solid var(--accent-gold);
+      box-shadow: 0 6px 0 var(--outline-plum);
     }
 
     .clue-svg {
-      width: clamp(82px, 11.5vw, 168px);
-      height: clamp(82px, 11.5vw, 168px);
+      width: auto;
+      height: 82%;
+      max-width: 94%;
       object-fit: contain;
       display: block;
       user-select: none;
@@ -571,15 +600,15 @@
 
     .emoji-placeholder {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-size: clamp(2.8rem, min(6vw, 9vh), 5.6rem);
       font-weight: 700;
       color: var(--border-brass);
     }
 
     .emoji-label {
-      font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+      font-size: clamp(0.95rem, min(1.4vw, 2.2vh), 1.35rem);
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 800;
     }
 
     .emoji-slot.is-revealed .emoji-label {
@@ -589,18 +618,19 @@
     /* Type 2: Bible Verse Fill-in-the-blank */
     .verse-stage {
       text-align: center;
-      max-width: 980px;
+      max-width: 100%;
+      width: 100%;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: clamp(1rem, 2vw, 1.5rem);
+      gap: clamp(0.5rem, 1.5vh, 1.25rem);
     }
 
     .verse-ref {
       margin: 0;
       font-family: var(--font-sans);
-      font-size: clamp(1.1rem, 1.8vw, 1.5rem);
-      font-weight: 700;
+      font-size: clamp(1.3rem, min(2.3vw, 3.6vh), 2.35rem);
+      font-weight: 800;
       color: var(--accent-gold);
     }
 
@@ -608,19 +638,19 @@
       margin: 0;
       font-family: var(--font-sans);
       font-weight: 800;
-      font-size: clamp(1.22rem, 2.35vw, 2.05rem);
-      line-height: 1.5;
+      font-size: clamp(1.45rem, min(2.9vw, 4.6vh), 3.15rem);
+      line-height: 1.36;
       color: var(--text-cream);
     }
 
     .verse-blank {
       display: inline-block;
-      min-width: 4.8ch;
-      padding: 0 0.4em 0.06em;
-      margin-inline: 0.08em;
-      border-bottom: 4px solid var(--accent-gold);
+      min-width: 4.2ch;
+      padding: 0 0.3em 0.04em;
+      margin-inline: 0.06em;
+      border-bottom: 5px solid var(--accent-gold);
       color: var(--accent-gold);
-      font-weight: 700;
+      font-weight: 800;
       text-align: center;
       vertical-align: baseline;
       transition: background-color 220ms ease, color 220ms ease;
@@ -643,15 +673,15 @@
     /* Type 3: Letter Tile Rack + Clue Stack */
     .tile-rack {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: center;
-      gap: clamp(0.45rem, 1.3vw, 0.95rem);
-      margin-block: 0.5rem;
+      gap: clamp(0.3rem, 0.9vw, 0.75rem);
+      margin-block: clamp(0.1rem, 0.6vh, 0.45rem);
     }
 
     .letter-tile {
-      width: clamp(38px, 5.4vw, 74px);
-      height: clamp(48px, 6.4vw, 86px);
+      width: min(6vw, 8.2vh, 92px);
+      height: min(7vw, 9.6vh, 108px);
       border-radius: var(--radius-tile);
       border: 3px solid var(--border-brass);
       background: var(--bg-slot);
@@ -661,13 +691,13 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-display);
-      font-size: clamp(1.55rem, 3.3vw, 2.8rem);
+      font-size: clamp(1.55rem, min(3.7vw, 5.5vh), 3.6rem);
       font-weight: 400;
       transition: transform 260ms ease, background-color 220ms ease, border-color 220ms ease;
     }
 
     .letter-gap {
-      width: clamp(16px, 2.2vw, 34px);
+      width: clamp(14px, 2.2vw, 38px);
       flex-shrink: 0;
     }
 
@@ -686,15 +716,16 @@
     .letter-count-note {
       margin: 0;
       text-align: center;
-      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      font-size: clamp(1rem, min(1.5vw, 2.2vh), 1.45rem);
+      font-weight: 700;
       color: var(--text-muted);
     }
 
     .clue-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
-      max-width: 920px;
+      gap: clamp(0.35rem, 0.95vh, 0.7rem);
+      max-width: 100%;
       width: 100%;
       margin: 0 auto;
     }
@@ -702,13 +733,15 @@
     .clue-row {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
-      gap: 1rem;
+      gap: clamp(0.75rem, 1.4vw, 1.25rem);
       align-items: baseline;
-      padding: clamp(0.55rem, 1.1vw, 0.78rem) clamp(0.9rem, 1.8vw, 1.3rem);
+      padding: clamp(0.4rem, 1.05vh, 0.88rem) clamp(0.85rem, 1.6vw, 1.4rem);
       border-radius: var(--radius-card);
-      border: 2px dashed var(--border-brass);
+      border: 3px dashed var(--border-brass);
       background: var(--bg-slot);
-      font-size: clamp(0.98rem, 1.55vw, 1.25rem);
+      font-size: clamp(1.1rem, min(1.95vw, 2.95vh), 2.15rem);
+      font-weight: 700;
+      line-height: 1.28;
       color: var(--text-muted);
     }
 
@@ -721,49 +754,50 @@
     }
 
     .clue-num {
-      font-weight: 800;
+      font-weight: 900;
       color: var(--accent-gold);
       white-space: nowrap;
-      font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+      font-size: clamp(1rem, min(1.7vw, 2.6vh), 1.85rem);
     }
 
     /* Revealed Answer Banner (never shown until explicitly toggled!) */
     .answer-panel {
-      margin: 0.25rem auto 0;
-      max-width: 820px;
+      margin: clamp(0.15rem, 0.5vh, 0.35rem) auto 0;
+      max-width: 100%;
       width: 100%;
       background: var(--state-ok-bg);
-      border: 2px solid var(--state-ok-border);
+      border: 3px solid var(--state-ok-border);
       border-radius: var(--radius-card);
-      padding: clamp(0.65rem, 1.3vw, 1rem) clamp(1.1rem, 2.2vw, 1.8rem);
+      padding: clamp(0.4rem, 1vh, 0.85rem) clamp(1rem, 2vw, 1.8rem);
       text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 0.18rem;
+      gap: 0.12rem;
     }
 
     .answer-label {
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: clamp(0.78rem, min(1.1vw, 1.6vh), 1.05rem);
+      font-weight: 800;
       color: var(--state-ok-border);
     }
 
     .answer-text {
       font-family: var(--font-display);
-      font-size: clamp(1.2rem, 2.3vw, 2.05rem);
+      font-size: clamp(1.3rem, min(2.6vw, 4vh), 2.6rem);
       font-weight: 400;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--text-cream);
       text-shadow: 0 3px 0 #072B12;
-      line-height: 1.25;
+      line-height: 1.15;
       overflow-wrap: break-word;
     }
 
     .answer-extra {
-      font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+      font-size: clamp(0.9rem, min(1.4vw, 2.1vh), 1.35rem);
+      font-weight: 600;
       color: var(--text-cream);
-      opacity: 0.92;
+      opacity: 0.94;
     }
 
     /* Bottom Operator Control Bar */
@@ -1593,6 +1627,30 @@
 
     /* Responsive adjustments for smaller laptops, tablets, and phones (R-03) */
     @media (max-width: 860px) {
+      body {
+        height: auto;
+        max-height: none;
+        overflow-y: auto;
+      }
+
+      .stage-viewport {
+        overflow-y: auto;
+      }
+
+      .stage-frame {
+        height: auto;
+        max-height: none;
+      }
+
+      .emoji-slot {
+        height: auto;
+        aspect-ratio: 1 / 1;
+      }
+
+      .tile-rack {
+        flex-wrap: wrap;
+      }
+
       .opening-grid {
         grid-template-columns: 1fr;
       }
@@ -1653,6 +1711,7 @@
         <path d="M12 1L14.4 8.6L22 11L14.4 13.4L12 21L9.6 13.4L2 11L9.6 8.6L12 1Z"/>
       </svg>
       <span>Christmas Games: Rebutan Hadiah</span>
+      <span class="stealth-dot" aria-hidden="true"></span>
     </div>
     <div class="header-meta">
       <span id="gamepad-status" class="gamepad-status" aria-live="polite">Gamepad aktif</span>
@@ -1863,47 +1922,35 @@
           subtitle: "Kenali cara main masing-masing tipe sebelum kita mulai!",
           items: [
             {
-              badge: "Tipe 1",
+              badge: "Model A",
               title: "Tebak Gambar",
               desc: "Ada 4 gambar petunjuk yang dibuka satu per satu setiap tahap (jeda 3–5 detik). Langsung angkat tangan kapan pun sudah bisa menebak tokohnya!",
               example: "Contoh: gambar → gambar → siapa aku?"
             },
             {
-              badge: "Tipe 2",
+              badge: "Model B",
               title: "Tebak Ayat",
               desc: "Di layar muncul potongan ayat Alkitab terjemahan Baru (TB) dengan bagian kosong. Tebak kata yang tepat untuk melengkapi ayat tersebut!",
               example: "Contoh: \"Kasih itu _____ dan murah hati...\""
             },
             {
-              badge: "Tipe 3",
+              badge: "Model C",
               title: "Tebak Kota (Pola Huruf)",
               desc: "Awalnya hanya tampil kotak kosong & beberapa huruf yang terbuka. Langsung nebak? Angkat tangan! Jika belum, klu 1–3 akan dibuka bertahap.",
               example: "Contoh: _ A _ _ _  +  Klu 1–3"
             }
           ],
-          nextLabel: "Lanjut ke Tipe 1",
-          mcScript: "Sebelum mulai, ini 3 model soalnya: Pertama, Tebak Gambar (4 soal), gambar dibuka satu per satu sampai kalian tahu tokohnya. Kedua, Tebak Ayat (3 soal), lengkapi bagian yang kosong dari ayat Alkitab terjemahan TB. Ketiga, Tebak Tokoh Pola Huruf (3 soal), tebak nama tokoh dari huruf yang terbuka, dan kalau belum ketemu kita buka klu 1 sampai 3. Sudah paham? Yuk mulai Tipe 1!",
-          answerKey: "Slide penjelasan 3 model soal."
-        },
-        {
-          id: "intro-1",
-          kind: "chapter",
-          label: "Tipe 1",
-          shortTitle: "Tipe 1: Tebak Gambar",
-          typeTag: "Pengantar",
-          title: "Tipe 1: Tebak Gambar",
-          desc: "Gambar dibuka satu per satu setiap tahap dengan jeda 3 sampai 5 detik. Siapa cepat dia dapat.",
           nextLabel: "Mulai Soal 1",
-          mcScript: "Kita mulai dari Tipe 1: Tebak Gambar! Gambar petunjuk akan muncul satu per satu per tahap dengan jeda 3 sampai 5 detik.",
-          answerKey: "Pengantar Tipe 1 (Soal 1 sampai 4)."
+          mcScript: "Sebelum mulai, ini 3 model soalnya: Tebak Gambar, Tebak Ayat, dan Tebak Kota Pola Huruf. Soal akan muncul langsung secara acak tanpa dibagi per sesi. Sudah paham? Yuk mulai Soal 1!",
+          answerKey: "Slide penjelasan 3 model soal."
         },
         {
           id: "q1",
           kind: "emoji",
           label: "Soal 1",
-          shortTitle: "Soal 1: Siapa aku?",
+          shortTitle: "Soal 1: Lazarus",
           typeTag: "Tebak Gambar",
-          kicker: "Tipe 1: Tebak Gambar  |  Soal 1",
+          kicker: "Soal 1  |  Tebak Gambar",
           prompt: "Siapa aku?",
           cluesMedia: [
             { src: "assets/kuburan.svg", alt: "Petunjuk 1: mati dikubur atau kuburan" },
@@ -1923,11 +1970,37 @@
         },
         {
           id: "q2",
-          kind: "emoji",
+          kind: "pattern",
           label: "Soal 2",
-          shortTitle: "Soal 2: Siapa aku?",
+          shortTitle: "Soal 2: _ _ P _ _ _ A _ _",
+          typeTag: "Pola Huruf",
+          kicker: "Soal 2  |  Tebak Kota",
+          prompt: "Kota apakah aku?",
+          pattern: ["", "", "P", "", "", "", "A", "", ""],
+          solution: ["K", "A", "P", "E", "R", "N", "A", "U", "M"],
+          displaySlots: 9,
+          clues: [
+            "Kota nelayan dan pos pemungutan cukai yang ramai di tepi utara Danau Galilea.",
+            "Dijuluki sebagai \"kota-Nya sendiri\" karena menjadi markas utama pelayanan Yesus di Galilea.",
+            "Di kota ini, seorang perwira Romawi meminta hamba kesayangannya disembuhkan tanpa perlu Yesus datang ke rumahnya."
+          ],
+          answer: "KAPERNAUM",
+          answerNote: "9 huruf (pola: _ _ P _ _ _ A _ _)",
+          mcSteps: [
+            "Awal: Soal 2! Kota apakah aku? 9 huruf, pola: _ _ P _ _ _ A _ _. Siapa tahu? (jeda 5 detik)",
+            "Klu 1: Kota nelayan dan pos pemungutan cukai yang ramai di tepi utara Danau Galilea. (jeda 5 detik)",
+            "Klu 2: Dijuluki sebagai \"kota-Nya sendiri\" karena menjadi markas utama pelayanan Yesus di Galilea. (jeda 5 detik)",
+            "Klu 3: Di kota ini, seorang perwira Romawi meminta hamba kesayangannya disembuhkan tanpa perlu Yesus datang ke rumahnya."
+          ],
+          mcAnswer: "Tepat! Kapernaum!"
+        },
+        {
+          id: "q3",
+          kind: "emoji",
+          label: "Soal 3",
+          shortTitle: "Soal 3: Yohanes Pembaptis",
           typeTag: "Tebak Gambar",
-          kicker: "Tipe 1: Tebak Gambar  |  Soal 2",
+          kicker: "Soal 3  |  Tebak Gambar",
           prompt: "Siapa aku?",
           cluesMedia: [
             { src: "assets/pria.svg", alt: "Petunjuk 1: seorang pria" },
@@ -1938,7 +2011,7 @@
           answer: "YOHANES PEMBAPTIS",
           answerNote: "Pria, sungai (Yordan), jubah (bulu unta), dan belalang.",
           mcSteps: [
-            "Tahap 1: Soal 2, siapa aku? Petunjuk pertama: seorang pria. (jeda 3-5 detik)",
+            "Tahap 1: Soal 3, siapa aku? Petunjuk pertama: seorang pria. (jeda 3-5 detik)",
             "Tahap 2: Petunjuk kedua: sungai! (jeda 3-5 detik)",
             "Tahap 3: Petunjuk ketiga: sebuah jubah! (jeda 3-5 detik)",
             "Tahap 4: Petunjuk terakhir: belalang! Siapa aku?"
@@ -1946,12 +2019,38 @@
           mcAnswer: "Tepat sekali! Yohanes Pembaptis!"
         },
         {
-          id: "q3",
+          id: "q4",
+          kind: "pattern",
+          label: "Soal 4",
+          shortTitle: "Soal 4: _ _ D _ _  G _ _ _ _ _",
+          typeTag: "Pola Huruf",
+          kicker: "Soal 4  |  Tebak Kota",
+          prompt: "Kota apakah aku?",
+          pattern: ["", "", "D", "", "", " ", "G", "", "", "", "", ""],
+          solution: ["S", "O", "D", "O", "M", " ", "G", "O", "M", "O", "R", "A"],
+          displaySlots: "5 + 6",
+          clues: [
+            "Dua kota subur di dataran lembah Yordan yang pernah memicu perang koalisi raja-raja pada zaman Abraham.",
+            "Dalam Perjanjian Baru, nama kedua kota ini sering dipakai Yesus sebagai peringatan keras bagi kota yang menolak kabar baik.",
+            "Musnah total oleh hujan belerang dan api, dengan satu orang saksi mata yang berubah menjadi tiang garam saat menoleh ke belakang."
+          ],
+          answer: "SODOM GOMORA",
+          answerNote: "11 huruf, 2 kata (pola: _ _ D _ _  G _ _ _ _ _)",
+          mcSteps: [
+            "Awal: Soal 4! Kota apakah aku? Pola: _ _ D _ _   G _ _ _ _ _. Ada yang berani langsung nebak? (jeda 5 detik)",
+            "Klu 1: Dua kota subur di dataran lembah Yordan yang pernah memicu perang koalisi raja-raja pada zaman Abraham. (jeda 5 detik)",
+            "Klu 2: Dalam Perjanjian Baru, nama kedua kota ini sering dipakai Yesus sebagai peringatan keras bagi kota yang menolak kabar baik. (jeda 5 detik)",
+            "Klu 3: Musnah total oleh hujan belerang dan api, dengan satu orang saksi mata yang berubah menjadi tiang garam saat menoleh ke belakang."
+          ],
+          mcAnswer: "Benar! Jawabannya Sodom Gomora!"
+        },
+        {
+          id: "q5",
           kind: "emoji",
-          label: "Soal 3",
-          shortTitle: "Soal 3: Siapa aku?",
+          label: "Soal 5",
+          shortTitle: "Soal 5: Elia",
           typeTag: "Tebak Gambar",
-          kicker: "Tipe 1: Tebak Gambar  |  Soal 3",
+          kicker: "Soal 5  |  Tebak Gambar",
           prompt: "Siapa aku?",
           cluesMedia: [
             { src: "assets/kereta-kuda.svg", alt: "Petunjuk 1: kereta kuda" },
@@ -1962,7 +2061,7 @@
           answer: "ELIA",
           answerNote: "Kereta kuda berapi dan angin puting beliung yang membawanya naik ke sorga.",
           mcSteps: [
-            "Tahap 1: Soal 3, siapa aku? Petunjuk pertama: kereta kuda. (jeda 3-5 detik)",
+            "Tahap 1: Soal 5, siapa aku? Petunjuk pertama: kereta kuda. (jeda 3-5 detik)",
             "Tahap 2: Petunjuk kedua: api! (jeda 3-5 detik)",
             "Tahap 3: Petunjuk ketiga: angin puting beliung! (jeda 3-5 detik)",
             "Tahap 4: Petunjuk terakhir: panah ke atas, naik ke sorga! Siapa tokoh ini?"
@@ -1970,12 +2069,38 @@
           mcAnswer: "Keren! Nabi Elia!"
         },
         {
-          id: "q4",
+          id: "q6",
+          kind: "pattern",
+          label: "Soal 6",
+          shortTitle: "Soal 6: _ _ T _ _ _ _ _ A",
+          typeTag: "Pola Huruf",
+          kicker: "Soal 6  |  Tebak Kota",
+          prompt: "Kota apakah aku?",
+          pattern: ["", "", "T", "", "", "", "", "", "A"],
+          solution: ["A", "N", "T", "I", "O", "K", "H", "I", "A"],
+          displaySlots: 9,
+          clues: [
+            "Kota metropolitan terbesar ketiga di Kekaisaran Romawi saat itu, terkenal sangat maju dan beragam budayanya.",
+            "Menjadi markas utama atau \"titik berangkat\" perjalanan misi Paulus bersama Barnabas.",
+            "Di kota inilah para pengikut Yesus untuk pertama kalinya disebut \"orang Kristen\"."
+          ],
+          answer: "ANTIOKHIA",
+          answerNote: "9 huruf (pola: _ _ T _ _ _ _ _ A)",
+          mcSteps: [
+            "Awal: Soal 6! Kota apakah aku? 9 huruf, pola: _ _ T _ _ _ _ _ A. Ada yang bisa? (jeda 5 detik)",
+            "Klu 1: Kota metropolitan terbesar ketiga di Kekaisaran Romawi saat itu, terkenal sangat maju dan beragam budayanya. (jeda 5 detik)",
+            "Klu 2: Menjadi markas utama atau \"titik berangkat\" perjalanan misi Paulus bersama Barnabas. (jeda 5 detik)",
+            "Klu 3: Di kota inilah para pengikut Yesus untuk pertama kalinya disebut \"orang Kristen\"."
+          ],
+          mcAnswer: "Luar biasa! Jawabannya Antiokhia!"
+        },
+        {
+          id: "q7",
           kind: "emoji",
-          label: "Soal 4",
-          shortTitle: "Soal 4: Siapa aku?",
+          label: "Soal 7",
+          shortTitle: "Soal 7: Zakheus",
           typeTag: "Tebak Gambar",
-          kicker: "Tipe 1: Tebak Gambar  |  Soal 4",
+          kicker: "Soal 7  |  Tebak Gambar",
           prompt: "Siapa aku?",
           cluesMedia: [
             { src: "assets/pria-pendek.svg", alt: "Petunjuk 1: pria pendek" },
@@ -1986,7 +2111,7 @@
           answer: "ZAKHEUS",
           answerNote: "Pria pendek yang memanjat pohon ara, membagi setengah hartanya, dan mengembalikan 4 kali lipat.",
           mcSteps: [
-            "Tahap 1: Soal 4, terakhir di Tebak Gambar. Siapa aku? Petunjuk pertama: pria pendek. (jeda 3-5 detik)",
+            "Tahap 1: Soal 7, siapa aku? Petunjuk pertama: pria pendek. (jeda 3-5 detik)",
             "Tahap 2: Petunjuk kedua: pohon! (jeda 3-5 detik)",
             "Tahap 3: Petunjuk ketiga: harta dibagi 2! (jeda 3-5 detik)",
             "Tahap 4: Petunjuk terakhir: dikali 4! Siapa aku?"
@@ -1994,74 +2119,12 @@
           mcAnswer: "Mantap! Zakheus, yang memanjat pohon ara, membagikan setengah hartanya, dan mengganti empat kali lipat!"
         },
         {
-          id: "intro-2",
-          kind: "chapter",
-          label: "Tipe 2",
-          shortTitle: "Tipe 2: Tebak Ayat",
-          typeTag: "Pengantar",
-          title: "Tipe 2: Tebak Ayat",
-          desc: "Di layar muncul potongan ayat Alkitab terjemahan Baru (TB) dengan bagian kosong. Langsung angkat tangan kalau tahu kata yang hilang.",
-          nextLabel: "Mulai Soal 5",
-          mcScript: "Masuk ke Tipe 2: Tebak Ayat. Di layar akan muncul potongan ayat Alkitab terjemahan TB dengan bagian yang kosong. Langsung angkat tangan kalau tahu kata yang hilang!",
-          answerKey: "Pengantar Tipe 2 (Soal 5 sampai 7)."
-        },
-        {
-          id: "q5",
+          id: "q8",
           kind: "verse",
-          label: "Soal 5",
-          shortTitle: "Soal 5: 1 Timotius 4:12",
+          label: "Soal 8",
+          shortTitle: "Soal 8: Matius 5:16",
           typeTag: "Tebak Ayat",
-          kicker: "Tipe 2: Tebak Ayat  |  Soal 5",
-          reference: "1 Timotius 4:12 (TB)",
-          segments: [
-            { text: "\"Jangan seorang pun menganggap engkau rendah karena engkau muda. Jadilah " },
-            { blank: "teladan" },
-            { text: " bagi orang-orang percaya, dalam " },
-            { blank: "perkataanmu" },
-            { text: ", dalam " },
-            { blank: "tingkah lakumu" },
-            { text: ", dalam " },
-            { blank: "kasihmu" },
-            { text: ", dalam " },
-            { blank: "kesetiaanmu" },
-            { text: " dan dalam " },
-            { blank: "kesucianmu" },
-            { text: ".\"" }
-          ],
-          answer: "teladan • perkataanmu • tingkah lakumu • kasihmu • kesetiaanmu • kesucianmu",
-          answerNote: "1 Timotius 4:12 (TB)",
-          mcScript: "Soal 5, 1 Timotius 4:12! Lengkapi enam bagian kosong pada ayat ini.",
-          mcAnswer: "teladan, perkataanmu, tingkah lakumu, kasihmu, kesetiaanmu, kesucianmu."
-        },
-        {
-          id: "q6",
-          kind: "verse",
-          label: "Soal 6",
-          shortTitle: "Soal 6: Yeremia 29:11",
-          typeTag: "Tebak Ayat",
-          kicker: "Tipe 2: Tebak Ayat  |  Soal 6",
-          reference: "Yeremia 29:11 (TB)",
-          segments: [
-            { text: "\"Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan " },
-            { blank: "damai sejahtera" },
-            { text: " dan bukan " },
-            { blank: "rancangan kecelakaan" },
-            { text: ", untuk memberikan kepadamu " },
-            { blank: "hari depan yang penuh harapan" },
-            { text: ".\"" }
-          ],
-          answer: "damai sejahtera • rancangan kecelakaan • hari depan yang penuh harapan",
-          answerNote: "Yeremia 29:11 (TB)",
-          mcScript: "Soal 6, Yeremia 29:11! Lengkapi tiga bagian kosong pada ayat ini.",
-          mcAnswer: "damai sejahtera, rancangan kecelakaan, hari depan yang penuh harapan."
-        },
-        {
-          id: "q7",
-          kind: "verse",
-          label: "Soal 7",
-          shortTitle: "Soal 7: Matius 5:16",
-          typeTag: "Tebak Ayat",
-          kicker: "Tipe 2: Tebak Ayat  |  Soal 7",
+          kicker: "Soal 8  |  Tebak Ayat",
           reference: "Matius 5:16 (TB)",
           segments: [
             { text: "\"Demikianlah hendaknya " },
@@ -2076,98 +2139,56 @@
           ],
           answer: "terangmu • perbuatanmu • baik • memuliakan",
           answerNote: "Matius 5:16 (TB)",
-          mcScript: "Soal 7, Matius 5:16! Lengkapi empat bagian kosong pada ayat ini.",
+          mcScript: "Soal 8, Matius 5:16! Lengkapi empat bagian kosong pada ayat ini.",
           mcAnswer: "terangmu, perbuatanmu, baik, memuliakan."
         },
         {
-          id: "intro-3",
-          kind: "chapter",
-          label: "Tipe 3",
-          shortTitle: "Tipe 3: Pola Huruf + 3 Klu",
-          typeTag: "Pengantar",
-          title: "Tipe 3: Tebak Kota",
-          desc: "Awalnya hanya tampil garis dan beberapa huruf. Kalau langsung tahu, angkat tangan. Jika belum, buka klu 1 sampai klu 3.",
-          nextLabel: "Mulai Soal 8",
-          mcScript: "Sekarang tipe terakhir dan paling menantang: Tebak Kota pakai pola huruf! Awalnya cuma tampil garis dan beberapa huruf. Kalau langsung bisa nebak, langsung angkat tangan. Kalau belum ada yang tahu, kita buka klu 1 sampai klu 3!",
-          answerKey: "Pengantar Tipe 3 (Soal 8 sampai 10)."
-        },
-        {
-          id: "q8",
-          kind: "pattern",
-          label: "Soal 8",
-          shortTitle: "Soal 8: _ _ D _ _  G _ _ _ _ _",
-          typeTag: "Pola Huruf",
-          kicker: "Tipe 3: Tebak Kota  |  Soal 8",
-          prompt: "Kota apakah aku?",
-          pattern: ["", "", "D", "", "", " ", "G", "", "", "", "", ""],
-          solution: ["S", "O", "D", "O", "M", " ", "G", "O", "M", "O", "R", "A"],
-          displaySlots: "5 + 6",
-          clues: [
-            "Dua kota subur di dataran lembah Yordan yang pernah memicu perang koalisi raja-raja pada zaman Abraham.",
-            "Dalam Perjanjian Baru, nama kedua kota ini sering dipakai Yesus sebagai peringatan keras bagi kota yang menolak kabar baik.",
-            "Musnah total oleh hujan belerang dan api, dengan satu orang saksi mata yang berubah menjadi tiang garam saat menoleh ke belakang."
-          ],
-          answer: "SODOM GOMORA",
-          answerNote: "11 huruf, 2 kata (pola: _ _ D _ _  G _ _ _ _ _)",
-          mcSteps: [
-            "Awal: Soal 8! Kota apakah aku? Pola: _ _ D _ _   G _ _ _ _ _. Ada yang berani langsung nebak? (jeda 5 detik)",
-            "Klu 1: Dua kota subur di dataran lembah Yordan yang pernah memicu perang koalisi raja-raja pada zaman Abraham. (jeda 5 detik)",
-            "Klu 2: Dalam Perjanjian Baru, nama kedua kota ini sering dipakai Yesus sebagai peringatan keras bagi kota yang menolak kabar baik. (jeda 5 detik)",
-            "Klu 3: Musnah total oleh hujan belerang dan api, dengan satu orang saksi mata yang berubah menjadi tiang garam saat menoleh ke belakang."
-          ],
-          mcAnswer: "Benar! Jawabannya Sodom Gomora!"
-        },
-        {
           id: "q9",
-          kind: "pattern",
+          kind: "verse",
           label: "Soal 9",
-          shortTitle: "Soal 9: _ _ P _ _ _ A _ _",
-          typeTag: "Pola Huruf",
-          kicker: "Tipe 3: Tebak Kota  |  Soal 9",
-          prompt: "Kota apakah aku?",
-          pattern: ["", "", "P", "", "", "", "A", "", ""],
-          solution: ["K", "A", "P", "E", "R", "N", "A", "U", "M"],
-          displaySlots: 9,
-          clues: [
-            "Kota nelayan dan pos pemungutan cukai yang ramai di tepi utara Danau Galilea.",
-            "Dijuluki sebagai \"kota-Nya sendiri\" karena menjadi markas utama pelayanan Yesus di Galilea.",
-            "Di kota ini, seorang perwira Romawi meminta hamba kesayangannya disembuhkan tanpa perlu Yesus datang ke rumahnya."
+          shortTitle: "Soal 9: Yeremia 29:11",
+          typeTag: "Tebak Ayat",
+          kicker: "Soal 9  |  Tebak Ayat",
+          reference: "Yeremia 29:11 (TB)",
+          segments: [
+            { text: "\"Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan " },
+            { blank: "damai sejahtera" },
+            { text: " dan bukan " },
+            { blank: "rancangan kecelakaan" },
+            { text: ", untuk memberikan kepadamu " },
+            { blank: "hari depan yang penuh harapan" },
+            { text: ".\"" }
           ],
-          answer: "KAPERNAUM",
-          answerNote: "9 huruf (pola: _ _ P _ _ _ A _ _)",
-          mcSteps: [
-            "Awal: Soal 9! Kota apakah aku? 9 huruf, pola: _ _ P _ _ _ A _ _. Siapa tahu? (jeda 5 detik)",
-            "Klu 1: Kota nelayan dan pos pemungutan cukai yang ramai di tepi utara Danau Galilea. (jeda 5 detik)",
-            "Klu 2: Dijuluki sebagai \"kota-Nya sendiri\" karena menjadi markas utama pelayanan Yesus di Galilea. (jeda 5 detik)",
-            "Klu 3: Di kota ini, seorang perwira Romawi meminta hamba kesayangannya disembuhkan tanpa perlu Yesus datang ke rumahnya."
-          ],
-          mcAnswer: "Tepat! Kapernaum!"
+          answer: "damai sejahtera • rancangan kecelakaan • hari depan yang penuh harapan",
+          answerNote: "Yeremia 29:11 (TB)",
+          mcScript: "Soal 9, Yeremia 29:11! Lengkapi tiga bagian kosong pada ayat ini.",
+          mcAnswer: "damai sejahtera, rancangan kecelakaan, hari depan yang penuh harapan."
         },
         {
           id: "q10",
-          kind: "pattern",
+          kind: "verse",
           label: "Soal 10",
-          shortTitle: "Soal 10: _ _ T _ _ _ _ _ A",
-          typeTag: "Pola Huruf",
-          kicker: "Tipe 3: Tebak Kota  |  Soal 10",
-          prompt: "Kota apakah aku?",
-          pattern: ["", "", "T", "", "", "", "", "", "A"],
-          solution: ["A", "N", "T", "I", "O", "K", "H", "I", "A"],
-          displaySlots: 9,
-          clues: [
-            "Kota metropolitan terbesar ketiga di Kekaisaran Romawi saat itu, terkenal sangat maju dan beragam budayanya.",
-            "Menjadi markas utama atau \"titik berangkat\" perjalanan misi Paulus bersama Barnabas.",
-            "Di kota inilah para pengikut Yesus untuk pertama kalinya disebut \"orang Kristen\"."
+          shortTitle: "Soal 10: 1 Timotius 4:12",
+          typeTag: "Tebak Ayat",
+          kicker: "Soal 10  |  Tebak Ayat",
+          reference: "1 Timotius 4:12 (TB)",
+          segments: [
+            { text: "\"Jangan seorang pun menganggap engkau rendah karena engkau muda. Jadilah teladan bagi orang-orang percaya, dalam " },
+            { blank: "perkataanmu" },
+            { text: ", dalam " },
+            { blank: "tingkah lakumu" },
+            { text: ", dalam " },
+            { blank: "kasihmu" },
+            { text: ", dalam " },
+            { blank: "kesetiaanmu" },
+            { text: " dan dalam " },
+            { blank: "kesucianmu" },
+            { text: ".\"" }
           ],
-          answer: "ANTIOKHIA",
-          answerNote: "9 huruf (pola: _ _ T _ _ _ _ _ A)",
-          mcSteps: [
-            "Awal: Soal 10, soal utama terakhir! Kota apakah aku? 9 huruf, pola: _ _ T _ _ _ _ _ A. Ada yang bisa? (jeda 5 detik)",
-            "Klu 1: Kota metropolitan terbesar ketiga di Kekaisaran Romawi saat itu, terkenal sangat maju dan beragam budayanya. (jeda 5 detik)",
-            "Klu 2: Menjadi markas utama atau \"titik berangkat\" perjalanan misi Paulus bersama Barnabas. (jeda 5 detik)",
-            "Klu 3: Di kota inilah para pengikut Yesus untuk pertama kalinya disebut \"orang Kristen\"."
-          ],
-          mcAnswer: "Luar biasa! Jawabannya Antiokhia!"
+          answer: "perkataanmu • tingkah lakumu • kasihmu • kesetiaanmu • kesucianmu",
+          answerNote: "1 Timotius 4:12 (TB)",
+          mcScript: "Soal 10, soal terakhir! 1 Timotius 4:12 — kata 'teladan' sudah ditampilkan, lengkapi lima bagian kosong lainnya!",
+          mcAnswer: "perkataanmu, tingkah lakumu, kasihmu, kesetiaanmu, kesucianmu."
         },
         {
           id: "finish",
@@ -2522,7 +2543,29 @@
           });
         },
 
+        wrongAudio: null,
+        preloadWrong() {
+          if (this.wrongAudio) return this.wrongAudio;
+          const audio = new Audio("assets/wrong-answer.mp3");
+          audio.preload = "auto";
+          audio.volume = 1.0;
+          this.wrongAudio = audio;
+          return audio;
+        },
         playWrong() {
+          if (state.muted) return;
+          try {
+            const audio = this.preloadWrong();
+            audio.currentTime = 0;
+            const p = audio.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => this.playWrongFallback());
+            }
+          } catch (_) {
+            this.playWrongFallback();
+          }
+        },
+        playWrongFallback() {
           const ctx = this.ensure();
           if (!ctx) return;
           const t = ctx.currentTime;
@@ -2831,6 +2874,7 @@
       function getMaxSteps(slide) {
         if (slide.kind === "emoji") return slide.cluesMedia.length;
         if (slide.kind === "pattern") return slide.clues.length;
+        if (slide.kind === "verse") return 1;
         return 0;
       }
 
@@ -2851,6 +2895,8 @@
           state.revealedSteps = revealAllSteps ? slide.cluesMedia.length : 1;
         } else if (slide.kind === "pattern") {
           state.revealedSteps = revealAllSteps ? slide.clues.length : 0;
+        } else if (slide.kind === "verse") {
+          state.revealedSteps = revealAllSteps ? 1 : 0;
         } else {
           state.revealedSteps = 0;
         }
@@ -2879,6 +2925,14 @@
           render();
           return;
         }
+        if (slide.kind === "verse" && state.revealedSteps < 1) {
+          state.revealedSteps = 1;
+          state.justRevealedStep = true;
+          state.justRevealedAnswer = false;
+          Sound.playClueTick();
+          render();
+          return;
+        }
         // IMPORTANT (per PDF section 6): never jump straight from final clue to showing answer;
         // operator explicitly presses J (Buka Jawaban). Next moves to next slide only.
         if (state.index < SLIDES.length - 1) {
@@ -2897,6 +2951,12 @@
         }
         if (slide.kind === "pattern" && state.revealedSteps > 0) {
           state.revealedSteps -= 1;
+          state.justRevealedStep = false;
+          render();
+          return;
+        }
+        if (slide.kind === "verse" && state.revealedSteps > 0) {
+          state.revealedSteps = 0;
           state.justRevealedStep = false;
           render();
           return;
@@ -2955,14 +3015,19 @@
         document.body.classList.toggle("bar-hidden", state.barHidden);
       }
 
+      function syncSafeModeIndicator() {
+        document.body.classList.toggle("safe-mode", state.safeMode);
+        if (btnSafe) btnSafe.setAttribute("aria-pressed", String(state.safeMode));
+        if (btnSafeLabel) btnSafeLabel.textContent = state.safeMode ? "Aman: ON" : "Aman";
+      }
+
       function toggleSafeMode() {
         state.safeMode = !state.safeMode;
         try {
           localStorage.setItem("quiz_safe_mode", state.safeMode ? "1" : "0");
         } catch (_) {}
-        if (btnSafe) btnSafe.setAttribute("aria-pressed", String(state.safeMode));
-        if (btnSafeLabel) btnSafeLabel.textContent = state.safeMode ? "Aman: ON" : "Aman";
-        // Re-render current slide immediately so Zakheus photo swaps live
+        syncSafeModeIndicator();
+        // Re-render current slide immediately so custom photos swap live
         render();
         // If SALAH overlay is currently open, swap it live too
         if (state.reaction === "salah") {
@@ -3864,6 +3929,9 @@
                         ? item.src
                             .replace("pria-pendek.svg", "pria-pendek-safe.svg")
                             .replace("lazarus-kain.svg", "lazarus-kain-safe.svg")
+                            .replace("/pria.svg", "/pria-safe.svg")
+                            .replace(/^pria\.svg$/, "pria-safe.svg")
+                            .replace("assets/pria.svg", "assets/pria-safe.svg")
                         : item.src
                     ) + '" alt="' + escapeHtml(item.alt) + '" width="128" height="128" decoding="async">'
                   : '<span class="emoji-placeholder" aria-label="Belum dibuka">?</span>') +
@@ -3889,6 +3957,20 @@
         }
 
         if (slide.kind === "verse") {
+          const showBody = state.revealedSteps >= 1 || state.answerShown;
+          if (!showBody) {
+            return (
+              '<div class="question-meta">' +
+              '<span class="question-kicker">' + escapeHtml(slide.kicker) + "</span>" +
+              '<span class="question-stage-hint">Tahap 1 / 2</span>' +
+              "</div>" +
+              '<div class="verse-stage" style="padding-block:clamp(1.5rem,6vh,4rem);">' +
+              '<h1 class="chapter-title" style="font-size:clamp(3rem,7.2vw,6.4rem);">' + escapeHtml(slide.reference) + "</h1>" +
+              '<p class="verse-note" style="font-size:clamp(1.2rem,2vw,1.8rem);font-weight:700;">Siap-siap! Tekan lanjut untuk membuka isi ayat.</p>' +
+              "</div>"
+            );
+          }
+
           const verseHtml = slide.segments
             .map((seg) => {
               if (seg.blank !== undefined) {
@@ -3903,7 +3985,7 @@
           return (
             '<div class="question-meta">' +
             '<span class="question-kicker">' + escapeHtml(slide.kicker) + "</span>" +
-            '<span class="question-stage-hint">Terjemahan TB</span>' +
+            '<span class="question-stage-hint">' + (state.answerShown ? "Jawaban dibuka" : "Tahap 2 / 2") + "</span>" +
             "</div>" +
             '<div class="verse-stage">' +
             '<h1 class="verse-ref">' + escapeHtml(slide.reference) + "</h1>" +
@@ -3998,6 +4080,8 @@
           btnNextLabel.textContent = "Tahap " + (state.revealedSteps + 1);
         } else if (slide.kind === "pattern" && state.revealedSteps < slide.clues.length) {
           btnNextLabel.textContent = "Klu " + (state.revealedSteps + 1);
+        } else if (slide.kind === "verse" && state.revealedSteps < 1) {
+          btnNextLabel.textContent = "Buka Ayat";
         } else if (slide.kind === "opening") {
           btnNextLabel.textContent = "Mulai";
         } else if (state.index < SLIDES.length - 1) {
@@ -4063,12 +4147,9 @@
       btnCloseDrawer.addEventListener("click", () => closeDrawer(true));
       btnMute.addEventListener("click", toggleMute);
       btnEffects.addEventListener("click", toggleEffects);
+      syncSafeModeIndicator();
       if (btnSafe) {
         btnSafe.addEventListener("click", toggleSafeMode);
-        btnSafe.setAttribute("aria-pressed", String(state.safeMode));
-      }
-      if (btnSafeLabel) {
-        btnSafeLabel.textContent = state.safeMode ? "Aman: ON" : "Aman";
       }
       btnFullscreen.addEventListener("click", toggleFullscreen);
       btnHideBar.addEventListener("click", toggleBarVisibility);
